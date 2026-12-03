@@ -38,7 +38,7 @@
 
 #define OTA_HOSTNAME "ESP-Prayer-System"
 
-#define MQTT_SERVER "192.168.0.100"
+#define MQTT_SERVER ""   // empty = MQTT not configured
 #define MQTT_PORT 1883
 #define MQTT_TOPIC "ESP-Prayer-System"
 

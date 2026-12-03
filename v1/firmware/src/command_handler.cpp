@@ -58,6 +58,29 @@ void command_process(String command)
     }
 
 
+    else if(command == "stop")
+    {
+
+        stop_audio();
+
+        buzzer_stop();
+
+    }
+
+
+    else if(command.startsWith("volume "))
+    {
+
+        // Runtime volume (0-30); applied immediately, not persisted
+        set_volume(
+            static_cast<uint8_t>(
+                constrain(command.substring(7).toInt(), 0, 30)
+            )
+        );
+
+    }
+
+
     else
     {
 

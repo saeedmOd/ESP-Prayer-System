@@ -5,6 +5,8 @@
 #include <ArduinoJson.h>
 #include <time.h>
 
+#include "mqtt_manager.h"
+
 // ============================================================
 // RAM Circular Buffer
 // ============================================================
@@ -86,6 +88,12 @@ void log_event(
         logCount++;
 
     dirty = true;
+
+    // Forward audio and system events to MQTT (published from mqtt_loop)
+    if (strcmp(category, "AUDIO") == 0 || strcmp(category, "SYS") == 0)
+    {
+        mqtt_queue_event(category, action, status);
+    }
 }
 
 // ============================================================
