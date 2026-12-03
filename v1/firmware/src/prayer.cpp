@@ -11,6 +11,9 @@
 #include "display.h"
 #include "api_client.h"
 #include "event_log.h"
+#include "played_ledger.h"
+
+#include <EventLedger.h>
 
 
 // =====================================
@@ -411,6 +414,10 @@ void prayer_init()
     );
 
 
+    // Persistent duplicate-playback ledger (survives reboots)
+    played_ledger_init();
+
+
     calculate_prayers();
 
 }
@@ -531,11 +538,9 @@ void prayer_loop()
     if(
         settings.morningAdhkarEnable
         &&
-        now >= ((settings.morningAdhkarHour * 60) + settings.morningAdhkarMinute)
-        &&
-        now <= ((settings.morningAdhkarHour * 60) + settings.morningAdhkarMinute + 1)
-        &&
         !morningAdhkarPlayed
+        &&
+        played_ledger_claim(athan::kMorningAdhkar, now, ((settings.morningAdhkarHour * 60) + settings.morningAdhkarMinute), 2)
     )
     {
         morningAdhkarPlayed = true;
@@ -557,11 +562,9 @@ void prayer_loop()
     if(
         settings.eveningAdhkarEnable
         &&
-        now >= ((settings.eveningAdhkarHour * 60) + settings.eveningAdhkarMinute)
-        &&
-        now <= ((settings.eveningAdhkarHour * 60) + settings.eveningAdhkarMinute + 1)
-        &&
         !eveningAdhkarPlayed
+        &&
+        played_ledger_claim(athan::kEveningAdhkar, now, ((settings.eveningAdhkarHour * 60) + settings.eveningAdhkarMinute), 2)
     )
     {
         eveningAdhkarPlayed = true;
@@ -587,11 +590,9 @@ void prayer_loop()
         &&
         timeinfo.tm_wday == 5
         &&
-        now >= ((settings.kahfHour * 60) + settings.kahfMinute)
-        &&
-        now <= ((settings.kahfHour * 60) + settings.kahfMinute + 1)
-        &&
         !kahfPlayed
+        &&
+        played_ledger_claim(athan::kKahf, now, ((settings.kahfHour * 60) + settings.kahfMinute), 2)
     )
     {
         kahfPlayed = true;
@@ -626,11 +627,9 @@ void prayer_loop()
     if(
         settings.quranBaqarah.enable
         &&
-        now >= (settings.quranBaqarah.hour * 60 + settings.quranBaqarah.minute)
-        &&
-        now <= (settings.quranBaqarah.hour * 60 + settings.quranBaqarah.minute + 1)
-        &&
         !quranBaqarahPlayed
+        &&
+        played_ledger_claim(athan::kQuranBaqarah, now, (settings.quranBaqarah.hour * 60 + settings.quranBaqarah.minute), 2)
     )
     {
         quranBaqarahPlayed = true;
@@ -652,11 +651,9 @@ void prayer_loop()
     if(
         settings.quranBaqarahLast.enable
         &&
-        now >= (settings.quranBaqarahLast.hour * 60 + settings.quranBaqarahLast.minute)
-        &&
-        now <= (settings.quranBaqarahLast.hour * 60 + settings.quranBaqarahLast.minute + 1)
-        &&
         !quranBaqarahLastPlayed
+        &&
+        played_ledger_claim(athan::kQuranBaqarahLast, now, (settings.quranBaqarahLast.hour * 60 + settings.quranBaqarahLast.minute), 2)
     )
     {
         quranBaqarahLastPlayed = true;
@@ -678,11 +675,9 @@ void prayer_loop()
     if(
         settings.quranAyatKursi.enable
         &&
-        now >= (settings.quranAyatKursi.hour * 60 + settings.quranAyatKursi.minute)
-        &&
-        now <= (settings.quranAyatKursi.hour * 60 + settings.quranAyatKursi.minute + 1)
-        &&
         !quranAyatKursiPlayed
+        &&
+        played_ledger_claim(athan::kQuranAyatKursi, now, (settings.quranAyatKursi.hour * 60 + settings.quranAyatKursi.minute), 2)
     )
     {
         quranAyatKursiPlayed = true;
@@ -704,11 +699,9 @@ void prayer_loop()
     if(
         settings.quranMaryam.enable
         &&
-        now >= (settings.quranMaryam.hour * 60 + settings.quranMaryam.minute)
-        &&
-        now <= (settings.quranMaryam.hour * 60 + settings.quranMaryam.minute + 1)
-        &&
         !quranMaryamPlayed
+        &&
+        played_ledger_claim(athan::kQuranMaryam, now, (settings.quranMaryam.hour * 60 + settings.quranMaryam.minute), 2)
     )
     {
         quranMaryamPlayed = true;
@@ -749,9 +742,9 @@ if(
     if(
         dayMatch
         &&
-        now == customAlertNow
-        &&
         !customAlertPlayed
+        &&
+        played_ledger_claim(athan::kCustomAlert, now, customAlertNow, 1)
     )
     {
         customAlertPlayed = true;
@@ -912,11 +905,9 @@ if(
 
 
         if(
-            now >= prayerMinutes[i]
-            &&
-            now <= prayerMinutes[i] + 1
-            &&
             !azanPlayed[i]
+            &&
+            played_ledger_claim(athan::kAzanFajr + i, now, prayerMinutes[i], 2)
         )
         {
 
@@ -1051,11 +1042,9 @@ if(
     &&
     iqamaPrayerEnabled
     &&
-    now >= iqamaMinute
-    &&
-    now <= iqamaMinute + 1
-    &&
     !iqamaPlayed[i]
+    &&
+    played_ledger_claim(athan::kIqamaBase + i, now, iqamaMinute, 2)
 )
 {
     iqamaPlayed[i] = true;
