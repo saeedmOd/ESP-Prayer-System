@@ -147,7 +147,7 @@ static void calculate_prayers()
     struct tm timeinfo;
 
 
-    if(!getLocalTime(&timeinfo))
+    if(!time_get_local(&timeinfo))
     {
         Serial.println(
             "Time not available"
@@ -503,7 +503,7 @@ void prayer_loop()
 
 
 
-    if(getLocalTime(&timeinfo))
+    if(time_get_local(&timeinfo))
     {
 
         if(timeinfo.tm_mday != lastDay)
@@ -583,7 +583,7 @@ void prayer_loop()
     if(
         settings.kahfEnable
         &&
-        getLocalTime(&timeinfo)
+        time_get_local(&timeinfo)
         &&
         timeinfo.tm_wday == 5
         &&
@@ -734,7 +734,7 @@ void prayer_loop()
 if(
     settings.customAlertEnable
     &&
-    getLocalTime(&timeinfo)
+    time_get_local(&timeinfo)
 )
 {
     int todayBit = 1 << timeinfo.tm_wday;
@@ -885,7 +885,7 @@ if(
         // Pre-Azan Countdown (last 10 seconds)
         // ==========================
 
-        if(getLocalTime(&timeinfo))
+        if(time_get_local(&timeinfo))
         {
             int secsNow =
                 hour * 3600 +
@@ -1433,7 +1433,7 @@ void set_prayer_minutes(int index, int minutes)
 
 int get_prayer_countdown() {
     struct tm timeinfo;
-    if (!getLocalTime(&timeinfo)) {
+    if (!time_get_local(&timeinfo)) {
         return -1; // Indicate error or time not synced
     }
 

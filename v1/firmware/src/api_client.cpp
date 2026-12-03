@@ -130,7 +130,7 @@ void compute_local_hijri()
 {
     struct tm timeinfo;
 
-    if (!getLocalTime(&timeinfo))
+    if (!time_get_local(&timeinfo))
         return;
 
     int hy, hm, hd;

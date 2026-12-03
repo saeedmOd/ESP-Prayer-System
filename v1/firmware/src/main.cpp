@@ -24,10 +24,42 @@
 
 
 // =================================
-// Network Services State
+// Service State
 // =================================
+//
+// Local services (display, audio, prayer scheduling) never depend on
+// Wi-Fi or NTP. They start once at boot and run from whatever valid
+// time source exists (RTC or NTP). Network services (OTA, MQTT) start
+// when Wi-Fi connects.
 
 static bool networkServicesInitialized = false;
+
+
+// =================================
+// Initialize Local Services
+// =================================
+
+static void initialize_local_services()
+{
+    Serial.println();
+    Serial.println("==============================");
+    Serial.println(" Initializing Local Services");
+    Serial.println("==============================");
+
+    Serial.println("[INIT] Display");
+    display_init();
+
+    Serial.println("[INIT] DFPlayer");
+    dfplayer_init();
+
+    // Prayer times are calculated as soon as a valid time is
+    // available; prayer_loop() recalculates on the first valid
+    // time and on every day change.
+    Serial.println("[INIT] Prayer");
+    prayer_init();
+
+    Serial.printf("[HEAP] After local init: %d\n", ESP.getFreeHeap());
+}
 
 
 // =================================
@@ -46,110 +78,22 @@ static void initialize_network_services()
         return;
     }
 
-
     Serial.println();
     Serial.println("==============================");
     Serial.println(" Initializing Network Services");
     Serial.println("==============================");
 
-
-    // ---------------------------------
-    // OTA
-    // ---------------------------------
-
     Serial.println("[INIT] OTA");
-
     OTA.begin();
 
-
-    // ---------------------------------
-    // Time / NTP
-    // ---------------------------------
-
-    Serial.println("[INIT] Time");
-
-    time_init();
-
-
-    // ---------------------------------
-    // Check Time
-    // ---------------------------------
-
-    if (!time_is_ready())
-    {
-        Serial.println(
-            "[TIME] NTP synchronization failed"
-        );
-
-        Serial.println(
-            "[TIME] Services will retry later"
-        );
-
-        return;
-    }
-
-
-    // ---------------------------------
-    // MQTT
-    // ---------------------------------
-
     Serial.println("[INIT] MQTT");
-
     mqtt_init();
-
-
-    // ---------------------------------
-    // DFPlayer
-    // ---------------------------------
-
-    Serial.println("[INIT] DFPlayer");
-
-    dfplayer_init();
-
-
-    // ---------------------------------
-    // Prayer
-    // ---------------------------------
-
-    Serial.println("[INIT] Prayer");
-
-    prayer_init();
-
-
-    // ---------------------------------
-    // Display
-    // ---------------------------------
-
-    Serial.println("[INIT] Display");
-
-    display_init();
-
-    Serial.printf("[HEAP] After all init: %d\n", ESP.getFreeHeap());
-
-
-    // ---------------------------------
-    // Mark Initialized
-    // ---------------------------------
 
     networkServicesInitialized = true;
 
+    log_event("SYS", "network_up", "system", "ok");
 
-    log_event("SYS", "boot", "system", "ok");
-
-
-    Serial.println();
-    Serial.println("==============================");
-    Serial.println(" Network Services Ready");
-    Serial.println("==============================");
-
-    Serial.println("OTA: READY");
-    Serial.println("Time: READY");
-    Serial.println("Prayer: READY");
-    Serial.println("MQTT: INITIALIZED");
-    Serial.println("DFPlayer: INITIALIZED");
-    Serial.println("Display: INITIALIZED");
-
-    Serial.println("==============================");
+    Serial.printf("[HEAP] After network init: %d\n", ESP.getFreeHeap());
 }
 
 
@@ -213,6 +157,31 @@ void setup()
 
 
     // ---------------------------------
+    // Time (non-blocking; RTC/NTP)
+    // ---------------------------------
+
+    Serial.println("[INIT] Time");
+
+    time_init();
+
+
+    // ---------------------------------
+    // Hardware (Rotary / Stop / Buzzer)
+    // ---------------------------------
+
+    Serial.println("[INIT] Hardware");
+
+    hardware_init();
+
+
+    // ---------------------------------
+    // Local Services (independent of Wi-Fi)
+    // ---------------------------------
+
+    initialize_local_services();
+
+
+    // ---------------------------------
     // WiFi
     // ---------------------------------
 
@@ -259,14 +228,6 @@ void setup()
 
     command_init();
 
-
-    // ---------------------------------
-    // Hardware (Rotary / Stop / Buzzer)
-    // ---------------------------------
-
-    Serial.println("[INIT] Hardware");
-
-    hardware_init();
 
     // Play WiFi connected tone after hardware init
     // (startup tone plays first from hardware_init)
@@ -343,67 +304,42 @@ void loop()
 
 
     // ---------------------------------
-    // Detect WiFi Connection
+    // Time (RTC / NTP bookkeeping, never blocks)
+    // ---------------------------------
+
+    time_update();
+
+
+    // ---------------------------------
+    // Network Services (only when Wi-Fi is up)
     // ---------------------------------
 
     if (wifi_connected())
     {
-        // ---------------------------------
-        // Initialize Services After WiFi
-        // ---------------------------------
-
         initialize_network_services();
-
-
-        // ---------------------------------
-        // OTA
-        // ---------------------------------
-
-        if (networkServicesInitialized)
-        {
-            OTA.handle();
-        }
-
-
-        // ---------------------------------
-        // MQTT
-        // ---------------------------------
-
-        if (networkServicesInitialized)
-        {
-            mqtt_loop();
-        }
-
-
-        // ---------------------------------
-        // Time
-        // ---------------------------------
-
-        if (networkServicesInitialized)
-        {
-            time_update();
-        }
     }
-
-
-    // ---------------------------------
-    // Prayer
-    // ---------------------------------
 
     if (networkServicesInitialized)
     {
-        prayer_loop();
+        OTA.handle();
+
+        mqtt_loop();
     }
+
+
+    // ---------------------------------
+    // Prayer scheduling (independent of Wi-Fi/NTP;
+    // prayer_loop() returns early while no valid time exists)
+    // ---------------------------------
+
+    prayer_loop();
 
 
     // ---------------------------------
     // Display + Rotary Menu
     // ---------------------------------
 
-    if (networkServicesInitialized)
-    {
-        rotary_menu_loop();
-    }
+    rotary_menu_loop();
 
 
     // ---------------------------------

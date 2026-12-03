@@ -23,8 +23,26 @@ bool timeReady = false;
 
 
 // =================================
-// Initialize Time
+// Validity
 // =================================
+//
+// The ESP8266 core's getLocalTime(&tm) busy-waits up to 5 s while the
+// clock is not set. All firmware code uses time_get_local(), which
+// never waits.
+
+bool time_get_local(struct tm* info)
+{
+    return getLocalTime(info, 0);
+}
+
+
+
+// =================================
+// Initialize Time (non-blocking)
+// =================================
+//
+// Sets the timezone and starts SNTP. SNTP synchronises in the
+// background whenever the network is available; nothing waits here.
 
 void time_init()
 {
@@ -43,70 +61,15 @@ void time_init()
     );
 
 
-
-    Serial.println(
-        "Waiting for NTP time..."
-    );
-
-
-
     struct tm timeinfo;
 
+    timeReady = time_get_local(&timeinfo);
 
-    int retry = 0;
-
-
-
-    while(
-        !getLocalTime(&timeinfo)
-        &&
-        retry < 30 // محاولة لمدة 15 ثانية كحد أقصى
-    )
-    {
-
-        Serial.print(".");
-
-        delay(500);
-
-        retry++;
-
-    }
-
-
-
-    if(
-        getLocalTime(&timeinfo)
-    )
-    {
-
-        timeReady = true;
-
-
-        Serial.println();
-
-        Serial.println(
-            "Time Synced"
-        );
-
-
-        Serial.println(
-            get_current_time()
-        );
-
-    }
-    else
-    {
-
-        Serial.println();
-
-        Serial.println(
-            "Time Sync Failed"
-        );
-
-
-        timeReady = false;
-
-    }
+    Serial.println(
+        timeReady
+            ? "Time valid at boot"
+            : "Time not yet valid (waiting for NTP)"
+    );
 
 }
 
@@ -124,21 +87,7 @@ void time_update()
 
     struct tm timeinfo;
 
-
-    if(
-        getLocalTime(&timeinfo)
-    )
-    {
-
-        timeReady = true;
-
-    }
-    else
-    {
-
-        timeReady = false;
-
-    }
+    timeReady = time_get_local(&timeinfo);
 
 }
 
@@ -275,7 +224,7 @@ String get_current_time()
 
 
     if(
-        !getLocalTime(&timeinfo)
+        !time_get_local(&timeinfo)
     )
     {
 
@@ -338,7 +287,7 @@ String get_current_date()
 
 
     if(
-        !getLocalTime(&timeinfo)
+        !time_get_local(&timeinfo)
     )
     {
 
@@ -386,7 +335,7 @@ int get_current_hour()
 
 
     if(
-        !getLocalTime(&timeinfo)
+        !time_get_local(&timeinfo)
     )
     {
         return -1;
@@ -417,7 +366,7 @@ int get_current_minute()
 
 
     if(
-        !getLocalTime(&timeinfo)
+        !time_get_local(&timeinfo)
     )
     {
         return -1;
@@ -448,7 +397,7 @@ int get_current_second()
 
 
     if(
-        !getLocalTime(&timeinfo)
+        !time_get_local(&timeinfo)
     )
     {
         return -1;
@@ -479,7 +428,7 @@ int get_week_day()
 
 
     if(
-        !getLocalTime(&timeinfo)
+        !time_get_local(&timeinfo)
     )
     {
         return -1;

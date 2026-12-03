@@ -1,3 +1,4 @@
+#include "time_manager.h"
 #include "display.h"
 
 #include <Wire.h>
@@ -54,7 +55,7 @@ void display_loop()
 
     struct tm timeinfo;
 
-    if (!getLocalTime(&timeinfo))
+    if (!time_get_local(&timeinfo))
     {
         lcd.setCursor(0, 0);
         lcd.print("Syncing Time   ");
@@ -278,7 +279,7 @@ void display_normal_loop()
 
     struct tm timeinfo;
 
-    if (!getLocalTime(&timeinfo))
+    if (!time_get_local(&timeinfo))
     {
         lcd.setCursor(0, 0);
         lcd.print("Syncing Time   ");

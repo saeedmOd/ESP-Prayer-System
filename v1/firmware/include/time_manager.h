@@ -3,6 +3,7 @@
 
 
 #include <Arduino.h>
+#include <time.h>
 
 
 // ================================
@@ -48,6 +49,14 @@ String get_day_name();
 // ================================
 
 bool time_is_ready();
+
+
+// ================================
+// Non-blocking local time
+// (returns false immediately when the clock is not set)
+// ================================
+
+bool time_get_local(struct tm* info);
 
 
 
