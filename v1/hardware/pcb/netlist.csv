@@ -1,5 +1,5 @@
 Component,Reference,Pin,Net
-ESP8266 NodeMCU,U1,D0/GPIO16,STOP_BTN
+ESP8266 NodeMCU,U1,D0/GPIO16,NC (no STOP button on field unit - see v1/docs/GPIO_MAP.md)
 ESP8266 NodeMCU,U1,D1/GPIO5,LCD_SCL
 ESP8266 NodeMCU,U1,D2/GPIO4,LCD_SDA
 ESP8266 NodeMCU,U1,D3/GPIO0,BUZZER_DRIVE
@@ -26,8 +26,8 @@ Rotary Encoder,ENC1,DT,ROTARY_DT
 Rotary Encoder,ENC1,SW,ROTARY_SW
 Rotary Encoder,ENC1,+,+3V3
 Rotary Encoder,ENC1,-,GND
-Stop Button,SW1,Pin1,STOP_BTN
-Stop Button,SW1,Pin2,GND
+Stop Button (not fitted),SW1,Pin1,NC
+Stop Button (not fitted),SW1,Pin2,NC
 Resistor,R1,Pin1,BUZZER_DRIVE
 Resistor,R1,Pin2,Q1_BASE
 NPN Transistor,Q1,Base,Q1_BASE

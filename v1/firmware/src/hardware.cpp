@@ -307,7 +307,7 @@ void hardware_init()
     // -------------------------------------------------
 
     pinMode(ROTARY_CLK_PIN, INPUT_PULLUP);
-    pinMode(ROTARY_DT_PIN, INPUT_PULLUP);
+    pinMode(ROTARY_DT_PIN, ROTARY_DT_PINMODE);
     pinMode(ROTARY_SW_PIN, INPUT_PULLUP);
 
     lastClkState = digitalRead(ROTARY_CLK_PIN);
@@ -316,11 +316,13 @@ void hardware_init()
     Serial.println(F("[HW] Rotary encoder ready"));
 
     // -------------------------------------------------
-    // Stop Button (DISABLED - D2 is LCD SDA)
+    // Stop Button (only on boards that have one - see board_profile.h)
     // -------------------------------------------------
 
-    // pinMode(STOP_BTN_PIN, INPUT_PULLUP); // DO NOT USE - D2 is I2C SDA
-    // lastStopState = digitalRead(STOP_BTN_PIN);
+#if STOP_BTN_PIN >= 0
+    pinMode(STOP_BTN_PIN, INPUT_PULLUP);
+    lastStopState = digitalRead(STOP_BTN_PIN);
+#endif
 
     // -------------------------------------------------
     // Buzzer
@@ -411,6 +413,7 @@ static void read_rotary()
 // Stop Button Read
 // =================================================
 
+#if STOP_BTN_PIN >= 0
 static void read_stop_button()
 {
     bool state = digitalRead(STOP_BTN_PIN);
@@ -447,6 +450,7 @@ static void read_stop_button()
         stopHandled = false;
     }
 }
+#endif
 
 
 // =================================================
@@ -599,7 +603,9 @@ void hardware_loop()
 {
     read_rotary();
 
-    // read_stop_button() DISABLED - D2 is LCD SDA
+#if STOP_BTN_PIN >= 0
+    read_stop_button();
+#endif
 
     update_tone_sequence();
 

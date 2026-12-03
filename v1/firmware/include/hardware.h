@@ -6,21 +6,11 @@
 // =================================================
 // Pin Configuration
 // =================================================
+//
+// All GPIO assignments live in board_profile.h (one profile per board).
 
-// Rotary Encoder
-#define ROTARY_CLK_PIN  D7  // GPIO13
-#define ROTARY_DT_PIN   D8  // GPIO15
-#define ROTARY_SW_PIN   D4  // GPIO2 (push button)
+#include "board_profile.h"
 
-// Stop Button (dedicated)
-#define STOP_BTN_PIN    D2  // GPIO4
-
-// Buzzer
-#define BUZZER_PIN      D3  // 
-
-// I2C bus (LCD backpack, optional DS3231 RTC)
-#define I2C_SDA_PIN     4   // GPIO4 / D2
-#define I2C_SCL_PIN     5   // GPIO5 / D1
 
 // =================================================
 // Tone Sequence Types

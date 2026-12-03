@@ -1,3 +1,5 @@
+> **Superseded pin information.** The authoritative V1 pin map is `v1/docs/GPIO_MAP.md`, generated from `v1/firmware/include/board_profile.h`. Statements in this file that put a STOP button on D0, D1 or D2 are obsolete: D2 (GPIO4) is LCD SDA and the NodeMCU field unit has no STOP button. Kept for history (as of v1.11.5).
+
 # ESP Prayer System - Connection Map
 
 ## 1. Complete Wiring Diagram

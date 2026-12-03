@@ -17,8 +17,7 @@
 //
 // =================================================
 
-static constexpr uint8_t DFPLAYER_RX_PIN = D6;
-static constexpr uint8_t DFPLAYER_TX_PIN = D5;
+// DFPLAYER_RX_PIN / DFPLAYER_TX_PIN come from board_profile.h (via hardware.h)
 
 // =================================================
 // DFPlayer Limits
