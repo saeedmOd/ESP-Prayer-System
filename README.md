@@ -1,111 +1,17 @@
-# 🕌 ESP Prayer System
+# ESP Prayer System — monorepo
 
-An advanced ESP-based Islamic prayer system using ESP8266/ESP32 with DFPlayer audio playback, MQTT control, OTA updates, and prayer time management.
+| Directory | Content | Status |
+|---|---|---|
+| `v1/` | ESP8266 generation: field firmware (NodeMCU) and the unmanufactured ESP-12F EasyEDA board | maintained / being stabilised (branch `v1-stabilize`) |
+| `v1/firmware/` | PlatformIO project (`pio run -e nodemcu`) | |
+| `v1/hardware/` | V1 wiring docs, BOM, Fritzing files, netlists | |
+| `common/` | Hardware-independent code shared by V1 and V2 (prayer engine, scheduling core) | |
+| `v2/` | ESP32-S3 generation | not started (Phase 2) |
 
----
-![alt text](<Screenshot 2026-07-28 173544.png>)
-# 📌 Project Overview
+The original layout is preserved unchanged at tag `v1.11.5`.
+Build the V1 field firmware:
 
-ESP Prayer System is a smart electronic device designed to:
-
-- Calculate and manage prayer times.
-- Play Azan automatically at prayer times.
-- Control audio using DFPlayer Mini.
-- Display prayer information on LCD/OLED screens.
-- Support WiFi connectivity.
-- Allow remote control using MQTT.
-- Support OTA firmware updates.
-- Store settings locally.
-
-The system is designed with a modular software architecture using PlatformIO.
-
----
-
-# ⚙️ Features
-
-## 🕌 Prayer Management
-
-- Automatic prayer time calculation.
-- Next prayer countdown.
-- Prayer schedule management.
-- Support for different calculation methods.
-- Daily prayer updates.
-
----
-
-## 🔊 Audio System
-
-Hardware:
-
-- DFPlayer Mini MP3 Module
-- Micro SD Card
-- Amplifier (optional)
-
-Supported audio:
-
-
-The DFPlayer is controlled through UART communication.
-
----
-
-# 📡 Connectivity
-
-## WiFi
-
-The system supports:
-
-- WiFi connection.
-- Automatic reconnect.
-- Network status monitoring.
-
-
-## MQTT
-
-MQTT allows integration with:
-
-- Home Assistant
-- Node-RED
-- Other IoT systems
-
-
-Example:
-
-
----
-
-# 🔄 OTA Update
-
-The firmware supports Over-The-Air updates.
-
-Advantages:
-
-- No USB cable required.
-- Update firmware remotely.
-- Faster development.
-
-
-Module:
-
-
-
----
-
-# 📺 Display
-
-Supported displays:
-
-- OLED I2C
-- LCD I2C
-
-
-Information displayed:
-
-- Current time
-- Current date
-- Next prayer
-- Countdown timer
-- System status
-
----
-
-# 🏗️ Software Structure
+```
+cd v1/firmware
+pio run -e nodemcu
+```
