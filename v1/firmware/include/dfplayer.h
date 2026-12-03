@@ -92,4 +92,7 @@ bool dfplayer_ready();
 
 bool dfplayer_is_busy();
 
+// True when the module answered the reset at start-up (diagnostic)
+bool dfplayer_module_responded();
+
 #endif

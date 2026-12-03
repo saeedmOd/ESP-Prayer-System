@@ -7,9 +7,6 @@
 #include "settings.h"
 #include "hardware.h"
 
-#include <algorithm>
-#include <vector>
-#include <cstdlib>
 
 // =================================================
 // Serial Pins
@@ -57,6 +54,83 @@ static DFRobotDFPlayerMini player;
 static bool playerReady = false;
 
 // =================================================
+// Command Queue (non-blocking)
+// =================================================
+//
+// All DFPlayer commands are queued and sent from dfplayer_loop() with at
+// least DFPLAYER_COMMAND_DELAY between them. Callers never block, and no
+// serial I/O or delay() happens inside async web handlers.
+
+enum class DfOp : uint8_t
+{
+    Volume,
+    PlayFolder,
+    LoopFolder,
+    Stop,
+    Start,
+    Pause,
+    Eq,
+    OutputDevice
+};
+
+struct DfCmd
+{
+    DfOp op;
+    uint8_t a;
+    uint8_t b;
+};
+
+static const uint8_t DF_QUEUE_LEN = 16;
+static DfCmd dfQueue[DF_QUEUE_LEN];
+static uint8_t dfHead = 0;
+static uint8_t dfCount = 0;
+static unsigned long dfLastSendMs = 0;
+
+static void df_clear_queue()
+{
+    dfHead = 0;
+    dfCount = 0;
+}
+
+static void df_enqueue(DfOp op, uint8_t a = 0, uint8_t b = 0)
+{
+    if (dfCount == DF_QUEUE_LEN)
+    {
+        // Drop the oldest command rather than block
+        dfHead = (dfHead + 1) % DF_QUEUE_LEN;
+        dfCount--;
+        Serial.println(F("[DFPlayer] Command queue full - oldest dropped"));
+    }
+
+    DfCmd& c = dfQueue[(dfHead + dfCount) % DF_QUEUE_LEN];
+    c.op = op;
+    c.a = a;
+    c.b = b;
+    dfCount++;
+}
+
+static void df_service_queue();
+
+// =================================================
+// Non-blocking initialisation state
+// =================================================
+
+enum class DfInitState : uint8_t
+{
+    Idle,        // audio disabled or not started
+    WaitStart,   // power-up settling (DFPLAYER_START_DELAY)
+    WaitReset,   // reset sent, waiting for the module (max 2000 ms)
+    Settle,      // 200 ms after reset, as the library's begin() did
+    Ready
+};
+
+static DfInitState initState = DfInitState::Idle;
+static unsigned long initStepMs = 0;
+static bool moduleResponded = false;
+
+static void df_init_step();
+
+// =================================================
 // Non-blocking sequential playback state
 // =================================================
 
@@ -66,6 +140,8 @@ static uint8_t seqFileCount = 0;
 static uint8_t seqCurrent = 0;
 static unsigned long seqFileStartMs = 0;
 static const uint32_t SEQ_FILE_TIMEOUT_MS = 90000;
+static uint8_t seqOrder[255];      // play order (identity for sequential)
+static bool seqUseOrder = false;   // true for shuffle
 
 // =================================================
 // Single-play busy tracking
@@ -104,6 +180,7 @@ void dfplayer_init()
     Serial.println(F("=============================="));
 
     playerReady = false;
+    df_clear_queue();
 
     // -------------------------------------------------
     // Audio Enable
@@ -115,159 +192,130 @@ void dfplayer_init()
             F("[DFPlayer] Audio disabled in settings")
         );
 
+        initState = DfInitState::Idle;
         return;
     }
 
     // -------------------------------------------------
-    // Start SoftwareSerial
+    // Start SoftwareSerial; the rest runs in dfplayer_loop()
     // -------------------------------------------------
 
     dfSerial.begin(
         DFPLAYER_SERIAL_BAUD
     );
 
-    delay(
-        DFPLAYER_START_DELAY
-    );
+    initState = DfInitState::WaitStart;
+    initStepMs = millis();
+}
 
-    // -------------------------------------------------
-    // Connect
-    // -------------------------------------------------
 
-    bool connected = false;
+// =================================================
+// Initialisation steps (non-blocking)
+// =================================================
+//
+// Same sequence as before (ACK disabled, reset, wait for the module up to
+// 2000 ms, settle 200 ms, then output device / EQ / volume), but without
+// blocking the main loop.
+//
+// NOTE: with ACK disabled the DFRobot library's begin() always reported
+// success, even with no module connected. The firmware keeps that
+// behaviour (playerReady = true after the sequence) so field units with
+// clones that do not answer keep working; moduleResponded records whether
+// a reply was actually seen.
 
-    for (
-        uint8_t retry = 0;
-        retry < 5;
-        retry++
-    )
+static void df_init_step()
+{
+    const unsigned long now = millis();
+
+    switch (initState)
     {
-        Serial.printf(
-            "[DFPlayer] Connection attempt %u/5...\n",
-            retry + 1
-        );
-
-        if (
-            player.begin(
-                dfSerial,
-                false,
-                2500
-            )
-        )
-        {
-            connected = true;
+        case DfInitState::WaitStart:
+            if (now - initStepMs >= DFPLAYER_START_DELAY)
+            {
+                player.begin(dfSerial, false, false);  // ACK off, no blocking reset
+                player.reset();
+                initState = DfInitState::WaitReset;
+                initStepMs = now;
+            }
             break;
-        }
 
-        delay(500);
+        case DfInitState::WaitReset:
+            if (player.available())
+            {
+                moduleResponded = true;
+            }
+
+            if (moduleResponded || now - initStepMs >= 2000)
+            {
+                initState = DfInitState::Settle;
+                initStepMs = now;
+            }
+            break;
+
+        case DfInitState::Settle:
+            if (now - initStepMs >= 200)
+            {
+                playerReady = true;
+                initState = DfInitState::Ready;
+
+                const uint8_t volume = clampVolume(settings.volume);
+                settings.volume = volume;
+
+                df_enqueue(DfOp::OutputDevice, DFPLAYER_DEVICE_SD);
+                df_enqueue(DfOp::Eq, DFPLAYER_EQ_NORMAL);
+                df_enqueue(DfOp::Volume, volume);
+
+                Serial.printf_P(
+                    PSTR("[DFPlayer] Initialized (module reply: %s), volume %u\n"),
+                    moduleResponded ? "yes" : "NO - check wiring/SD card",
+                    volume
+                );
+            }
+            break;
+
+        default:
+            break;
     }
+}
 
-    // -------------------------------------------------
-    // Connection Failed
-    // -------------------------------------------------
 
-    if (!connected)
+static void df_service_queue()
+{
+    if (dfCount == 0)
     {
-        Serial.println();
-        Serial.println(
-            F("[DFPlayer] Initialization failed")
-        );
-
-        Serial.println(
-            F("[DFPlayer] Check:")
-        );
-
-        Serial.println(
-            F("  1. D5/D6 wiring")
-        );
-
-        Serial.println(
-            F("  2. FAT32 SD card")
-        );
-
-        Serial.println(
-            F("  3. External 5V power")
-        );
-
-        Serial.println(
-            F("  4. Common GND")
-        );
-
-        playerReady = false;
-
-        buzzer_error_tone();
-
         return;
     }
 
-    // -------------------------------------------------
-    // Connected
-    // -------------------------------------------------
+    const unsigned long now = millis();
 
-    playerReady = true;
+    if (now - dfLastSendMs < DFPLAYER_COMMAND_DELAY)
+    {
+        return;
+    }
 
-    Serial.println(
-        F("[DFPlayer] Connected successfully")
-    );
+    const DfCmd c = dfQueue[dfHead];
+    dfHead = (dfHead + 1) % DF_QUEUE_LEN;
+    dfCount--;
 
-    // -------------------------------------------------
-    // Output Device
-    // -------------------------------------------------
+    switch (c.op)
+    {
+        case DfOp::Volume:       player.volume(c.a); break;
+        case DfOp::PlayFolder:   player.playFolder(c.a, c.b); break;
+        case DfOp::LoopFolder:   player.loopFolder(c.a); break;
+        case DfOp::Stop:         player.stop(); break;
+        case DfOp::Start:        player.start(); break;
+        case DfOp::Pause:        player.pause(); break;
+        case DfOp::Eq:           player.EQ(c.a); break;
+        case DfOp::OutputDevice: player.outputDevice(c.a); break;
+    }
 
-    player.outputDevice(
-        DFPLAYER_DEVICE_SD
-    );
+    dfLastSendMs = millis();
+}
 
-    delay(
-        DFPLAYER_COMMAND_DELAY
-    );
 
-    // -------------------------------------------------
-    // EQ
-    // -------------------------------------------------
-
-    player.EQ(
-        DFPLAYER_EQ_NORMAL
-    );
-
-    delay(
-        DFPLAYER_COMMAND_DELAY
-    );
-
-    // -------------------------------------------------
-    // Volume
-    // -------------------------------------------------
-    //
-    // IMPORTANT:
-    // Do NOT silently convert a saved volume such as
-    // 1 into 15.
-    //
-    // The configured value is respected.
-    // -------------------------------------------------
-
-    uint8_t volume =
-        clampVolume(
-            settings.volume
-        );
-
-    settings.volume =
-        volume;
-
-    player.volume(
-        volume
-    );
-
-    Serial.print(
-        F("[DFPlayer] Volume: ")
-    );
-
-    Serial.println(
-        volume
-    );
-
-    Serial.println(
-        F("[DFPlayer] Initialized OK")
-    );
+bool dfplayer_module_responded()
+{
+    return moduleResponded;
 }
 
 
@@ -293,9 +341,7 @@ void set_volume(
             volume
         );
 
-    player.volume(
-        volume
-    );
+    df_enqueue(DfOp::Volume, volume);
 
     settings.volume =
         volume;
@@ -431,18 +477,11 @@ void play_folder_file(
     );
 
     // Apply current global volume.
-    player.volume(
-        volume
-    );
+    df_enqueue(DfOp::Volume, volume);
 
-    delay(
-        DFPLAYER_COMMAND_DELAY
-    );
 
-    player.playFolder(
-        folder,
-        file
-    );
+    df_enqueue(DfOp::PlayFolder, folder,
+        file);
 
     lastPlayMs = millis();
 
@@ -530,18 +569,11 @@ void play_folder_file_with_volume(
     );
 
     // Do NOT modify settings.volume.
-    player.volume(
-        volume
-    );
+    df_enqueue(DfOp::Volume, volume);
 
-    delay(
-        DFPLAYER_COMMAND_DELAY
-    );
 
-    player.playFolder(
-        folder,
-        file
-    );
+    df_enqueue(DfOp::PlayFolder, folder,
+        file);
 
     lastPlayMs = millis();
 
@@ -610,17 +642,10 @@ void play_folder_with_volume(
 
     // Temporary volume.
     // settings.volume remains unchanged.
-    player.volume(
-        volume
-    );
+    df_enqueue(DfOp::Volume, volume);
 
-    delay(
-        DFPLAYER_COMMAND_DELAY
-    );
 
-    player.loopFolder(
-        folder
-    );
+    df_enqueue(DfOp::LoopFolder, folder);
 
     Serial.println(
         F("[DFPlayer] Loop folder command sent")
@@ -647,8 +672,7 @@ void play_folder_sequential(
         return;
     }
 
-    player.volume(volume);
-    delay(DFPLAYER_COMMAND_DELAY);
+    df_enqueue(DfOp::Volume, volume);
 
     Serial.printf(
         "[DFPlayer] Sequential folder=%u count=%u vol=%u\n",
@@ -657,11 +681,11 @@ void play_folder_sequential(
 
     seqFolder = folder;
     seqFileCount = fileCount;
+    seqUseOrder = false;
     seqCurrent = 1;
     seqFileStartMs = millis();
 
-    player.playFolder(folder, seqCurrent);
-    delay(DFPLAYER_COMMAND_DELAY);
+    df_enqueue(DfOp::PlayFolder, folder, seqCurrent);
 
     seqPlaying = true;
 
@@ -680,6 +704,14 @@ void play_folder_sequential(
 
 void dfplayer_loop()
 {
+    if (initState != DfInitState::Ready && initState != DfInitState::Idle)
+    {
+        df_init_step();
+        return;
+    }
+
+    df_service_queue();
+
     if (!playerReady)
         return;
 
@@ -715,8 +747,11 @@ void dfplayer_loop()
 
         if (seqCurrent <= seqFileCount)
         {
-            player.playFolder(seqFolder, seqCurrent);
-            delay(DFPLAYER_COMMAND_DELAY);
+            df_enqueue(
+                DfOp::PlayFolder,
+                seqFolder,
+                seqUseOrder ? seqOrder[seqCurrent - 1] : seqCurrent
+            );
             seqFileStartMs = millis();
         }
         else
@@ -750,44 +785,46 @@ void play_folder_shuffle(
         return;
     }
 
-    std::vector<uint8_t> files;
-    for (uint8_t i = 1; i <= fileCount; i++)
-        files.push_back(i);
+    if (folder == 0 || fileCount == 0)
+    {
+        return;
+    }
 
-    randomSeed(millis());
-    std::random_shuffle(files.begin(), files.end());
+    // Fisher-Yates shuffle of 1..fileCount
+    for (uint8_t i = 0; i < fileCount; i++)
+    {
+        seqOrder[i] = i + 1;
+    }
 
-    player.volume(volume);
-    delay(DFPLAYER_COMMAND_DELAY);
+    randomSeed(micros());
+
+    for (int i = fileCount - 1; i > 0; i--)
+    {
+        const int j = random(i + 1);
+        const uint8_t t = seqOrder[i];
+        seqOrder[i] = seqOrder[j];
+        seqOrder[j] = t;
+    }
+
+    df_enqueue(DfOp::Volume, volume);
 
     Serial.printf(
         "[DFPlayer] Shuffle folder=%u count=%u vol=%u\n",
         folder, fileCount, volume
     );
 
-    for (size_t i = 0; i < files.size(); i++)
-    {
-        player.playFolder(folder, files[i]);
-        delay(DFPLAYER_COMMAND_DELAY);
+    // Previously this function blocked the caller (an async web handler)
+    // with delay() and in practice skipped to the last file. It now uses
+    // the same non-blocking machinery as sequential playback.
+    seqFolder = folder;
+    seqFileCount = fileCount;
+    seqUseOrder = true;
+    seqCurrent = 1;
+    seqFileStartMs = millis();
 
-        uint32_t waited = 0;
-        while (waited < 60000)
-        {
-            delay(100);
-            yield();
-            waited += 100;
+    df_enqueue(DfOp::PlayFolder, folder, seqOrder[0]);
 
-            if (!player.available())
-                break;
-        }
-
-        if (i < files.size() - 1)
-            delay(300);
-    }
-
-    Serial.println(
-        F("[DFPlayer] Shuffle finished")
-    );
+    seqPlaying = true;
 }
 
 
@@ -809,10 +846,9 @@ void play_folder_loop(
         return;
     }
 
-    player.volume(volume);
-    delay(DFPLAYER_COMMAND_DELAY);
+    df_enqueue(DfOp::Volume, volume);
 
-    player.loopFolder(folder);
+    df_enqueue(DfOp::LoopFolder, folder);
 
     Serial.printf(
         "[DFPlayer] Loop folder=%u vol=%u\n",
@@ -1027,7 +1063,10 @@ void stop_audio()
 
     seqPlaying = false;
 
-    player.stop();
+    // Discard queued commands so Stop is sent next
+    df_clear_queue();
+
+    df_enqueue(DfOp::Stop);
 
     Serial.println(
         F("[DFPlayer] Audio stopped")
@@ -1046,7 +1085,7 @@ void play_audio()
         return;
     }
 
-    player.start();
+    df_enqueue(DfOp::Start);
 
     Serial.println(
         F("[DFPlayer] Audio play/resume")
@@ -1069,7 +1108,7 @@ void pause_audio()
         return;
     }
 
-    player.pause();
+    df_enqueue(DfOp::Pause);
 
     Serial.println(
         F("[DFPlayer] Audio paused")
