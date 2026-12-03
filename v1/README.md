@@ -1,3 +1,6 @@
+> **Branch `v1-stabilize`:** see `docs/PHASE1_STABILIZATION.md` (changes), `docs/GPIO_MAP.md` (pins),
+> `docs/BUILD_AND_TEST.md` and `docs/HARDWARE_VALIDATION_PLAN.md`. Network OTA now requires an OTA password.
+
 # 🕌 ESP Prayer System
 
 An advanced ESP-based Islamic prayer system using ESP8266/ESP32 with DFPlayer audio playback, MQTT control, OTA updates, and prayer time management.

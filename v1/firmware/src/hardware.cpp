@@ -21,11 +21,13 @@ static unsigned long lastSwBounce   = 0;
 // Stop Button State
 // =================================================
 
+#if STOP_BTN_PIN >= 0
 static bool lastStopState = HIGH;
 
 static unsigned long lastStopBounce = 0;
 
 static bool stopHandled = true;
+#endif
 
 // =================================================
 // Button Event State
