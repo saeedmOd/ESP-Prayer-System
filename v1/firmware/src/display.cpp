@@ -8,12 +8,13 @@
 
 #include "prayer.h"
 #include "settings.h"
+#include "i2c_bus.h"
 
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 void display_init()
 {
-    Wire.begin(4, 5); // SDA=D2(GPIO4), SCL=D1(GPIO5)
+    i2c_bus_begin(); // SDA=GPIO4 (D2), SCL=GPIO5 (D1)
     //==Wire.begin(16, 5); // SDA=D0(GPIO16), SCL=D1(GPIO5)
 
     lcd.init();

@@ -59,5 +59,10 @@ bool time_is_ready();
 bool time_get_local(struct tm* info);
 
 
+// "ntp", "rtc" or "none"
+
+const char* time_source_name();
+
+
 
 #endif

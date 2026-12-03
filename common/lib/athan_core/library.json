@@ -1,0 +1,10 @@
+{
+  "name": "athan_core",
+  "version": "1.0.0",
+  "description": "Hardware-independent scheduling core shared by ESP Prayer System V1 and V2: time-source arbitration and duplicate-playback ledger.",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {
+    "flags": "-std=gnu++17"
+  }
+}

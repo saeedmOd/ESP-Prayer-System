@@ -18,6 +18,10 @@
 // Buzzer
 #define BUZZER_PIN      D3  // 
 
+// I2C bus (LCD backpack, optional DS3231 RTC)
+#define I2C_SDA_PIN     4   // GPIO4 / D2
+#define I2C_SCL_PIN     5   // GPIO5 / D1
+
 // =================================================
 // Tone Sequence Types
 // =================================================

@@ -6,6 +6,10 @@
 #include "settings.h"
 #include "storage.h"
 #include "prayer.h"
+#include "rtc_manager.h"
+
+#include <sys/time.h>
+#include <AthanTime.h>
 
 
 
@@ -23,6 +27,44 @@ bool timeReady = false;
 
 
 // =================================
+// Time Source State
+// =================================
+//
+// Priority: NTP (when synced) > DS3231 RTC > none.
+// The RTC keeps time through power failures and internet outages;
+// every NTP synchronisation re-disciplines the RTC.
+
+static athan::TimeSource timeSource = athan::TimeSource::None;
+
+static volatile bool ntpSyncPending = false;
+static bool ntpEverSynced = false;
+static uint32_t lastNtpSyncMs = 0;
+static uint32_t lastRtcSyncMs = 0;
+
+
+// Called by the core whenever the clock is set. It may run outside the
+// main loop context, so it only raises a flag.
+static void on_time_set(bool fromSntp)
+{
+    if (fromSntp)
+    {
+        ntpSyncPending = true;
+    }
+}
+
+
+static bool set_system_time(int64_t utcEpoch)
+{
+    struct timeval tv;
+    tv.tv_sec = static_cast<time_t>(utcEpoch);
+    tv.tv_usec = 0;
+
+    return settimeofday(&tv, nullptr) == 0;
+}
+
+
+
+// =================================
 // Validity
 // =================================
 //
@@ -32,6 +74,11 @@ bool timeReady = false;
 
 bool time_get_local(struct tm* info)
 {
+    if (!athan::isPlausibleEpoch(static_cast<int64_t>(time(nullptr))))
+    {
+        return false;
+    }
+
     return getLocalTime(info, 0);
 }
 
@@ -41,8 +88,10 @@ bool time_get_local(struct tm* info)
 // Initialize Time (non-blocking)
 // =================================
 //
-// Sets the timezone and starts SNTP. SNTP synchronises in the
-// background whenever the network is available; nothing waits here.
+// 1. Set the timezone and start SNTP (synchronises in the background
+//    whenever the network is available).
+// 2. If a DS3231 with valid content is present, set the system clock
+//    from it immediately, so prayer scheduling works without internet.
 
 void time_init()
 {
@@ -53,6 +102,8 @@ void time_init()
     long gmtOffset_sec = settings.timezone * 3600L;
 
 
+    settimeofday_cb(on_time_set);
+
     configTime(
         gmtOffset_sec,
         0, // daylightOffset_sec is 0
@@ -61,15 +112,29 @@ void time_init()
     );
 
 
+    rtc_init();
+
+    athan::BootTimeDecision boot =
+        athan::decideBootTime(rtc_read());
+
+    if (boot.setSystemTime && set_system_time(boot.utcEpoch))
+    {
+        timeSource = athan::TimeSource::Rtc;
+        lastRtcSyncMs = millis();
+
+        Serial.println("[TIME] System clock set from RTC");
+    }
+
+
     struct tm timeinfo;
 
     timeReady = time_get_local(&timeinfo);
 
-    Serial.println(
-        timeReady
-            ? "Time valid at boot"
-            : "Time not yet valid (waiting for NTP)"
-    );
+    Serial.print("[TIME] Valid at boot: ");
+    Serial.print(timeReady ? "YES" : "NO");
+    Serial.print(" (source: ");
+    Serial.print(athan::timeSourceName(timeSource));
+    Serial.println(")");
 
 }
 
@@ -79,16 +144,94 @@ void time_init()
 
 
 // =================================
-// Update Time
+// Update Time (call every loop; never blocks)
 // =================================
 
 void time_update()
 {
 
+    const uint32_t nowMs = millis();
+
+
+    // ---------------------------------
+    // NTP synchronised -> NTP is the source; re-discipline the RTC
+    // ---------------------------------
+
+    if (ntpSyncPending)
+    {
+        ntpSyncPending = false;
+
+        timeSource = athan::TimeSource::Ntp;
+        ntpEverSynced = true;
+        lastNtpSyncMs = nowMs;
+
+        const int64_t systemUtc =
+            static_cast<int64_t>(time(nullptr));
+
+        const athan::RtcReading rtcNow = rtc_read();
+
+        if (athan::shouldWriteRtc(rtcNow, systemUtc))
+        {
+            if (rtc_write(systemUtc))
+            {
+                lastRtcSyncMs = nowMs;
+
+                Serial.println("[TIME] NTP sync: RTC updated");
+            }
+        }
+
+        Serial.println("[TIME] NTP sync");
+    }
+
+
+    // ---------------------------------
+    // No recent NTP -> periodically re-discipline from the RTC
+    // ---------------------------------
+
+    else if (
+        athan::shouldResyncFromRtc(
+            rtc_is_present(),
+            nowMs - lastNtpSyncMs,
+            ntpEverSynced,
+            nowMs - lastRtcSyncMs
+        )
+    )
+    {
+        lastRtcSyncMs = nowMs;
+
+        athan::BootTimeDecision d =
+            athan::decideBootTime(rtc_read());
+
+        if (d.setSystemTime && set_system_time(d.utcEpoch))
+        {
+            if (timeSource == athan::TimeSource::None)
+            {
+                timeSource = athan::TimeSource::Rtc;
+            }
+        }
+    }
+
+
     struct tm timeinfo;
 
     timeReady = time_get_local(&timeinfo);
 
+    if (!timeReady)
+    {
+        timeSource = athan::TimeSource::None;
+    }
+
+}
+
+
+
+// =================================
+// Time Source (diagnostics)
+// =================================
+
+const char* time_source_name()
+{
+    return athan::timeSourceName(timeSource);
 }
 
 
