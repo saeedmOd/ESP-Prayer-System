@@ -304,6 +304,11 @@ int &minute
 )
 {
 
+// The engine may return values shifted by -24 h (equation-of-time wrap).
+// Normalise negative inputs first; for value >= 0 the result is unchanged.
+while(value<0)
+value+=24;
+
 hour=(int)value;
 
 

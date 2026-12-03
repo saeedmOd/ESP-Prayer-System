@@ -98,6 +98,42 @@ void test_get_hour_minute_rounding_and_wrap()
     getHourMinute(25.25f, h, m);  // > 24 h wraps
     TEST_ASSERT_EQUAL(1, h);
     TEST_ASSERT_EQUAL(15, m);
+
+    // The engine can return a whole day shifted by -24 h (equation-of-time
+    // wrap, e.g. Cairo 2026-10-10 Maghrib = -6.4868 h). The firmware relies
+    // on getHourMinute() to normalise it.
+    getHourMinute(-6.4868f, h, m);
+    TEST_ASSERT_EQUAL(17, h);
+    TEST_ASSERT_EQUAL(31, m);
+}
+
+// Verbatim copy of getHourMinute() from v1.11.5 (before the negative-input fix)
+static void legacyGetHourMinute(float value, int& hour, int& minute)
+{
+    hour = (int)value;
+    minute = round((value - hour) * 60);
+    if (minute >= 60) {
+        hour++;
+        minute -= 60;
+    }
+    while (hour >= 24) hour -= 24;
+    while (hour < 0) hour += 24;
+}
+
+void test_get_hour_minute_unchanged_for_non_negative_inputs()
+{
+    // 0 .. 48 h in 1-second steps: the fix must not change any result
+    for (long s = 0; s < 48L * 3600L; s++) {
+        const float v = (float)s / 3600.0f;
+        int h1, m1, h2, m2;
+        legacyGetHourMinute(v, h1, m1);
+        getHourMinute(v, h2, m2);
+        if (h1 != h2 || m1 != m2) {
+            char msg[64];
+            snprintf(msg, sizeof(msg), "difference at %.6f h", (double)v);
+            TEST_FAIL_MESSAGE(msg);
+        }
+    }
 }
 
 int main()
@@ -107,5 +143,6 @@ int main()
     RUN_TEST(test_prayer_order_is_monotonic);
     RUN_TEST(test_tune_offsets_are_applied_in_minutes);
     RUN_TEST(test_get_hour_minute_rounding_and_wrap);
+    RUN_TEST(test_get_hour_minute_unchanged_for_non_negative_inputs);
     return UNITY_END();
 }
