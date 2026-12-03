@@ -1,0 +1,7 @@
+{
+  "name": "prayer_engine",
+  "version": "1.0.0",
+  "description": "Astronomical prayer-time calculation shared by ESP Prayer System V1 and V2 (moved unchanged from V1 v1.11.5).",
+  "frameworks": "*",
+  "platforms": "*"
+}

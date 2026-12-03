@@ -1,7 +1,14 @@
 #ifndef PRAYERTIMES_H
 #define PRAYERTIMES_H
 
+#ifdef ARDUINO
 #include <Arduino.h>
+#else
+#include <math.h>
+#ifndef PI
+#define PI 3.1415926535897932384626433832795
+#endif
+#endif
 
 
 // =================================
