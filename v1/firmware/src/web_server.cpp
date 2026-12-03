@@ -3451,6 +3451,10 @@ requestBody = String();
                     false
                 );
 
+            // Never return the OTA password itself
+            doc["otaPasswordSet"] =
+                storage_get_ota_password("").length() > 0;
+
             send_json(
                 request,
                 doc
@@ -3626,6 +3630,33 @@ requestBody = String();
             {
                 config["mqtt"]["enable"] =
                     doc["mqttEnable"].as<bool>();
+            }
+
+
+            // ------------------------------------------------
+            // OTA Password (8-32 characters; "" disables OTA)
+            // ------------------------------------------------
+
+            if (doc["otaPassword"].is<const char*>())
+            {
+                const char* otaPass =
+                    doc["otaPassword"].as<const char*>();
+
+                const size_t otaLen = strlen(otaPass);
+
+                if (otaLen != 0 && (otaLen < 8 || otaLen > 32))
+                {
+                    send_json_message(
+                        request,
+                        400,
+                        "{\"status\":\"error\",\"message\":\"OTA password must be 8-32 characters\"}"
+                    );
+
+                    requestBody = String();
+                    return;
+                }
+
+                config["ota"]["password"] = otaPass;
             }
 
 

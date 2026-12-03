@@ -21,6 +21,7 @@
 #include "rotary_menu.h"
 #include "api_client.h"
 #include "event_log.h"
+#include "boot_guard.h"
 
 
 // =================================
@@ -86,8 +87,11 @@ static void initialize_network_services()
     Serial.println("[INIT] OTA");
     OTA.begin();
 
-    Serial.println("[INIT] MQTT");
-    mqtt_init();
+    if (!boot_guard_safe_mode())
+    {
+        Serial.println("[INIT] MQTT");
+        mqtt_init();
+    }
 
     networkServicesInitialized = true;
 
@@ -124,6 +128,13 @@ void setup()
     // ---------------------------------
 
     print_version();
+
+
+    // ---------------------------------
+    // Boot-loop detection (OTA recovery)
+    // ---------------------------------
+
+    boot_guard_begin();
 
 
     // ---------------------------------
@@ -176,9 +187,13 @@ void setup()
 
     // ---------------------------------
     // Local Services (independent of Wi-Fi)
+    // Skipped in SAFE MODE after repeated crashes.
     // ---------------------------------
 
-    initialize_local_services();
+    if (!boot_guard_safe_mode())
+    {
+        initialize_local_services();
+    }
 
 
     // ---------------------------------
@@ -208,9 +223,12 @@ void setup()
     // Web Server
     // ---------------------------------
 
-    Serial.println("[INIT] Web Server");
+    if (!boot_guard_safe_mode())
+    {
+        Serial.println("[INIT] Web Server");
 
-    web_server_init();
+        web_server_init();
+    }
 
 
     // ---------------------------------
@@ -289,6 +307,34 @@ void setup()
 
 void loop()
 {
+    // ---------------------------------
+    // Boot guard (clears crash counter after stable uptime)
+    // ---------------------------------
+
+    boot_guard_loop();
+
+
+    // ---------------------------------
+    // SAFE MODE: Wi-Fi + OTA only, so a fixed image can be installed
+    // ---------------------------------
+
+    if (boot_guard_safe_mode())
+    {
+        wifi_loop();
+
+        if (wifi_connected())
+        {
+            initialize_network_services();
+        }
+
+        if (networkServicesInitialized)
+        {
+            OTA.handle();
+        }
+
+        return;
+    }
+
     // ---------------------------------
     // Hardware (Rotary / Stop / Buzzer)
     // ---------------------------------

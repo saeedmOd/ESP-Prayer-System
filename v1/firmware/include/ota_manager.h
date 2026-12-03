@@ -10,8 +10,9 @@ public:
     void begin();
     void handle();
 
-    // HTTP OTA - update from URL
-    bool updateFromURL(const String &url);
+    // HTTP OTA - update from URL. expectedMd5 (32 hex chars) is mandatory;
+    // the image is rejected if the downloaded data does not match.
+    bool updateFromURL(const String &url, const String &expectedMd5);
 
     // Status
     bool isUpdating();

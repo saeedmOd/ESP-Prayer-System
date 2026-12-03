@@ -17,12 +17,63 @@
 OTAManager OTA;
 
 
+static bool is_valid_md5(const String& md5)
+{
+    if (md5.length() != 32)
+    {
+        return false;
+    }
+
+    for (size_t i = 0; i < md5.length(); i++)
+    {
+        if (!isxdigit(static_cast<unsigned char>(md5[i])))
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+
 // ======================================================
 // OTA Initialization
 // ======================================================
 
 void OTAManager::begin()
 {
+
+    // ---------------------------------
+    // Policy
+    // ---------------------------------
+    //
+    // - ota.enable = false  -> network OTA is not started.
+    // - No ota.password     -> network OTA is not started (secure default),
+    //   unless built with -D OTA_ALLOW_NO_PASSWORD.
+    //   Set the password (8-32 characters) through
+    //   POST /api/settings/network {"otaPassword":"..."}.
+    //
+    // ArduinoOTA authenticates with the password and the image is checked
+    // by the core (MD5 sent by espota + 0xE9 image header) before the
+    // new firmware is activated.
+
+    if (!settings.otaEnable)
+    {
+        Serial.println(F("[OTA] Disabled in settings"));
+        return;
+    }
+
+    const bool hasPassword = settings.otaPassword[0] != '\0';
+
+#ifndef OTA_ALLOW_NO_PASSWORD
+    if (!hasPassword)
+    {
+        Serial.println(F("[OTA] NOT started: no OTA password configured"));
+        log_event("OTA", "ota_disabled_no_password", "system", "warn");
+        return;
+    }
+#endif
+
 
     // Set OTA hostname
     ArduinoOTA.setHostname(
@@ -31,7 +82,7 @@ void OTAManager::begin()
 
 
 
-    if (settings.otaPassword[0] != '\0')
+    if (hasPassword)
     {
         ArduinoOTA.setPassword(
             settings.otaPassword
@@ -152,6 +203,8 @@ void OTAManager::begin()
     // Start OTA service
     ArduinoOTA.begin();
 
+    initialized = true;
+
 
     Serial.println("--------------------------------");
 
@@ -176,6 +229,11 @@ void OTAManager::begin()
 void OTAManager::handle()
 {
 
+    if (!initialized)
+    {
+        return;
+    }
+
     ArduinoOTA.handle();
 
 }
@@ -195,9 +253,21 @@ void OTAManager::handle()
 // ======================================================
 
 bool OTAManager::updateFromURL(
-    const String &url
+    const String &url,
+    const String &expectedMd5
 )
 {
+
+    // The image must come with its MD5; Update.end() rejects the image
+    // (and keeps the running firmware) if the downloaded data differs.
+    if (!is_valid_md5(expectedMd5))
+    {
+        lastError = "Missing or invalid MD5";
+        Serial.println(F("[HTTP OTA] Rejected: expected MD5 required"));
+        log_event("OTA", "http_ota_rejected", "system", "fail", "no md5");
+        return false;
+    }
+
     if (url.length() == 0)
     {
         lastError = "Empty URL";
@@ -299,7 +369,7 @@ bool OTAManager::updateFromURL(
     // Start writing to flash
     // -------------------------------------------------
 
-    if (!Update.begin(contentLength))
+    if (!Update.begin(contentLength) || !Update.setMD5(expectedMd5.c_str()))
     {
         Serial.println(F("[HTTP OTA] Not enough space for update"));
 
