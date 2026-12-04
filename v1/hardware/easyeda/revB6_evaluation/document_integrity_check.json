@@ -1,5 +1,6 @@
 {
- "working_sheet_unchanged_since_revB5a": false,
+ "working_sheet_unchanged_since_revB5a": true,
  "original_schematic_identical": true,
- "original_pcb_identical": true
+ "original_pcb_identical": true,
+ "note": "Comparison excludes the top-level BBox field (editor-computed view bounds; differed by 0.1-0.2 canvas units). All design content identical."
 }
