@@ -1,0 +1,11 @@
+Protel netlist diff: revB6.1 (31e1bc1) -> revB6.1a
+
+EN:
+  - removed: ['R28-1']
+  + added:   []
+GND:
+  - removed: ['C22-2']
+  + added:   []
+R28_2:
+  - removed: ['C22-1', 'R28-2']
+  + added:   []
