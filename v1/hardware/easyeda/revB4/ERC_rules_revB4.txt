@@ -1,0 +1,20 @@
+Rule-based connectivity check revB4: 18/18 PASS (schematic review only)
+
+PASS  DC12 = PJ-002AH; pin1 centre pin -> VIN_5V_RAW
+PASS  DC12 pins 2 (sleeve) and 3 (switch) -> GND
+PASS  F1 bound to Bourns Style-2 footprint, VIN_5V_RAW -> +5V
+PASS  D1 pad1 (cathode) +5V, pad2 (anode) GND
+PASS  No mains nets remain
+PASS  AMS1117 3=+5V, 2=+3.3V, 4(TAB)=+3.3V, 1=GND
+PASS  C17 (+) +3.3V / GND; C4 (+) +3.3V / GND
+PASS  C16 across +3.3V/GND
+PASS  ESP-12F 8=+3.3V, 9=GND, 3=EN, 1=RESET, 2=ADC
+PASS  U2: 1 GND, 2 +3.3V, 3 GPIO5, 4 GPIO4, 5 SDA_5V, 6 SCL_5V, 7/8 PCA_VREF2
+PASS  R21 200k +5V->PCA_VREF2, C14 PCA_VREF2->GND
+PASS  Pull-ups R22/R23 +3.3V on GPIO4/5, R24/R25 +5V on SDA_5V/SCL_5V
+PASS  LCD1 on 5 V side; OLED 3.3 V side
+PASS  DFPlayer UART: GPIO14-R16-RX, TX-R1-GPIO12
+PASS  ADC divider R11 100k / R9 22k
+PASS  Values R1/R16 1K 1%, R9 22K 1%
+PASS  GPIO0/2/15 nets unchanged vs original
+PASS  No connectivity change vs rev B3
