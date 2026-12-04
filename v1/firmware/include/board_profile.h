@@ -9,10 +9,11 @@
 //   The NodeMCU field unit. Pin numbers are IDENTICAL to v1.11.5.
 //
 // BOARD_ESP12F_PCB_V1  (env:esp12f_pcb_v1)
-//   The unmanufactured ESP-12F EasyEDA board, schematic rev B
+//   The unmanufactured ESP-12F EasyEDA board, schematic rev B3
 //   (EasyEDA project Dfplayer_Athan_V1_revB): boot-safe strapping (D1),
-//   DFPlayer UART corrected (D2), no mains section (D8). NOT electrically equivalent to the NodeMCU unit and
-//   NOT validated on hardware.
+//   DFPlayer UART corrected (D2), no mains section (D8), PCA9306 I2C level
+//   shifter (rev B2). Pin numbers unchanged since rev B. NOT electrically
+//   equivalent to the NodeMCU unit and NOT validated on hardware.
 //
 // v1/docs/GPIO_MAP.md is generated from / checked against this file by
 // v1/tools/check_gpio_docs.py.
@@ -31,10 +32,10 @@
 #define ROTARY_SW_PIN         2    // GPIO2  | encoder push switch, external pull-ups R14 + R17 (must be HIGH at boot)
 #define STOP_BTN_PIN          0    // GPIO0  | FLASH key used as STOP after boot, external 10k pull-up (R15)
 #define BUZZER_PIN            15   // GPIO15 | buzzer driver base via 1k (R7); R18 10k pull-down keeps it LOW at boot
-#define DFPLAYER_RX_PIN       12   // GPIO12 | ESP receives <- R1 (10k) <- DFPlayer TX (corrected in schematic rev B, D2)
-#define DFPLAYER_TX_PIN       14   // GPIO14 | ESP transmits -> R16 (10k in rev B; 1k recommended, open) -> DFPlayer RX (rev B, D2)
-#define I2C_SDA_PIN           4    // GPIO4  | LCD backpack (+ optional DS3231)
-#define I2C_SCL_PIN           5    // GPIO5  | LCD backpack (+ optional DS3231)
+#define DFPLAYER_RX_PIN       12   // GPIO12 | ESP receives <- R1 (1k 1%) <- DFPlayer TX (corrected in schematic rev B, D2)
+#define DFPLAYER_TX_PIN       14   // GPIO14 | ESP transmits -> R16 (1k 1%, rev B2) -> DFPlayer RX (rev B, D2)
+#define I2C_SDA_PIN           4    // GPIO4  | 3.3 V side (R22 4.7k), OLED header; LCD via PCA9306 SDA1->SDA2 (rev B2)
+#define I2C_SCL_PIN           5    // GPIO5  | 3.3 V side (R23 4.7k), OLED header; LCD via PCA9306 SCL1->SCL2 (rev B2)
 
 #else  // BOARD_NODEMCU_V1 (default)
 

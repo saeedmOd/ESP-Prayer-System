@@ -6,7 +6,7 @@ Older documents in `v1/hardware/` that contradict this table are superseded.
 
 Two different boards exist and they are **not electrically equivalent**:
 - **NodeMCU field unit** — the hardware the deployed firmware runs on; pin numbers are identical to v1.11.5.
-- **ESP-12F PCB** — the unmanufactured EasyEDA design, schematic rev B (boot-safe strapping D1, DFPlayer UART D2, no mains D8). Not routed, not built, not validated.
+- **ESP-12F PCB** — the unmanufactured EasyEDA design, schematic rev B3 (boot-safe strapping D1, DFPlayer UART D2, no mains D8, PCA9306 I2C level shifter, 5 V input protection). Not routed, not built, not validated. ESP-12F pin numbers are unchanged since rev B; rev B2/B3 changed only passives, protection and the I2C level shifting.
 
 <!-- BEGIN GENERATED: board_profile.h -->
 
@@ -17,10 +17,10 @@ Two different boards exist and they are **not electrically equivalent**:
 | Encoder push switch | GPIO2 (`D4`) - encoder push switch; boot strap pin, must be HIGH at boot | GPIO2 (`2`) - encoder push switch, external pull-ups R14 + R17 (must be HIGH at boot) |
 | STOP button | not fitted | GPIO0 (`0`) - FLASH key used as STOP after boot, external 10k pull-up (R15) |
 | Buzzer driver | GPIO0 (`D3`) - buzzer; boot strap pin, must be HIGH at boot (hardware check pending) | GPIO15 (`15`) - buzzer driver base via 1k (R7); R18 10k pull-down keeps it LOW at boot |
-| DFPlayer link: ESP RX (from DFPlayer TX) | GPIO12 (`D6`) - ESP receives <- DFPlayer TX | GPIO12 (`12`) - ESP receives <- R1 (10k) <- DFPlayer TX (corrected in schematic rev B, D2) |
-| DFPlayer link: ESP TX (to DFPlayer RX via 1k) | GPIO14 (`D5`) - ESP transmits -> 1k -> DFPlayer RX | GPIO14 (`14`) - ESP transmits -> R16 (10k in rev B; 1k recommended, open) -> DFPlayer RX (rev B, D2) |
-| I2C SDA | GPIO4 (`4`) - D2, LCD backpack (+ optional DS3231) | GPIO4 (`4`) - LCD backpack (+ optional DS3231) |
-| I2C SCL | GPIO5 (`5`) - D1, LCD backpack (+ optional DS3231) | GPIO5 (`5`) - LCD backpack (+ optional DS3231) |
+| DFPlayer link: ESP RX (from DFPlayer TX) | GPIO12 (`D6`) - ESP receives <- DFPlayer TX | GPIO12 (`12`) - ESP receives <- R1 (1k 1%) <- DFPlayer TX (corrected in schematic rev B, D2) |
+| DFPlayer link: ESP TX (to DFPlayer RX via 1k) | GPIO14 (`D5`) - ESP transmits -> 1k -> DFPlayer RX | GPIO14 (`14`) - ESP transmits -> R16 (1k 1%, rev B2) -> DFPlayer RX (rev B, D2) |
+| I2C SDA | GPIO4 (`4`) - D2, LCD backpack (+ optional DS3231) | GPIO4 (`4`) - 3.3 V side (R22 4.7k), OLED header; LCD via PCA9306 SDA1->SDA2 (rev B2) |
+| I2C SCL | GPIO5 (`5`) - D1, LCD backpack (+ optional DS3231) | GPIO5 (`5`) - 3.3 V side (R23 4.7k), OLED header; LCD via PCA9306 SCL1->SCL2 (rev B2) |
 
 <!-- END GENERATED -->
 
@@ -49,5 +49,5 @@ Flash boot requires GPIO15 = LOW, GPIO0 = HIGH, GPIO2 = HIGH at reset
 ## I2C devices
 | Address | Device | Notes |
 |---|---|---|
-| 0x27 (or 0x3F) | LCD 1602 PCF8574 backpack | backpack pull-ups may be tied to 5 V — measure before connecting more devices |
+| 0x27 (or 0x3F) | LCD 1602 PCF8574 backpack | NodeMCU: backpack pull-ups may be tied to 5 V — measure before connecting more devices. ESP-12F PCB rev B3: LCD sits on the 5 V side of PCA9306 (SDA_5V/SCL_5V) |
 | 0x68 | DS3231 RTC (optional) | detected automatically at boot; firmware works without it |
