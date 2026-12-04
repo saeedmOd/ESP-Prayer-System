@@ -129,4 +129,18 @@ A mutation check (ledger same-day check removed) made 4 scheduler tests fail, co
 Host compiler used: Zig 0.13.0 (`zig cc/c++`, x86_64-windows-gnu) through gcc/g++ wrapper scripts.
 
 ## 6. Not verified / remaining work
-See `HARDWARE_VALIDATION_PLAN.md`. In short: nothing has run on an ESP8266 yet; RTC, ledger persistence, MQTT, OTA, safe mode, DFPlayer queue timing and boot-strap behaviour all need bench tests on the NodeMCU field unit before deployment. The ESP-12F PCB profile is untested and its schematic still needs the D2 UART correction before any layout work.
+See `HARDWARE_VALIDATION_PLAN.md`. In short: nothing has run on an ESP8266 yet; RTC, ledger persistence, MQTT, OTA, safe mode, DFPlayer queue timing and boot-strap behaviour all need bench tests on the NodeMCU field unit before deployment. The ESP-12F PCB profile is untested. Its schematic has been corrected in EasyEDA project `Dfplayer_Athan_V1_revB` (D2 UART, D8 mains removed; see `v1/hardware/easyeda/revB/`); the PCB has not been updated, routed or fabricated.
+
+## 7. Known limitations (accepted with Phase 1)
+1. **At-most-once playback.** The played-ledger is committed to flash *before* audio starts. A power failure or
+   reset after the commit but before (or during) playback means that Athan is **missed**, not repeated. This is the
+   intended trade-off (no duplicates); it is not exactly-once delivery.
+2. **MD5 is an integrity check, not authenticity.** MD5 (ArduinoOTA/espota and the HTTP pull update) detects corrupted
+   transfers; it does not prove who built the image. Anyone who knows the OTA password — or can change it — can
+   install firmware. Signed images (e.g. the ESP8266 core's signed-update support) are not implemented.
+3. **OTA is not production-secure** while the web interface is unauthenticated: a LAN client can set a new OTA
+   password through `/api/settings/network` and then upload firmware. Web authentication is a prerequisite for
+   calling OTA secure.
+4. **DS3231 offline recovery is unvalidated.** The RTC code path is build- and unit-tested only. Offline time
+   recovery is not validated until a DS3231 is physically installed on the NodeMCU field unit and the tests in
+   `HARDWARE_VALIDATION_PLAN.md` (A4, A5, B1–B3) pass.

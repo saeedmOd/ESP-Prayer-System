@@ -35,7 +35,7 @@ field unit; keep a unit on v1.11.5 as reference. Recovery path: re-flash the arc
 ## C. ESP-12F PCB (`env:esp12f_pcb_v1`) — after the schematic corrections, before layout
 | # | Item | Status |
 |---|---|---|
-| C1 | Correct DFPlayer UART in the schematic: GPIO12 must receive from DFPlayer TX, GPIO14 must drive DFPlayer RX through 1 kΩ (decision D2) | open |
-| C2 | Remove 220 V mains section; 5 V input from an external certified isolated adapter (decision D8) | open |
-| C3 | Verify ESP-12F pin numbering against the Ai-Thinker datasheet drawing | open |
+| C1 | Correct DFPlayer UART in the schematic: GPIO12 receives from DFPlayer TX, GPIO14 drives DFPlayer RX (decision D2) | done in rev B (schematic only); series resistor R16 is 10 kΩ — 1 kΩ value decision open |
+| C2 | Remove 220 V mains section; 5 V input from an external certified isolated adapter (decision D8) | done in rev B (schematic only); DC12 is the 5 V input, no input protection yet |
+| C3 | Verify ESP-12F pin numbering against the Ai-Thinker datasheet drawing | done: Ai-Thinker ESP-12F specification Table 2.2/2.3 matches symbol and footprint pads 1-16 |
 | C4 | Board bring-up: boot straps, current consumption, encoder on GPIO16, STOP on GPIO0, buzzer on GPIO15 | after fabrication |

@@ -1,0 +1,73 @@
+# Netlist diff: ORIGINAL schematic (before any session edits)  ->  Dfplayer_Athan_V1_revB/Sheet_1
+
+Components removed: AC1, F3, R20, U18
+Components added:   -
+Component value/footprint changes: R12: 100 -> 10K, R13: 100 -> 10K, R14: 100 -> 10K, R7: 100 -> 1K, R8: 100 -> 1K
+
+Nets that differ (pin membership):
+  +5V
+    - removed pins: ['U18-3']
+    + added pins:   ['DC12-1', 'POWER1-1', 'U1-VCC']
+  12V
+    - removed pins: ['DC12-1', 'POWER1-1']
+    + added pins:   -
+  C10_2
+    - removed pins: ['C10-2', 'U1-VCC']
+    + added pins:   -
+  DAC_L
+    - removed pins: -
+    + added pins:   ['CN1-3']
+  DAC_L_H
+    - removed pins: ['CN1-3']
+    + added pins:   -
+  DAC_R
+    - removed pins: -
+    + added pins:   ['CN1-2']
+  DAC_R_H
+    - removed pins: ['CN1-2']
+    + added pins:   -
+  FLASH
+    - removed pins: ['R7-2']
+    + added pins:   -
+  GND
+    - removed pins: ['ESP-12F-11', 'Q1-1', 'R17-1', 'U18-4']
+    + added pins:   ['C10-2', 'Q1-3']
+  GPIO12
+    - removed pins: ['R16-1']
+    + added pins:   ['R1-1']
+  GPIO14
+    - removed pins: ['R1-1']
+    + added pins:   ['R16-1']
+  GPIO15
+    - removed pins: ['R13-1', 'SW1-B']
+    + added pins:   ['R7-2']
+  GPIO16
+    - removed pins: -
+    + added pins:   ['R13-1', 'SW1-B']
+  GPIO2
+    - removed pins: -
+    + added pins:   ['ESP-12F-11', 'R14-1', 'R17-1', 'SW1-1']
+  L
+    - removed pins: ['AC1-2', 'F3-2']
+    + added pins:   -
+  N
+    - removed pins: ['AC1-1', 'R20-2', 'U18-1']
+    + added pins:   -
+  POWER1_2
+    - removed pins: -
+    + added pins:   ['POWER1-2', 'R8-2']
+  Q1_1
+    - removed pins: -
+    + added pins:   ['BUZ1-1', 'Q1-1']
+  Q1_3
+    - removed pins: ['BUZ1-1', 'Q1-3']
+    + added pins:   -
+  R14_1
+    - removed pins: ['R14-1', 'SW1-1']
+    + added pins:   -
+  R8_2
+    - removed pins: ['POWER1-2', 'R8-2']
+    + added pins:   -
+  U18_2
+    - removed pins: ['F3-1', 'R20-1', 'U18-2']
+    + added pins:   -
