@@ -1,4 +1,4 @@
-# V1 ESP-12F board — open items (Rev B6.1a review package (addendum rev. 2), 2026-12-04)
+# V1 ESP-12F board — open items (Rev B6.1a review package (addendum rev. 2 + ICSP back-powering analysis), 2026-12-04)
 
 Status: **OPEN** · **VERIFIED** (manufacturer documentation only) · **CALCULATED** · **PROPOSED** · **NOT PERFORMED** (physical) · **CLOSED**.
 PCB layout / routing / fabrication / ordering: NOT APPROVED. Original schematic and PCB unchanged (hash-checked). Design direction approved by owner; layout not approved.
@@ -51,5 +51,11 @@ PCB layout / routing / fabrication / ordering: NOT APPROVED. Original schematic 
 | 44 | NodeMCU field-unit backup (awaiting owner's physical COM7 identification) | NOT PERFORMED |
 | 45 | EN noise immunity with external BUTTON2 wiring (no EN capacitor in B6.1a); optional DNP capacitor footprint only with re-analysis | NOT PERFORMED |
 | 46 | Separate proposal (not implemented): remove one duplicate EN pull-up → 10 kΩ, 0.37 mA | PROPOSED (separate) || 47 | External EN paths: BUTTON2 pins 1/2 must be passive switches to BUTTON2 pin 5 (GND) only; actual wiring not verified | OPEN |
-| 48 | ICSP1 pin 2 (+3.3 V) / pin 4 (+5 V): programming adapter can power the rail and back-feed the TPS82130 output / +5 V side; UART phantom powering | OPEN (power-path risk, not analysed) |
+| 48 | ICSP1 back-powering: analysed (`ICSP_BACKPOWER_ANALYSIS.md`, 12 cases). Unsafe: programmer 5 V with main power (USB VBUS back-drive, USB 2.0 §7.2.1), programmer 5 V without main (unfused, 562 µF vs USB 10 µF), programmer 3.3 V (rail + undocumented U3 reverse path to +5 V), AVR-ISP mis-mate, 5 V-logic adapters. Safe only: main power on + 3.3 V-logic TX/RX/GND | ANALYSED (C/A) — corrective option decision OPEN |
 | 49 | Scope tests: power-up, unplug, slow/fast collapse, rapid cycling, injected PG/MR/VDD pulses (1–100 µs, repeated), MR-state VOL at 0.74 mA over temperature, U4 VDD minimum during Wi-Fi/DFPlayer activity | NOT PERFORMED |
+| 50 | ICSP corrective option: A (UART-only keyed header, power pins removed, optional 470 Ω on TX/RX) recommended; B sense-only pin; C ideal-diode/power-mux; D procedure (interim) | PROPOSED — awaiting owner decision; not implemented |
+| 51 | TPS82130 reverse current VOUT → VIN (body path) not documented by TI | OPEN (TI query / measurement) |
+| 52 | ESP8266 I/O injection (phantom-power) current not specified by Espressif | OPEN |
+| 53 | Programmer type for the ESP-12F board not defined (power-pin direction, logic level, regulator rating) | OPEN |
+| 54 | ADC_EX shares the programming header (would move under option A) | OPEN |
+| 55 | Interim rule: 3.3 V-logic adapter, TX/RX/GND only, DC12 powered before connecting UART, no AVR-ISP tools | PROPOSED (procedure) |
