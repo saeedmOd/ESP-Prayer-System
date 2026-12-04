@@ -1,4 +1,4 @@
-# V1 ESP-12F board — open items (Rev B6.1a review candidate (reset addendum), 2026-12-04)
+# V1 ESP-12F board — open items (Rev B6.1a review package (addendum rev. 2), 2026-12-04)
 
 Status: **OPEN** · **VERIFIED** (manufacturer documentation only) · **CALCULATED** · **PROPOSED** · **NOT PERFORMED** (physical) · **CLOSED**.
 PCB layout / routing / fabrication / ordering: NOT APPROVED. Original schematic and PCB unchanged (hash-checked). Design direction approved by owner; layout not approved.
@@ -50,4 +50,6 @@ PCB layout / routing / fabrication / ordering: NOT APPROVED. Original schematic 
 | 43 | All bench tests | NOT PERFORMED |
 | 44 | NodeMCU field-unit backup (awaiting owner's physical COM7 identification) | NOT PERFORMED |
 | 45 | EN noise immunity with external BUTTON2 wiring (no EN capacitor in B6.1a); optional DNP capacitor footprint only with re-analysis | NOT PERFORMED |
-| 46 | Separate proposal (not implemented): remove one duplicate EN pull-up → 10 kΩ, 0.37 mA | PROPOSED (separate) |
+| 46 | Separate proposal (not implemented): remove one duplicate EN pull-up → 10 kΩ, 0.37 mA | PROPOSED (separate) || 47 | External EN paths: BUTTON2 pins 1/2 must be passive switches to BUTTON2 pin 5 (GND) only; actual wiring not verified | OPEN |
+| 48 | ICSP1 pin 2 (+3.3 V) / pin 4 (+5 V): programming adapter can power the rail and back-feed the TPS82130 output / +5 V side; UART phantom powering | OPEN (power-path risk, not analysed) |
+| 49 | Scope tests: power-up, unplug, slow/fast collapse, rapid cycling, injected PG/MR/VDD pulses (1–100 µs, repeated), MR-state VOL at 0.74 mA over temperature, U4 VDD minimum during Wi-Fi/DFPlayer activity | NOT PERFORMED |
