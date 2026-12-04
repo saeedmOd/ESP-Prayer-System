@@ -1,0 +1,8 @@
+test_id,title,date_time,operator,unit_id,firmware_sha256,setup,steps_performed,measured_values,expected,result(PASS/FAIL/BLOCKED),evidence_files,notes
+A1,Boot-strap reliability (20 cold boots),,,,,,,,20/20 boots,,,
+A3,Offline start without RTC,,,,,,,,no crash; loop responsive,,,
+A6,Duplicate prevention (10 power cycles in window),,,,,,,,exactly one Athan per prayer,,,
+A10,MQTT reconnect + HA discovery,,,,,,,,auto-reconnect; entities present,,,
+A11,OTA rejected without password,,,,,,,,OTA not started,,,
+A15,Minimum free heap,,,,,,,,record value,,,
+B1,I2C idle voltage with LCD backpack,,,,,,,,<= 3.6 V on GPIO4/5,,,

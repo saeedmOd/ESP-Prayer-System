@@ -1,0 +1,2 @@
+b9e3bb58b3f0bb19e097400e795a1bf9e878362f8f73b745887cf5984b9a6a28  firmware_nodemcu_1.12.0-rc1.bin
+2c3ee43ffac39a8aac04389f560074efb4c05b2383d77be612352f2cf93a13de  firmware_nodemcu_1.12.0-rc1.elf

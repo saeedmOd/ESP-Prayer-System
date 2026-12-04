@@ -1,0 +1,43 @@
+SOFTWARE DRY RUN ONLY - synthetic 4 MiB images built from the candidate firmware and v1/firmware/data; no device involved.
+
+== 1. positive case: two identical reads, LittleFS at 0x300000 ==
+backup A: D:\Project\Dfplayer Athan\Dfplayer Athan\work\validation_package_V1_nodemcu\dry_run\synthetic_backup_A.bin  4194304 bytes  sha256 77336a1948aa163dfc352b3828165e0f03f5e7dd589cdf6ee99fa4fd0b73c8e6
+backup B: D:\Project\Dfplayer Athan\Dfplayer Athan\work\validation_package_V1_nodemcu\dry_run\synthetic_backup_B.bin  sha256 77336a1948aa163dfc352b3828165e0f03f5e7dd589cdf6ee99fa4fd0b73c8e6  -> IDENTICAL
+image magic at 0x0: 0xE9 -> OK
+LittleFS unpack rc=0, 8 files
+    audio.json
+    config.json
+    prayer.json
+    web/index.html
+    web/script.js
+    web/settings.html
+    web/style.css
+    web/wifi.html
+config.json present: YES
+RESULT: PASS - filesystem layout compatible with env:nodemcu
+exit code 0
+
+== 2. negative case: filesystem at 0x100000 (wrong layout) ==
+backup A: D:\Project\Dfplayer Athan\Dfplayer Athan\work\validation_package_V1_nodemcu\dry_run\synthetic_wrong_offset.bin  4194304 bytes  sha256 6aa8147333d4086e5acb029097cb2e2542749a9904c7a8d802b60c7b47fe9db7
+image magic at 0x0: 0xE9 -> OK
+LittleFS unpack rc=3, 0 files
+config.json present: NO
+RESULT: FAIL - DO NOT FLASH
+exit code 1
+
+== 3. negative case: second read differs by one byte ==
+backup A: D:\Project\Dfplayer Athan\Dfplayer Athan\work\validation_package_V1_nodemcu\dry_run\synthetic_backup_A.bin  4194304 bytes  sha256 77336a1948aa163dfc352b3828165e0f03f5e7dd589cdf6ee99fa4fd0b73c8e6
+backup B: D:\Project\Dfplayer Athan\Dfplayer Athan\work\validation_package_V1_nodemcu\dry_run\synthetic_backup_B_corrupt.bin  sha256 92289b75519ebdc2e8bcd737941d1b1c356dcdbdbde0424e63f568f50004703f  -> DIFFERENT
+image magic at 0x0: 0xE9 -> OK
+LittleFS unpack rc=0, 8 files
+    audio.json
+    config.json
+    prayer.json
+    web/index.html
+    web/script.js
+    web/settings.html
+    web/style.css
+    web/wifi.html
+config.json present: YES
+RESULT: FAIL - DO NOT FLASH
+exit code 1

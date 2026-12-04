@@ -35,7 +35,17 @@ field unit; keep a unit on v1.11.5 as reference. Recovery path: re-flash the arc
 ## C. ESP-12F PCB (`env:esp12f_pcb_v1`) — after the schematic corrections, before layout
 | # | Item | Status |
 |---|---|---|
-| C1 | Correct DFPlayer UART in the schematic: GPIO12 receives from DFPlayer TX, GPIO14 drives DFPlayer RX (decision D2) | done in rev B (schematic only); series resistor R16 is 10 kΩ — 1 kΩ value decision open |
-| C2 | Remove 220 V mains section; 5 V input from an external certified isolated adapter (decision D8) | done in rev B (schematic only); DC12 is the 5 V input, no input protection yet |
+| C1 | Correct DFPlayer UART in the schematic: GPIO12 receives from DFPlayer TX, GPIO14 drives DFPlayer RX (decision D2) | done in rev B (schematic only); rev B2: R16 and R1 = 1 kΩ (justification in revB2/REVB2_ELECTRICAL_REVIEW.md §6) |
+| C2 | Remove 220 V mains section; 5 V input from an external certified isolated adapter (decision D8) | done in rev B (schematic only); rev B2 adds F1 PTC + D1 TVS and '5V ONLY' marking (schematic only) |
 | C3 | Verify ESP-12F pin numbering against the Ai-Thinker datasheet drawing | done: Ai-Thinker ESP-12F specification Table 2.2/2.3 matches symbol and footprint pads 1-16 |
 | C4 | Board bring-up: boot straps, current consumption, encoder on GPIO16, STOP on GPIO0, buzzer on GPIO15 | after fabrication |
+
+## D. Rev B2 schematic items that need bench confirmation (after a board exists)
+| # | Item | Pass criterion |
+|---|---|---|
+| D1 | Input current at maximum DFPlayer volume + Wi-Fi TX | below F1 derated hold current at the enclosure temperature (1.68 A at 50 °C) |
+| D2 | Wrong-adapter test (12 V, current-limited supply) on a sacrificial board | record +5V peak and F1 trip time; decide whether an OVP switch is required |
+| D3 | I²C levels on GPIO4/GPIO5 with the actual LCD backpack and OLED | ≤ 3.6 V high level; LCD and OLED both respond |
+| D4 | DFPlayer UART with R16 = R1 = 1 kΩ | 1000 commands, 0 errors; responses decoded |
+| D5 | AMS1117 tab temperature at full load | within the datasheet limit with margin |
+| D6 | A0 with 5.0 V on ADC_EX | reading ≤ 1023 counts, matching ≈ 0.90 V |

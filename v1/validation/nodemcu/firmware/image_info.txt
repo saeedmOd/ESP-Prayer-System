@@ -1,0 +1,8 @@
+esptool.py v3.0
+Image version: 1
+Entry point: 4010f480
+2 segments
+
+Segment 1: len 0x00d60 load 0x4010f000 file_offs 0x00000008 []
+Segment 2: len 0x00028 load 0x3fff20b8 file_offs 0x00000d70 [DRAM]
+Checksum: 2b (valid)
