@@ -1,4 +1,4 @@
-# V1 ESP-12F board — open items (Rev B6.1a review package (addendum rev. 2 + ICSP back-powering analysis), 2026-12-04)
+# V1 ESP-12F board — open items (Rev B6.1a review package (addendum rev. 2 + ICSP back-powering decisions), 2026-12-04)
 
 Status: **OPEN** · **VERIFIED** (manufacturer documentation only) · **CALCULATED** · **PROPOSED** · **NOT PERFORMED** (physical) · **CLOSED**.
 PCB layout / routing / fabrication / ordering: NOT APPROVED. Original schematic and PCB unchanged (hash-checked). Design direction approved by owner; layout not approved.
@@ -59,3 +59,5 @@ PCB layout / routing / fabrication / ordering: NOT APPROVED. Original schematic 
 | 53 | Programmer type for the ESP-12F board not defined (power-pin direction, logic level, regulator rating) | OPEN |
 | 54 | ADC_EX shares the programming header (would move under option A) | OPEN |
 | 55 | Interim rule: 3.3 V-logic adapter, TX/RX/GND only, DC12 powered before connecting UART, no AVR-ISP tools | PROPOSED (procedure) |
+| 56 | UART TX/RX series resistors: not selected; timing not limiting (calc. < 5 % of bit time up to 1 kΩ, assumed capacitances); no Espressif injection limit → interface buffer with specified Ioff to be evaluated | UNDER EVALUATION / OPEN |
+| 57 | Real adapter/cable capacitance and output impedance; UART edge measurement at 460 800 Bd | NOT PERFORMED |
