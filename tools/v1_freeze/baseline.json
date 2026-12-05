@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "description": "V1 shared-code freeze baseline (freeze plan steps F1-F3, approved by owner 2026-12-05). V1 builds against common/lib through v1/firmware/platformio.ini lib_extra_dirs.",
+  "baseline_tag": "v1-common-baseline-1",
+  "baseline_commit": "a83ec41d2bd31b2174f1f64f29b5d5683beac4e9",
+  "frozen_trees": {
+    "common/lib": "d0abd89a49a676d99472e9ce2fce0c55448af6c4"
+  },
+  "recorded_trees": {
+    "common/lib/prayer_engine": "a4cc1f2b4b4b5c9638a167d2521a6d6a0d64ca20",
+    "common/lib/athan_core": "b4c64bd90104729fd7d101451abde00f94847a3f",
+    "v1/firmware": "1971459126eac5e7edd328db4be9af24ab6b2a08"
+  },
+  "recorded_blobs": {
+    "common/lib/athan_core/library.json": "c5b2f4becaf7ed63e2a9073ef64ac6ff68e86fd0",
+    "common/lib/athan_core/src/AthanTime.cpp": "7303b5f5e20da6682dc822015a68b2b6399d176c",
+    "common/lib/athan_core/src/AthanTime.h": "f92a03bfae4f2a5e0a4a118442a6fec395b73fc1",
+    "common/lib/athan_core/src/EventLedger.cpp": "7611345424e4b47bb534e7377d1f66f250237617",
+    "common/lib/athan_core/src/EventLedger.h": "409fddc89683713d7b6f41c22bb3dcdd2b2dbf3b",
+    "common/lib/prayer_engine/library.json": "659bb005b009803d47133507a59d3593ed6ae452",
+    "common/lib/prayer_engine/src/PrayerTimes.cpp": "a777c7485ecae9bda66a5a05bb7a5418d912aa07",
+    "common/lib/prayer_engine/src/PrayerTimes.h": "f645d386710f88cf493c3e73498fd411e2930e59"
+  },
+  "reference_images_sha256": {
+    "nodemcu": "b9e3bb58b3f0bb19e097400e795a1bf9e878362f8f73b745887cf5984b9a6a28",
+    "esp12f_pcb_v1": "287d6dec88fd079517c0b29d7d5d5280b117867596ffc971cb0331f49d9913f4"
+  },
+  "change_marker": "V1-CHANGE:",
+  "notes": [
+    "common/lib is frozen as the V1 shared baseline. ESP32 development must not edit it; new shared ESP32 code lives in a separate location.",
+    "An approved V1 change to common/lib must update frozen_trees in this file in a commit whose message contains the change marker.",
+    "Prayer-engine provenance is unknown pending confirmation; the engine is not attributed and not to be published."
+  ]
+}
