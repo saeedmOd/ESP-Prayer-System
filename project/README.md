@@ -23,4 +23,4 @@ Start here: [00_START_HERE.md](00_START_HERE.md)
 
 ## Firmware
 
-The device firmware is maintained in its own repository: https://github.com/saeedmOd/ESP-Prayer-System
+The device firmware is in this repository, at the root (`v1/`, `v2/`, `common/`).
