@@ -1,0 +1,1 @@
+minimp3.h and LICENSE fetched unmodified on 2026-12-05 from https://github.com/lieff/minimp3 (master), licence CC0 1.0.

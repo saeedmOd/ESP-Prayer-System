@@ -1,0 +1,15 @@
+{
+ "method": "SHA-256 of key-sorted compact JSON of api('getSource') minus BBox vs 00_pre_change_snapshot",
+ "original_schematic": {
+  "doc": "a2c6d6339c5f4ef6963c6453effb5588",
+  "snapshot": "bdab0a23cc180c44c4b245f85b852281e366a5c212efe02b0b89d7475b5099d9",
+  "current": "bdab0a23cc180c44c4b245f85b852281e366a5c212efe02b0b89d7475b5099d9",
+  "identical": true
+ },
+ "original_pcb": {
+  "doc": "d849f4c428ff41a8b34306eb3ef75c6a",
+  "snapshot": "f318805edf7be72fbf87bfffd6843748d6cf3d274f4ac4677b7f6e5943373ea5",
+  "current": "f318805edf7be72fbf87bfffd6843748d6cf3d274f4ac4677b7f6e5943373ea5",
+  "identical": true
+ }
+}

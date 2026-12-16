@@ -1,0 +1,52 @@
+# Rule-based ERC — Dfplayer_Athan_V1_revB, rev B2 (EasyEDA netlist export)
+Classification: SCHEMATIC REVIEW (no physical test)
+
+[PASS] all pins of new parts connected
+[PASS] AMS1117 TAB connected
+[PASS] VIN_5V_RAW = DC12 pin 1 -> F1 only (no load ahead of the fuse)
+[PASS] F1 output on +5V
+[PASS] TVS D1 cathode (K) on +5V, anode (A) on GND
+[PASS] DC12 sleeve pins on GND
+[PASS] A0 divider topology ADC_EX-R11-ADC-R9-GND
+[PASS] R9 = 22K 1%
+[PASS] GPIO4 (3.3 V SDA) = ESP pin 13, U2 SDA1, R22, OLED SDA
+[PASS] GPIO5 (3.3 V SCL) = ESP pin 14, U2 SCL1, R23, OLED SCL
+[PASS] SDA_5V = U2 SDA2, R24, LCD SDA
+[PASS] SCL_5V = U2 SCL2, R25, LCD SCL
+[PASS] GPIO4: every pull-up returns to +3.3V (none to 5 V)
+[PASS] GPIO5: every pull-up returns to +3.3V (none to 5 V)
+[PASS] U2 VREF1 = +3.3V, GND
+[PASS] U2 EN tied to VREF2, 200k to +5V, 100 pF to GND (TI Fig. 9-1)
+[PASS] OLED header VCC = +3.3V
+[PASS] TXD0 only to ICSP (OLED removed from TX)
+[PASS] C16 100 nF between +3.3V and GND
+[PASS] ESP-12F VCC and bulk C13 on +3.3V
+[PASS] AMS1117 pads: 1 GND, 2 VOUT, 3 VIN, 4 TAB=VOUT
+[PASS] DFPlayer UART series resistors R16, R1 = 1K
+[PASS] UART path unchanged (D2)
+[PASS] EN / RESET net names; no GPIO3/GPIO1 names on control nets
+[PASS] single 5 V LED: POWER1 + R8 1K ('1V'+R4 removed)
+[PASS] strap EN high
+[PASS] strap RST high
+[PASS] strap GPIO15 low
+[PASS] strap GPIO0 high
+[PASS] strap GPIO2 high
+[PASS] strap TXD0 not pulled low
+[PASS] no mains/12 V nets
+[PASS] no rail merges
+[PASS] single-pin nets limited to pre-existing GPI10
+
+Result: 34 PASS / 0 FAIL
+
+Unconnected pins (all intentional / pre-existing):
+  AUX1: 4(4)
+  BUTTON2: 3(3), 4(4)
+  ESP-12F: 17(CS0), 18(MISO), 19(IO9), 21(MOSI), 22(SCLK)
+  FLASH1: 2(2), 4(4)
+  RESET1: 2(2), 4(4)
+  SW1: MT1(MT1), MT2(MT2)
+  U1: BUSY(BUSY), USB-(USB-), USB+(USB+), ADKEY2(ADKEY_2), ADKEY1(ADKEY_1), IO2(IO_2), IO1(IO_1)
+
+Structural check (EasyEDA helper, wires/labels):
+  rev B 59 findings, rev B2 55 findings, new in B2: none
+  (remaining findings are wires ending on net flags, which the helper does not count as connections; connectivity is taken from the netlist)

@@ -1,0 +1,10 @@
+Netlist diff revB4 -> revB5
+
+== Components ==
+  C10: ['CAP-SMD_BD6.3-L6.6-W6.6-FD', '100uF'] -> ['CAP-SMD_D6.3_NICHICON_CHIP_STD', '100uF 16V']
+  C13: ['CAP-SMD_BD6.3-L6.6-W6.6-FD', '100uF'] -> ['CAP-SMD_D6.3_NICHICON_CHIP_STD', '100uF 16V']
+  C17: ['CASE-B_3528', '22uF Ta'] -> ['CASE-B_3528-21_AVX_REFLOW', '22uF Ta']
+  C4: ['CAP-SMD_BD6.3-L6.6-W6.6-FD', '100uF'] -> ['CAP-SMD_D6.3_NICHICON_CHIP_STD', '100uF 16V']
+  U2: ['SSOP-8_L2.0-W2.3-P0.50-LS3.1-BR', 'PCA9306DCUR'] -> ['VSSOP-8_TI_DCU0008A', 'PCA9306DCUR']
+
+== Pin-to-net changes ==

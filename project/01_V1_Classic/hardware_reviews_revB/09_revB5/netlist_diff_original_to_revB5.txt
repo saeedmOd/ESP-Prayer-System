@@ -1,0 +1,88 @@
+Netlist diff ORIGINAL -> revB5
+
+== Components ==
+  1V: ['LED0805-R-RD', 'TJ-S2012SW8TGLC9Y-A5'] -> None
+  AC1: ['CONN-TH_XY126V-5.0-2P', 'XY126V-5.0-2P'] -> None
+  C10: ['CAP-SMD_BD6.3-L6.6-W6.6-FD', '100uF'] -> ['CAP-SMD_D6.3_NICHICON_CHIP_STD', '100uF 16V']
+  C13: ['CAP-SMD_BD6.3-L6.6-W6.6-FD', '100uF'] -> ['CAP-SMD_D6.3_NICHICON_CHIP_STD', '100uF 16V']
+  C14: None -> ['C0603', '100pF C0G 50V']
+  C16: None -> ['C0603', '100nF X7R 50V']
+  C17: None -> ['CASE-B_3528-21_AVX_REFLOW', '22uF Ta']
+  C4: ['CAP-SMD_BD6.3-L6.6-W6.6-FD', '100uF'] -> ['CAP-SMD_D6.3_NICHICON_CHIP_STD', '100uF 16V']
+  D1: None -> ['SMB_L4.6-W3.6-LS5.3-RD', 'SMBJ5.0A']
+  DC12: ['DC-IN-TH_DC005', 'DC005-2.0MM'] -> ['DC-IN-TH_PJ-002AH', 'PJ-002AH']
+  F1: None -> ['F1812_BOURNS_MF-MSMF_STYLE2', 'MF-MSMF200/16X']
+  F3: ['1808-FUSE-HOLDER-SMD-FP', '1808 FUSE-HOLDER-SMD'] -> None
+  R1: ['R1206', '10K'] -> ['R1206', '1K 1%']
+  R16: ['R1206', '10K'] -> ['R1206', '1K 1%']
+  R20: ['RES-TH_L12.5-W6.7-P7.50-D0.8-S3.20', 'Varistor 471K'] -> None
+  R21: None -> ['R0603', '200K 1%']
+  R22: None -> ['R0603', '4.7K 1%']
+  R23: None -> ['R0603', '4.7K 1%']
+  R24: None -> ['R0603', '10K 1%']
+  R25: None -> ['R0603', '10K 1%']
+  R4: ['R1206', '100'] -> None
+  R9: ['R1206', '47K'] -> ['R1206', '22K 1%']
+  U18: ['5V-700MA', '5V-700MA'] -> None
+  U2: None -> ['VSSOP-8_TI_DCU0008A', 'PCA9306DCUR']
+
+== Pin-to-net changes ==
+  1V-1: +5V -> None
+  1V-2: 1V_2 -> None
+  27-1: GPIO3 -> EN
+  27-2: GPIO3 -> EN
+  5V_TO_3.1V-4: None -> +3.3V
+  AC1-1: N -> None
+  AC1-2: L -> None
+  BUTTON2-2: GPIO3 -> EN
+  C14-1: None -> PCA_VREF2
+  C14-2: None -> GND
+  C16-1: None -> +3.3V
+  C16-2: None -> GND
+  C17-1: None -> +3.3V
+  C17-2: None -> GND
+  D1-1: None -> +5V
+  D1-2: None -> GND
+  DC12-1: 12V -> VIN_5V_RAW
+  ESP-12F-3: GPIO3 -> EN
+  F1-1: None -> VIN_5V_RAW
+  F1-2: None -> +5V
+  F3-1: U18_2 -> None
+  F3-2: L -> None
+  LCD1-3: GPIO4 -> SDA_5V
+  LCD1-4: GPIO5 -> SCL_5V
+  OLED_I2C-1: +5V -> +3.3V
+  OLED_I2C-3: TX -> GPIO5
+  POWER1-1: 12V -> +5V
+  R1-1: GPIO14 -> GPIO12
+  R16-1: GPIO12 -> GPIO14
+  R16-2: R16_2 -> U1_RX
+  R19-2: GPIO3 -> EN
+  R20-1: U18_2 -> None
+  R20-2: N -> None
+  R21-1: None -> +5V
+  R21-2: None -> PCA_VREF2
+  R22-1: None -> +3.3V
+  R22-2: None -> GPIO4
+  R23-1: None -> +3.3V
+  R23-2: None -> GPIO5
+  R24-1: None -> +5V
+  R24-2: None -> SDA_5V
+  R25-1: None -> +5V
+  R25-2: None -> SCL_5V
+  R3-2: GPIO3 -> EN
+  R4-1: GND -> None
+  R4-2: 1V_2 -> None
+  U1-RX: R16_2 -> U1_RX
+  U18-1: N -> None
+  U18-2: U18_2 -> None
+  U18-3: +5V -> None
+  U18-4: GND -> None
+  U2-1: None -> GND
+  U2-2: None -> +3.3V
+  U2-3: None -> GPIO5
+  U2-4: None -> GPIO4
+  U2-5: None -> SDA_5V
+  U2-6: None -> SCL_5V
+  U2-7: None -> PCA_VREF2
+  U2-8: None -> PCA_VREF2

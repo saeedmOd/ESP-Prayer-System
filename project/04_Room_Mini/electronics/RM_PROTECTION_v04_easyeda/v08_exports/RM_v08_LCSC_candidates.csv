@@ -1,0 +1,75 @@
+﻿Designators/Value,MPN target,LCSC candidate,Library footprint / class,Class,Status
+U1,BQ24074RGTR,C54313,QFN-16_L3.0-W3.0-P0.50-TL-EP1.7,Extended,OK
+U2,TPS70933DBVR,C89347,SOT-23-5_L3.0-W1.7-P0.95,Extended,OK
+U3-U6,TLV3011BIDBVR,C20345920,SOT-23-6_L2.9-W1.6-P0.95,Extended,Check stock
+U7,TUSB320LAIRWBR,C132554,X2QFN-12_L1.6-W1.6-P0.40,Extended,OK
+U8,TPD2S300YFFR,C2650411,DSBGA-9_L1.4-W1.3-P0.40,Extended,0.4 mm BGA: needs PCBA
+U10,ESP32-C3-MINI-1-N4X,C9900340103,WIFIM-SMD_ESP32-C3-MINI-1,-,"Unclassified C99… number: confirm availability; fallback C5290152 (N4, not N4X)"
+U11,TCA9535PWR,C130204,TSSOP-24_L7.8-W4.4-P0.65,Extended,OK
+U20,MAX98357AETE+T,C910544,TQFN-16 EP1.5,Extended,Two footprint variants (EP1.5 / EP1.1): check against the ADI drawing [NP]
+U21,"PCA9633DP1,118",C88381,TSSOP-8_L3.0-W3.0-P0.65,Extended,OK
+U22,TPS63802DLAR,C704850,VSON-HR-10_L3.0-W2.0-P0.50,-,Datasheet: VSON-HR [V]; do not use C2845237 (plain VSON)
+U23,TLV320DAC3100IRHBR,C179677,LFCSP-32_L5.0-W5.0-P0.50-EP,Extended,OK
+U24,TLV75518PDBVR,C2877863,SOT-23-5,Extended,OK
+U25 (DNP),TLV75530PDBVR,C507268,SOT-23-5,Extended,DNP
+U26,DS3231SN#T&R,C9866,SOIC-16_L10.3-W7.5-P1.27,Extended,OK; large footprint
+D3,TVS1400DRVR,C1975229,WSON-6_L2.0-W2.0-P0.65-EP,Extended,OK
+D4,USBLC6-2SC6,C2827654,SOT-23-6,Extended,Confirm manufacturer (ST)
+"D2,D20",MBR0520LT1G,C23848,SOD-123,Extended,OK
+D1,MMSZ5240B (10V),C21564,SOD-123,Extended,MPN not previously fixed [P]
+D25-D27,TPD1E10B06DPYR,C48260,X1SON-2_L1.0-W0.6,Extended,OK
+D28,"BAT54,215",C85084,SOT-23,-,Verified via product lookup
+D21-D23,KT-0603Y (amber/yellow),C2287,LED0603,Extended,[P] color/brightness to be checked
+D24,KT-0603GH (green),C9900005170,LED0603,-,[P] C99… number: confirm
+"Q1,Q2,Q4,Q5,Q20",AO3400A,C20917,SOT-23-3,Basic,OK
+Q3,AO3401A,C15127,SOT-23,Basic,OK
+F1,MF-MSMF150/24X-2,C78695,F1812,Extended,OK
+L1,XFL4015-471MEC,C18221164,IND-SMD_L4.0-W4.0 (XFL4020 name),Extended,Footprint name says XFL4020: check against Coilcraft drawing [NP]
+FB1,BLM18PG221SN1D,C80165,L0603,Extended,[P] check current rating vs DAC load
+"C90,C91",GRM21BZ71A226ME15L (22uF 10V X7R 0805),C907991,C0805,Extended,DC-bias check still open; 1206 alternative C87996 CL31B226KPHNNNE
+J1,TYPE-C-31-M-12 (16P),C165948,USB-C_SMD-TYPE-C-31-M-12,Extended,[P] check pinout against J1 symbol before conversion
+J2,S3B-PH-K-S (side) / B3B-PH-K-S (top),C157929,CONN-TH 3P 2.0,Extended,Mechanical decision: side vs top entry
+"J3,J20,TH1-TH3",S2B-PH-K-S (side),C173752,CONN-TH 2P 2.0,Extended,5 connectors: area concern
+J21,Molex 104031-0811,NOT IN LIBRARY,-,-,"Custom footprint from Molex drawing, or substitute LCSC socket"
+J23,TRRS 3.5 mm,C3038674 (KH-PJ-320A-Z) [P],AUDIO-TH,Extended,"Not decided: THT vs SMD, CTIA pinout"
+SW1,PEC11R-2215F-S0024,NOT IN LIBRARY,-,-,Only 4015F/4220K/4215K available: custom footprint from Bourns drawing
+SW2,B3F-4050,C86707,KEY-TH_4P 12x12,Extended,OK
+BZ1,CMI-9605IC-0380T,NOT IN LIBRARY (0580T = C3811713),BUZ-TH_BD9.6-P5.00,Extended,Use the 0580T footprint after confirming identical body [A]
+BT1,MYOUNG BS-12-B2AA002 (CR1220 SMD),C964721,BAT-SMD_BS-12-B2AA002,Extended,Large footprint (~Ø15 mm)
+10k 0603 1%,0603WAF1002T5E,C25804,,Basic,[W] library snapshot 2026-12-07
+100k 0603 1%,0603WAF1003T5E,C25803,,Basic,[W] library snapshot 2026-12-07
+4.7k,0603WAF4701T5E,C23162,,Basic,[W] library snapshot 2026-12-07
+1k,0603WAF1001T5E,C21190,,Basic,[W] library snapshot 2026-12-07
+100R,0603WAF1000T5E,C22775,,Basic,[W] library snapshot 2026-12-07
+68R,0603WAF680JT5E,C27592,,Extended,[W] library snapshot 2026-12-07
+3.01k,0603WAF3011T5E,C22991,,Extended,[W] library snapshot 2026-12-07
+1.62k,0603WAF1621T5E,C22844,,Extended,[W] library snapshot 2026-12-07
+2.4k,0603WAF2401T5E,C22940,,Basic,[W] library snapshot 2026-12-07
+68k,0603WAF6802T5E,C23231,,Basic,[W] library snapshot 2026-12-07
+887k,0603WAF8873T5E,C23259,,Extended,[W] library snapshot 2026-12-07
+200k,0603WAF2003T5E,C25811,,Basic,[W] library snapshot 2026-12-07
+562k,0603WAF5623T5E,C23205,,Extended,[W] library snapshot 2026-12-07
+511k,0603WAF5113T5E,C23194,,Extended,[W] library snapshot 2026-12-07
+91k,0603WAF9102T5E,C23265,,Extended,[W] library snapshot 2026-12-07
+20k,0603WAF2002T5E,C4184,,Basic,[W] library snapshot 2026-12-07
+1M,0603WAF1004T5E,C22935,,Basic,[W] library snapshot 2026-12-07
+0R,0603WAF0000T5E,C21189,,Basic,[W] library snapshot 2026-12-07
+33R 0402,0402WGF330JTCE,C25105,,Basic,[W] library snapshot 2026-12-07
+2.2k 0402,0402WGF2201TCE,C25879,,Basic,[W] library snapshot 2026-12-07
+4.42k 0.1%,RT0603BRD074K42L,C861442,,Extended (stock unknown),[W] library snapshot 2026-12-07
+100k 0.1%,RT0603BRD07100KL,C122538,,Extended (STOCK 0),[W] library snapshot 2026-12-07
+124k 0.1%,RT0603BRD07124KL,C861097,,Extended (stock unknown),[W] library snapshot 2026-12-07
+3.09k 0.1%,RT0603BRD073K09L,C861371,,Extended (stock unknown),[W] library snapshot 2026-12-07
+110k 0.1%,RT0603BRD07110KL,C326736,,Extended,[W] library snapshot 2026-12-07
+8.2k 0.1%,RT0603BRD078K2L,C861589,,Extended (stock unknown),[W] library snapshot 2026-12-07
+100nF 0603 50V X7R,CC0603KRX7R9BB104,C14663,,Basic,[W] library snapshot 2026-12-07
+100nF 0603 25V,CL10B104KA8NNNC,C1590,,Extended,[W] library snapshot 2026-12-07
+1uF 25V 0603,CL10A105KA8NNNC,C5673,,Extended,[W] library snapshot 2026-12-07
+2.2uF 10V 0603,CL10A225KO8NNNC,C23630,,Basic,[W] library snapshot 2026-12-07
+470nF 0603,CL10A474KO8NNNC,NOT FOUND,,-,[W] library snapshot 2026-12-07
+10nF 0603,CL10B103KB8NNNC,C1589,,Extended,[W] library snapshot 2026-12-07
+10uF 0603,CL10A106MQ8NNNC,C1691,,Extended,[W] library snapshot 2026-12-07
+10uF 0805,CL21A106KAYNNNE,C15850,,Basic,[W] library snapshot 2026-12-07
+100nF 0402,CL05B104KO5NNNC,C1525,,Basic,[W] library snapshot 2026-12-07
+1uF 0402,CL05A105KA5NQNC,C52923,,Basic,[W] library snapshot 2026-12-07
+220uF 6.3V polymer CASE-B,TBD,TBD,,-,[W] library snapshot 2026-12-07

@@ -1,0 +1,12 @@
+{
+ "original_schematic_identical": true,
+ "original_pcb_identical": true,
+ "hashes": {
+  "sch": "bdab0a23cc180c44c4b245f85b852281e366a5c212efe02b0b89d7475b5099d9",
+  "pcb": "f318805edf7be72fbf87bfffd6843748d6cf3d274f4ac4677b7f6e5943373ea5"
+ },
+ "snapshot": {
+  "sch": "bdab0a23cc180c44c4b245f85b852281e366a5c212efe02b0b89d7475b5099d9",
+  "pcb": "f318805edf7be72fbf87bfffd6843748d6cf3d274f4ac4677b7f6e5943373ea5"
+ }
+}

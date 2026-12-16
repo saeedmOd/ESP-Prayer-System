@@ -1,0 +1,31 @@
+# Netlist diff: Dfplayer_Athan_AC/Sheet_1 (current, after session review edits)  ->  Dfplayer_Athan_V1_revB/Sheet_1
+
+Components removed: AC1, F3, R20, U18
+Components added:   -
+Component value/footprint changes: -
+
+Nets that differ (pin membership):
+  +5V
+    - removed pins: ['U18-3']
+    + added pins:   ['DC12-1', 'POWER1-1']
+  12V
+    - removed pins: ['DC12-1', 'POWER1-1']
+    + added pins:   -
+  GND
+    - removed pins: ['U18-4']
+    + added pins:   -
+  GPIO12
+    - removed pins: ['R16-1']
+    + added pins:   ['R1-1']
+  GPIO14
+    - removed pins: ['R1-1']
+    + added pins:   ['R16-1']
+  L
+    - removed pins: ['AC1-2', 'F3-2']
+    + added pins:   -
+  N
+    - removed pins: ['AC1-1', 'R20-2', 'U18-1']
+    + added pins:   -
+  U18_2
+    - removed pins: ['F3-1', 'R20-1', 'U18-2']
+    + added pins:   -

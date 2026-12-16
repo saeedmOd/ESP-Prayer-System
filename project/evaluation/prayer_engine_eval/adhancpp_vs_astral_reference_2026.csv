@@ -1,0 +1,13 @@
+comparison,city,prayer,mean_min,max_abs_min,displayed_max_abs,days_displayed_differs
+adhan-cpp (exact) vs astral reference,AbuDhabi,fajr,0.08,0.13,1,22
+adhan-cpp (exact) vs astral reference,AbuDhabi,sunrise,-0.21,0.25,1,81
+adhan-cpp (exact) vs astral reference,AbuDhabi,dhuhr,0.0,0.18,1,23
+adhan-cpp (exact) vs astral reference,AbuDhabi,asr,-0.01,0.42,1,92
+adhan-cpp (exact) vs astral reference,AbuDhabi,maghrib,0.2,0.25,1,63
+adhan-cpp (exact) vs astral reference,AbuDhabi,isha,-0.09,0.16,1,32
+adhan-cpp (exact) vs astral reference,AlAin,fajr,0.08,0.26,1,21
+adhan-cpp (exact) vs astral reference,AlAin,sunrise,-0.21,0.25,1,78
+adhan-cpp (exact) vs astral reference,AlAin,dhuhr,0.0,0.17,1,35
+adhan-cpp (exact) vs astral reference,AlAin,asr,-0.01,0.42,1,80
+adhan-cpp (exact) vs astral reference,AlAin,maghrib,0.2,0.25,1,65
+adhan-cpp (exact) vs astral reference,AlAin,isha,-0.09,0.16,1,37

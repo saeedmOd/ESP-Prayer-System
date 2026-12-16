@@ -1,0 +1,152 @@
+[
+ {
+  "check": "All retained pins keep their net (revB5a -> revB6)",
+  "result": "PASS",
+  "detail": "[]"
+ },
+ {
+  "check": "Removed parts absent (AMS1117 '5V_TO_3.1V', C17, R6, R12-R15, R17-R19)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "All 11 new parts present (U3, C18-C22, R26-R28, RN1, RN2)",
+  "result": "PASS",
+  "detail": "set()"
+ },
+ {
+  "check": "No unexpected parts",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "R6 (+3.3V/RESET) -> RN1 element 1, pins 1/5",
+  "result": "PASS",
+  "detail": "['+3.3V', 'RESET']"
+ },
+ {
+  "check": "R19 (+3.3V/EN) -> RN1 element 2, pins 2/6",
+  "result": "PASS",
+  "detail": "['+3.3V', 'EN']"
+ },
+ {
+  "check": "R13 (+3.3V/GPIO16) -> RN1 element 3, pins 3/7",
+  "result": "PASS",
+  "detail": "['+3.3V', 'GPIO16']"
+ },
+ {
+  "check": "R12 (+3.3V/GPIO13) -> RN1 element 4, pins 4/8",
+  "result": "PASS",
+  "detail": "['+3.3V', 'GPIO13']"
+ },
+ {
+  "check": "R15 (+3.3V/FLASH) -> RN2 element 1, pins 1/5",
+  "result": "PASS",
+  "detail": "['+3.3V', 'FLASH']"
+ },
+ {
+  "check": "R17 (+3.3V/GPIO2) -> RN2 element 2, pins 2/6",
+  "result": "PASS",
+  "detail": "['+3.3V', 'GPIO2']"
+ },
+ {
+  "check": "R14 (+3.3V/GPIO2) -> RN2 element 3, pins 3/7",
+  "result": "PASS",
+  "detail": "['+3.3V', 'GPIO2']"
+ },
+ {
+  "check": "R18 (GND/GPIO15) -> RN2 element 4, pins 4/8",
+  "result": "PASS",
+  "detail": "['GND', 'GPIO15']"
+ },
+ {
+  "check": "U3 VIN(2) and EN(1) on +5V",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "U3 VOUT(4,5) on +3.3V",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "U3 GND/EP(3) on GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "FB: R26 +3.3V->FB, R27 FB->GND, FB net = {R26.2, R27.1, U3.6}",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "SS/TR: C21 to GND only",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "C18 (Cin) +5V/GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "C19, C20 (Cout) +3.3V/GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "PG(7) on ESP EN net (ESP-12F pin 3)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "PG not on U3 EN(1)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "EN RC: EN -> R28 -> C22 -> GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "EN/PG pull-up to +3.3V only: R3 + RN1 elem 2",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "EN net has no +5V pull-up (members listed)",
+  "result": "PASS",
+  "detail": "['27-1', '27-2', 'BUTTON2-2', 'ESP-12F-3', 'R28-1', 'R3-2', 'RN1-2', 'U3-7']"
+ },
+ {
+  "check": "C4 on +3.3V/GND (buck output bulk)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "C13 on +3.3V/GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "C10 unchanged",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "Duplicate pull-ups kept: R2||RN1e1 (RESET), R3||RN1e2 (EN), RN2e2||RN2e3 (GPIO2)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "R7/R8 nets unchanged",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "No new single-pin nets (pre-existing ESP8266MOD, GPI10, I2C)",
+  "result": "PASS",
+  "detail": "['ESP8266MOD', 'GPI10', 'I2C']"
+ }
+]

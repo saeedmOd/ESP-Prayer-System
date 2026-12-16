@@ -1,0 +1,4522 @@
+{
+ "doc_path": "D:\\Project\\Dfplayer Athan\\Dfplayer Athan\\04_Room_Mini\\CAD\\dev_v02\\ROOM_MINI_ENCLOSURE_v02_dev.FCStd",
+ "freecad_version": [
+  "26",
+  "3",
+  "0",
+  "20261203 (Git shallow)",
+  "Unknown",
+  "2026/12/03 15:07:02",
+  "(HEAD detached at bdfd04f95)",
+  "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+ ],
+ "errors": [],
+ "doc_name": "ROOM_MINI_ENCLOSURE_v02_dev",
+ "doc_label": "ROOM_MINI_ENCLOSURE_v02_dev",
+ "pre_recompute_touched": [
+  "OuterSketch",
+  "SlopeSketch",
+  "ChamferSketch",
+  "CavitySketch",
+  "CornerFillSketch",
+  "SlopeTrimSketch",
+  "ChamferTrimSketch",
+  "MainBossSketch",
+  "MainPilotSketch",
+  "TopBossSketch",
+  "TopPilotSketch",
+  "BatteryShelfSketch",
+  "BatteryRibSketch",
+  "FeetSketch",
+  "BezelScrewSketch",
+  "BezelPlateSketch",
+  "LipSketch",
+  "TabSketch",
+  "TabPilotSketch",
+  "ChamberOuterSketch",
+  "ChamberInnerSketch",
+  "UsbPocketSketch"
+ ],
+ "recompute_count": 47,
+ "objects": [
+  {
+   "name": "Params",
+   "label": "Params",
+   "type": "Spreadsheet::Sheet",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true
+  },
+  {
+   "name": "Shell",
+   "label": "Shell",
+   "type": "PartDesign::Body",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 51359.365
+   },
+   "tip": "UsbWallPocket",
+   "features": [
+    "OuterSketch",
+    "OuterBox",
+    "SlopeSketch",
+    "RearSlope",
+    "ChamferSketch",
+    "CornerChamfers",
+    "CavitySketch",
+    "Cavity",
+    "CornerFillSketch",
+    "CornerFills",
+    "SlopeTrimSketch",
+    "SlopeTrim",
+    "ChamferTrimSketch",
+    "ChamferTrim",
+    "MainBossSketch",
+    "MainBoardBosses",
+    "MainPilotSketch",
+    "MainBoardPilots",
+    "TopBossSketch",
+    "TopBoardBosses",
+    "TopPilotSketch",
+    "TopBoardPilots",
+    "BatteryShelfSketch",
+    "BatteryShelf",
+    "BatteryRibSketch",
+    "BatteryRib",
+    "FeetSketch",
+    "FootRecesses",
+    "BezelScrewSketch",
+    "BezelScrewHoles",
+    "UsbPocketSketch",
+    "UsbWallPocket"
+   ]
+  },
+  {
+   "name": "Origin",
+   "label": "Origin",
+   "type": "App::Origin",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true
+  },
+  {
+   "name": "X_Axis",
+   "label": "X-axis",
+   "type": "App::Line",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "Y_Axis",
+   "label": "Y-axis",
+   "type": "App::Line",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "Z_Axis",
+   "label": "Z-axis",
+   "type": "App::Line",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100
+    ]
+   }
+  },
+  {
+   "name": "XY_Plane",
+   "label": "XY-plane",
+   "type": "App::Plane",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -1e+100,
+     1e+100,
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "XZ_Plane",
+   "label": "XZ-plane",
+   "type": "App::Plane",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100
+    ]
+   }
+  },
+  {
+   "name": "YZ_Plane",
+   "label": "YZ-plane",
+   "type": "App::Plane",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100,
+     -1e+100,
+     1e+100
+    ]
+   }
+  },
+  {
+   "name": "Origin001",
+   "label": "Origin-Point",
+   "type": "App::Point",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "OuterSketch",
+   "label": "OuterSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[10]",
+     "-Params.shell_w / 2"
+    ],
+    [
+     "Constraints[11]",
+     "Params.shell_h"
+    ],
+    [
+     "Constraints[4]",
+     "-Params.shell_w / 2"
+    ],
+    [
+     "Constraints[6]",
+     "Params.shell_w / 2"
+    ],
+    [
+     "Constraints[8]",
+     "Params.shell_w / 2"
+    ],
+    [
+     "Constraints[9]",
+     "Params.shell_h"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     0.0,
+     0.0,
+     66.0
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 12,
+   "n_geometry": 4
+  },
+  {
+   "name": "OuterBox",
+   "label": "OuterBox",
+   "type": "PartDesign::Pad",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.shell_d"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 368280.0
+   }
+  },
+  {
+   "name": "SlopeSketch",
+   "label": "SlopeSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[10]",
+     "Params.back_h"
+    ],
+    [
+     "Constraints[11]",
+     "Params.shell_d + 10 mm"
+    ],
+    [
+     "Constraints[12]",
+     "Params.shell_h + 10 mm"
+    ],
+    [
+     "Constraints[13]",
+     "Params.top_d"
+    ],
+    [
+     "Constraints[14]",
+     "Params.shell_h + 10 mm"
+    ],
+    [
+     "Constraints[5]",
+     "Params.top_d"
+    ],
+    [
+     "Constraints[6]",
+     "Params.shell_h"
+    ],
+    [
+     "Constraints[7]",
+     "Params.shell_d"
+    ],
+    [
+     "Constraints[8]",
+     "Params.back_h"
+    ],
+    [
+     "Constraints[9]",
+     "Params.shell_d + 10 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     34.0,
+     72.0,
+     38.0,
+     76.0
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 15,
+   "n_geometry": 5
+  },
+  {
+   "name": "RearSlope",
+   "label": "RearSlope",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 333000.0
+   }
+  },
+  {
+   "name": "ChamferSketch",
+   "label": "ChamferSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[12]",
+     "-(Params.shell_w / 2 + 2 mm)"
+    ],
+    [
+     "Constraints[13]",
+     "Params.shell_h + 2 mm"
+    ],
+    [
+     "Constraints[14]",
+     "-(Params.shell_w / 2 + 2 mm)"
+    ],
+    [
+     "Constraints[15]",
+     "Params.shell_h - Params.chamfer - 2 mm"
+    ],
+    [
+     "Constraints[16]",
+     "-(Params.shell_w / 2 - Params.chamfer - 2 mm)"
+    ],
+    [
+     "Constraints[17]",
+     "Params.shell_h + 2 mm"
+    ],
+    [
+     "Constraints[21]",
+     "Params.shell_w / 2 + 2 mm"
+    ],
+    [
+     "Constraints[22]",
+     "-2 mm"
+    ],
+    [
+     "Constraints[23]",
+     "Params.shell_w / 2 - Params.chamfer - 2 mm"
+    ],
+    [
+     "Constraints[24]",
+     "-2 mm"
+    ],
+    [
+     "Constraints[25]",
+     "Params.shell_w / 2 + 2 mm"
+    ],
+    [
+     "Constraints[26]",
+     "Params.chamfer + 2 mm"
+    ],
+    [
+     "Constraints[30]",
+     "Params.shell_w / 2 + 2 mm"
+    ],
+    [
+     "Constraints[31]",
+     "Params.shell_h + 2 mm"
+    ],
+    [
+     "Constraints[32]",
+     "Params.shell_w / 2 + 2 mm"
+    ],
+    [
+     "Constraints[33]",
+     "Params.shell_h - Params.chamfer - 2 mm"
+    ],
+    [
+     "Constraints[34]",
+     "Params.shell_w / 2 - Params.chamfer - 2 mm"
+    ],
+    [
+     "Constraints[35]",
+     "Params.shell_h + 2 mm"
+    ],
+    [
+     "Constraints[3]",
+     "-(Params.shell_w / 2 + 2 mm)"
+    ],
+    [
+     "Constraints[4]",
+     "-2 mm"
+    ],
+    [
+     "Constraints[5]",
+     "-(Params.shell_w / 2 - Params.chamfer - 2 mm)"
+    ],
+    [
+     "Constraints[6]",
+     "-2 mm"
+    ],
+    [
+     "Constraints[7]",
+     "-(Params.shell_w / 2 + 2 mm)"
+    ],
+    [
+     "Constraints[8]",
+     "Params.chamfer + 2 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -47.0,
+     47.0,
+     -0.0,
+     0.0,
+     -2.0,
+     68.0
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 36,
+   "n_geometry": 12
+  },
+  {
+   "name": "CornerChamfers",
+   "label": "CornerChamfers",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 326685.333
+   }
+  },
+  {
+   "name": "CavitySketch",
+   "label": "CavitySketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[10]",
+     "Params.shell_h + (-Params.wall * sqrt((Params.shell_d - Params.top_d) ^ 2 + (Params.shell_h - Params.back_h) ^ 2) - (Params.shell_d - Params.wall - Params.top_d) * (Params.shell_h - Params.back_h)) / (Params.shell_d - Params.top_d)"
+    ],
+    [
+     "Constraints[11]",
+     "Params.top_d + Params.wall * (Params.shell_d - Params.top_d - sqrt((Params.shell_d - Params.top_d) ^ 2 + (Params.shell_h - Params.back_h) ^ 2)) / (Params.shell_h - Params.back_h)"
+    ],
+    [
+     "Constraints[12]",
+     "Params.shell_h - Params.wall"
+    ],
+    [
+     "Constraints[13]",
+     "-5 mm"
+    ],
+    [
+     "Constraints[14]",
+     "Params.shell_h - Params.wall"
+    ],
+    [
+     "Constraints[5]",
+     "-5 mm"
+    ],
+    [
+     "Constraints[6]",
+     "Params.wall"
+    ],
+    [
+     "Constraints[7]",
+     "Params.shell_d - Params.wall"
+    ],
+    [
+     "Constraints[8]",
+     "Params.wall"
+    ],
+    [
+     "Constraints[9]",
+     "Params.shell_d - Params.wall"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     -5.0,
+     59.6,
+     2.4,
+     63.6
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 15,
+   "n_geometry": 5
+  },
+  {
+   "name": "Cavity",
+   "label": "Cavity",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.shell_w - 2 * Params.wall"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     -0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 47004.551
+   }
+  },
+  {
+   "name": "CornerFillSketch",
+   "label": "CornerFillSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[12]",
+     "-(Params.shell_w / 2 - Params.wall + 0.5 mm)"
+    ],
+    [
+     "Constraints[13]",
+     "Params.shell_h - Params.wall + 0.5 mm"
+    ],
+    [
+     "Constraints[14]",
+     "-(Params.shell_w / 2 - Params.wall + 0.5 mm)"
+    ],
+    [
+     "Constraints[15]",
+     "Params.shell_h - Params.wall + 0.5 mm - (Params.chamfer + sqrt(2) * Params.wall - 2 * Params.wall + 1 mm)"
+    ],
+    [
+     "Constraints[16]",
+     "-(Params.shell_w / 2 - Params.wall + 0.5 mm - (Params.chamfer + sqrt(2) * Params.wall - 2 * Params.wall + 1 mm))"
+    ],
+    [
+     "Constraints[17]",
+     "Params.shell_h - Params.wall + 0.5 mm"
+    ],
+    [
+     "Constraints[21]",
+     "Params.shell_w / 2 - Params.wall + 0.5 mm"
+    ],
+    [
+     "Constraints[22]",
+     "Params.wall - 0.5 mm"
+    ],
+    [
+     "Constraints[23]",
+     "Params.shell_w / 2 - Params.wall + 0.5 mm - (Params.chamfer + sqrt(2) * Params.wall - 2 * Params.wall + 1 mm)"
+    ],
+    [
+     "Constraints[24]",
+     "Params.wall - 0.5 mm"
+    ],
+    [
+     "Constraints[25]",
+     "Params.shell_w / 2 - Params.wall + 0.5 mm"
+    ],
+    [
+     "Constraints[26]",
+     "Params.wall - 0.5 mm + Params.chamfer + sqrt(2) * Params.wall - 2 * Params.wall + 1 mm"
+    ],
+    [
+     "Constraints[30]",
+     "Params.shell_w / 2 - Params.wall + 0.5 mm"
+    ],
+    [
+     "Constraints[31]",
+     "Params.shell_h - Params.wall + 0.5 mm"
+    ],
+    [
+     "Constraints[32]",
+     "Params.shell_w / 2 - Params.wall + 0.5 mm"
+    ],
+    [
+     "Constraints[33]",
+     "Params.shell_h - Params.wall + 0.5 mm - (Params.chamfer + sqrt(2) * Params.wall - 2 * Params.wall + 1 mm)"
+    ],
+    [
+     "Constraints[34]",
+     "Params.shell_w / 2 - Params.wall + 0.5 mm - (Params.chamfer + sqrt(2) * Params.wall - 2 * Params.wall + 1 mm)"
+    ],
+    [
+     "Constraints[35]",
+     "Params.shell_h - Params.wall + 0.5 mm"
+    ],
+    [
+     "Constraints[3]",
+     "-(Params.shell_w / 2 - Params.wall + 0.5 mm)"
+    ],
+    [
+     "Constraints[4]",
+     "Params.wall - 0.5 mm"
+    ],
+    [
+     "Constraints[5]",
+     "-(Params.shell_w / 2 - Params.wall + 0.5 mm - (Params.chamfer + sqrt(2) * Params.wall - 2 * Params.wall + 1 mm))"
+    ],
+    [
+     "Constraints[6]",
+     "Params.wall - 0.5 mm"
+    ],
+    [
+     "Constraints[7]",
+     "-(Params.shell_w / 2 - Params.wall + 0.5 mm)"
+    ],
+    [
+     "Constraints[8]",
+     "Params.wall - 0.5 mm + Params.chamfer + sqrt(2) * Params.wall - 2 * Params.wall + 1 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -43.1,
+     43.1,
+     0.0,
+     0.0,
+     1.9,
+     64.1
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 36,
+   "n_geometry": 12
+  },
+  {
+   "name": "CornerFills",
+   "label": "CornerFills",
+   "type": "PartDesign::Pad",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.shell_d"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 53278.506
+   }
+  },
+  {
+   "name": "SlopeTrimSketch",
+   "label": "SlopeTrimSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[10]",
+     "Params.back_h"
+    ],
+    [
+     "Constraints[11]",
+     "Params.shell_d + 10 mm"
+    ],
+    [
+     "Constraints[12]",
+     "Params.shell_h + 10 mm"
+    ],
+    [
+     "Constraints[13]",
+     "Params.top_d"
+    ],
+    [
+     "Constraints[14]",
+     "Params.shell_h + 10 mm"
+    ],
+    [
+     "Constraints[5]",
+     "Params.top_d"
+    ],
+    [
+     "Constraints[6]",
+     "Params.shell_h"
+    ],
+    [
+     "Constraints[7]",
+     "Params.shell_d"
+    ],
+    [
+     "Constraints[8]",
+     "Params.back_h"
+    ],
+    [
+     "Constraints[9]",
+     "Params.shell_d + 10 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     34.0,
+     72.0,
+     38.0,
+     76.0
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 15,
+   "n_geometry": 5
+  },
+  {
+   "name": "SlopeTrim",
+   "label": "SlopeTrim",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 51919.291
+   }
+  },
+  {
+   "name": "ChamferTrimSketch",
+   "label": "ChamferTrimSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[12]",
+     "-(Params.shell_w / 2 + 2 mm)"
+    ],
+    [
+     "Constraints[13]",
+     "Params.shell_h + 2 mm"
+    ],
+    [
+     "Constraints[14]",
+     "-(Params.shell_w / 2 + 2 mm)"
+    ],
+    [
+     "Constraints[15]",
+     "Params.shell_h - Params.chamfer - 2 mm"
+    ],
+    [
+     "Constraints[16]",
+     "-(Params.shell_w / 2 - Params.chamfer - 2 mm)"
+    ],
+    [
+     "Constraints[17]",
+     "Params.shell_h + 2 mm"
+    ],
+    [
+     "Constraints[21]",
+     "Params.shell_w / 2 + 2 mm"
+    ],
+    [
+     "Constraints[22]",
+     "-2 mm"
+    ],
+    [
+     "Constraints[23]",
+     "Params.shell_w / 2 - Params.chamfer - 2 mm"
+    ],
+    [
+     "Constraints[24]",
+     "-2 mm"
+    ],
+    [
+     "Constraints[25]",
+     "Params.shell_w / 2 + 2 mm"
+    ],
+    [
+     "Constraints[26]",
+     "Params.chamfer + 2 mm"
+    ],
+    [
+     "Constraints[30]",
+     "Params.shell_w / 2 + 2 mm"
+    ],
+    [
+     "Constraints[31]",
+     "Params.shell_h + 2 mm"
+    ],
+    [
+     "Constraints[32]",
+     "Params.shell_w / 2 + 2 mm"
+    ],
+    [
+     "Constraints[33]",
+     "Params.shell_h - Params.chamfer - 2 mm"
+    ],
+    [
+     "Constraints[34]",
+     "Params.shell_w / 2 - Params.chamfer - 2 mm"
+    ],
+    [
+     "Constraints[35]",
+     "Params.shell_h + 2 mm"
+    ],
+    [
+     "Constraints[3]",
+     "-(Params.shell_w / 2 + 2 mm)"
+    ],
+    [
+     "Constraints[4]",
+     "-2 mm"
+    ],
+    [
+     "Constraints[5]",
+     "-(Params.shell_w / 2 - Params.chamfer - 2 mm)"
+    ],
+    [
+     "Constraints[6]",
+     "-2 mm"
+    ],
+    [
+     "Constraints[7]",
+     "-(Params.shell_w / 2 + 2 mm)"
+    ],
+    [
+     "Constraints[8]",
+     "Params.chamfer + 2 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -47.0,
+     47.0,
+     -0.0,
+     0.0,
+     -2.0,
+     68.0
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 36,
+   "n_geometry": 12
+  },
+  {
+   "name": "ChamferTrim",
+   "label": "ChamferTrim",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 50167.639
+   }
+  },
+  {
+   "name": "MainBossSketch",
+   "label": "MainBossSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".AttachmentOffset.Base.z",
+     "Params.wall"
+    ],
+    [
+     "Constraints[0]",
+     "Params.main_x - Params.main_w / 2 + Params.mh_inset_x"
+    ],
+    [
+     "Constraints[10]",
+     "Params.main_y + Params.main_d - Params.mh_inset_y"
+    ],
+    [
+     "Constraints[11]",
+     "Params.boss_d"
+    ],
+    [
+     "Constraints[1]",
+     "Params.main_y + Params.mh_inset_y"
+    ],
+    [
+     "Constraints[2]",
+     "Params.boss_d"
+    ],
+    [
+     "Constraints[3]",
+     "Params.main_x - Params.main_w / 2 + Params.mh_inset_x"
+    ],
+    [
+     "Constraints[4]",
+     "Params.main_y + Params.main_d - Params.mh_inset_y"
+    ],
+    [
+     "Constraints[5]",
+     "Params.boss_d"
+    ],
+    [
+     "Constraints[6]",
+     "Params.main_x + Params.main_w / 2 - Params.mh_inset_x"
+    ],
+    [
+     "Constraints[7]",
+     "Params.main_y + Params.mh_inset_y"
+    ],
+    [
+     "Constraints[8]",
+     "Params.boss_d"
+    ],
+    [
+     "Constraints[9]",
+     "Params.main_x + Params.main_w / 2 - Params.mh_inset_x"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -32.5,
+     38.5,
+     25.0,
+     58.0,
+     2.4,
+     2.4
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 12,
+   "n_geometry": 4
+  },
+  {
+   "name": "MainBoardBosses",
+   "label": "MainBoardBosses",
+   "type": "PartDesign::Pad",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.main_boss_h"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 51331.932
+   }
+  },
+  {
+   "name": "MainPilotSketch",
+   "label": "MainPilotSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".AttachmentOffset.Base.z",
+     "Params.wall + Params.main_boss_h"
+    ],
+    [
+     "Constraints[0]",
+     "Params.main_x - Params.main_w / 2 + Params.mh_inset_x"
+    ],
+    [
+     "Constraints[10]",
+     "Params.main_y + Params.main_d - Params.mh_inset_y"
+    ],
+    [
+     "Constraints[11]",
+     "Params.pilot_d"
+    ],
+    [
+     "Constraints[1]",
+     "Params.main_y + Params.mh_inset_y"
+    ],
+    [
+     "Constraints[2]",
+     "Params.pilot_d"
+    ],
+    [
+     "Constraints[3]",
+     "Params.main_x - Params.main_w / 2 + Params.mh_inset_x"
+    ],
+    [
+     "Constraints[4]",
+     "Params.main_y + Params.main_d - Params.mh_inset_y"
+    ],
+    [
+     "Constraints[5]",
+     "Params.pilot_d"
+    ],
+    [
+     "Constraints[6]",
+     "Params.main_x + Params.main_w / 2 - Params.mh_inset_x"
+    ],
+    [
+     "Constraints[7]",
+     "Params.main_y + Params.mh_inset_y"
+    ],
+    [
+     "Constraints[8]",
+     "Params.pilot_d"
+    ],
+    [
+     "Constraints[9]",
+     "Params.main_x + Params.main_w / 2 - Params.mh_inset_x"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -30.6,
+     36.6,
+     26.9,
+     56.1,
+     12.9,
+     12.9
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 12,
+   "n_geometry": 4
+  },
+  {
+   "name": "MainBoardPilots",
+   "label": "MainBoardPilots",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.main_boss_h"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 51172.277
+   }
+  },
+  {
+   "name": "TopBossSketch",
+   "label": "TopBossSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".AttachmentOffset.Base.z",
+     "Params.top_z + 1.6 mm"
+    ],
+    [
+     "Constraints[0]",
+     "Params.topboss_x0"
+    ],
+    [
+     "Constraints[1]",
+     "Params.top_y + Params.top_d_brd / 2"
+    ],
+    [
+     "Constraints[2]",
+     "Params.boss_d"
+    ],
+    [
+     "Constraints[3]",
+     "Params.topboss_x1"
+    ],
+    [
+     "Constraints[4]",
+     "Params.top_y + Params.top_d_brd / 2"
+    ],
+    [
+     "Constraints[5]",
+     "Params.boss_d"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -29.0,
+     32.0,
+     26.0,
+     32.0,
+     49.5,
+     49.5
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 6,
+   "n_geometry": 2
+  },
+  {
+   "name": "TopBoardBosses",
+   "label": "TopBoardBosses",
+   "type": "PartDesign::Pad",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.shell_h - Params.wall - Params.top_z - 1.6 mm + 0.5 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 51969.613
+   }
+  },
+  {
+   "name": "TopPilotSketch",
+   "label": "TopPilotSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".AttachmentOffset.Base.z",
+     "Params.top_z + 1.6 mm"
+    ],
+    [
+     "Constraints[0]",
+     "Params.topboss_x0"
+    ],
+    [
+     "Constraints[1]",
+     "Params.top_y + Params.top_d_brd / 2"
+    ],
+    [
+     "Constraints[2]",
+     "Params.pilot_d"
+    ],
+    [
+     "Constraints[3]",
+     "Params.topboss_x1"
+    ],
+    [
+     "Constraints[4]",
+     "Params.top_y + Params.top_d_brd / 2"
+    ],
+    [
+     "Constraints[5]",
+     "Params.pilot_d"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -27.1,
+     30.1,
+     27.9,
+     30.1,
+     49.5,
+     49.5
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 6,
+   "n_geometry": 2
+  },
+  {
+   "name": "TopBoardPilots",
+   "label": "TopBoardPilots",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "6 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 51923.997
+   }
+  },
+  {
+   "name": "BatteryShelfSketch",
+   "label": "BatteryShelfSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".AttachmentOffset.Base.z",
+     "Params.wall - 0.1 mm"
+    ],
+    [
+     "Constraints[10]",
+     "-(Params.shell_w / 2 - Params.wall) - 0.5 mm"
+    ],
+    [
+     "Constraints[11]",
+     "Params.bat_y + Params.bat_l"
+    ],
+    [
+     "Constraints[4]",
+     "-(Params.shell_w / 2 - Params.wall) - 0.5 mm"
+    ],
+    [
+     "Constraints[5]",
+     "Params.bat_y"
+    ],
+    [
+     "Constraints[6]",
+     "-(Params.shell_w / 2 - Params.wall) + Params.bat_t + Params.fit"
+    ],
+    [
+     "Constraints[7]",
+     "Params.bat_y"
+    ],
+    [
+     "Constraints[8]",
+     "-(Params.shell_w / 2 - Params.wall) + Params.bat_t + Params.fit"
+    ],
+    [
+     "Constraints[9]",
+     "Params.bat_y + Params.bat_l"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -43.1,
+     -35.8,
+     13.0,
+     55.0,
+     2.3,
+     2.3
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 12,
+   "n_geometry": 4
+  },
+  {
+   "name": "BatteryShelf",
+   "label": "BatteryShelf",
+   "type": "PartDesign::Pad",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.bat_z - Params.wall + 0.1 mm"
+    ],
+    [
+     "Suppressed",
+     "Params.layout_B == 1"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 51923.997
+   }
+  },
+  {
+   "name": "BatteryRibSketch",
+   "label": "BatteryRibSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".AttachmentOffset.Base.z",
+     "Params.wall - 0.1 mm"
+    ],
+    [
+     "Constraints[10]",
+     "-(Params.shell_w / 2 - Params.wall) + Params.bat_t + Params.fit"
+    ],
+    [
+     "Constraints[11]",
+     "Params.bat_y + Params.bat_l"
+    ],
+    [
+     "Constraints[4]",
+     "-(Params.shell_w / 2 - Params.wall) + Params.bat_t + Params.fit"
+    ],
+    [
+     "Constraints[5]",
+     "Params.bat_y"
+    ],
+    [
+     "Constraints[6]",
+     "-(Params.shell_w / 2 - Params.wall) + Params.bat_t + Params.fit + 2 mm"
+    ],
+    [
+     "Constraints[7]",
+     "Params.bat_y"
+    ],
+    [
+     "Constraints[8]",
+     "-(Params.shell_w / 2 - Params.wall) + Params.bat_t + Params.fit + 2 mm"
+    ],
+    [
+     "Constraints[9]",
+     "Params.bat_y + Params.bat_l"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -35.8,
+     -33.8,
+     13.0,
+     55.0,
+     2.3,
+     2.3
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 12,
+   "n_geometry": 4
+  },
+  {
+   "name": "BatteryRib",
+   "label": "BatteryRib",
+   "type": "PartDesign::Pad",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.bat_z - Params.wall + 8.1 mm"
+    ],
+    [
+     "Suppressed",
+     "Params.layout_B == 1"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 51923.997
+   }
+  },
+  {
+   "name": "FeetSketch",
+   "label": "FeetSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[0]",
+     "-Params.foot_x"
+    ],
+    [
+     "Constraints[10]",
+     "Params.foot_y1"
+    ],
+    [
+     "Constraints[11]",
+     "Params.foot_d"
+    ],
+    [
+     "Constraints[1]",
+     "Params.foot_y0"
+    ],
+    [
+     "Constraints[2]",
+     "Params.foot_d"
+    ],
+    [
+     "Constraints[3]",
+     "-Params.foot_x"
+    ],
+    [
+     "Constraints[4]",
+     "Params.foot_y1"
+    ],
+    [
+     "Constraints[5]",
+     "Params.foot_d"
+    ],
+    [
+     "Constraints[6]",
+     "Params.foot_x"
+    ],
+    [
+     "Constraints[7]",
+     "Params.foot_y0"
+    ],
+    [
+     "Constraints[8]",
+     "Params.foot_d"
+    ],
+    [
+     "Constraints[9]",
+     "Params.foot_x"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -37.0,
+     37.0,
+     3.0,
+     59.0,
+     0.0,
+     0.0
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 12,
+   "n_geometry": 4
+  },
+  {
+   "name": "FootRecesses",
+   "label": "FootRecesses",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.foot_depth"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 51609.838
+   }
+  },
+  {
+   "name": "BezelScrewSketch",
+   "label": "BezelScrewSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[0]",
+     "-Params.tab_x"
+    ],
+    [
+     "Constraints[1]",
+     "Params.lip_depth / 2"
+    ],
+    [
+     "Constraints[2]",
+     "Params.screw_clear"
+    ],
+    [
+     "Constraints[3]",
+     "Params.tab_x"
+    ],
+    [
+     "Constraints[4]",
+     "Params.lip_depth / 2"
+    ],
+    [
+     "Constraints[5]",
+     "Params.screw_clear"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -32.45,
+     32.45,
+     1.55,
+     4.45,
+     0.0,
+     0.0
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 6,
+   "n_geometry": 2
+  },
+  {
+   "name": "BezelScrewHoles",
+   "label": "BezelScrewHoles",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.wall + 0.5 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 51583.765
+   }
+  },
+  {
+   "name": "Bezel",
+   "label": "Bezel",
+   "type": "PartDesign::Body",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     -3.0,
+     6.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 19420.725
+   },
+   "tip": "TabPilots",
+   "features": [
+    "BezelPlateSketch",
+    "BezelPlate",
+    "LipSketch",
+    "LipStrips",
+    "TabSketch",
+    "ScrewTabs",
+    "TabPilotSketch",
+    "TabPilots"
+   ]
+  },
+  {
+   "name": "Origin002",
+   "label": "Origin001",
+   "type": "App::Origin",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true
+  },
+  {
+   "name": "X_Axis001",
+   "label": "X-axis001",
+   "type": "App::Line",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "Y_Axis001",
+   "label": "Y-axis001",
+   "type": "App::Line",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "Z_Axis001",
+   "label": "Z-axis001",
+   "type": "App::Line",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100
+    ]
+   }
+  },
+  {
+   "name": "XY_Plane001",
+   "label": "XY-plane001",
+   "type": "App::Plane",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -1e+100,
+     1e+100,
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "XZ_Plane001",
+   "label": "XZ-plane001",
+   "type": "App::Plane",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100
+    ]
+   }
+  },
+  {
+   "name": "YZ_Plane001",
+   "label": "YZ-plane001",
+   "type": "App::Plane",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100,
+     -1e+100,
+     1e+100
+    ]
+   }
+  },
+  {
+   "name": "Origin003",
+   "label": "Origin-Point001",
+   "type": "App::Point",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "BezelPlateSketch",
+   "label": "BezelPlateSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[10]",
+     "Params.shell_w / 2 - Params.chamfer"
+    ],
+    [
+     "Constraints[12]",
+     "Params.shell_w / 2"
+    ],
+    [
+     "Constraints[13]",
+     "Params.chamfer"
+    ],
+    [
+     "Constraints[14]",
+     "Params.shell_w / 2"
+    ],
+    [
+     "Constraints[15]",
+     "Params.shell_h - Params.chamfer"
+    ],
+    [
+     "Constraints[16]",
+     "Params.shell_w / 2 - Params.chamfer"
+    ],
+    [
+     "Constraints[17]",
+     "Params.shell_h"
+    ],
+    [
+     "Constraints[18]",
+     "-Params.shell_w / 2 + Params.chamfer"
+    ],
+    [
+     "Constraints[19]",
+     "Params.shell_h"
+    ],
+    [
+     "Constraints[20]",
+     "-Params.shell_w / 2"
+    ],
+    [
+     "Constraints[21]",
+     "Params.shell_h - Params.chamfer"
+    ],
+    [
+     "Constraints[22]",
+     "-Params.shell_w / 2"
+    ],
+    [
+     "Constraints[23]",
+     "Params.chamfer"
+    ],
+    [
+     "Constraints[8]",
+     "-Params.shell_w / 2 + Params.chamfer"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -45.0,
+     45.0,
+     -0.0,
+     0.0,
+     -0.0,
+     66.0
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 24,
+   "n_geometry": 8
+  },
+  {
+   "name": "BezelPlate",
+   "label": "BezelPlate",
+   "type": "PartDesign::Pad",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.bezel_t"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     -3.0,
+     0.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 17436.0
+   }
+  },
+  {
+   "name": "LipSketch",
+   "label": "LipSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[10]",
+     "-(Params.shell_w / 2 - Params.chamfer - sqrt(2) * Params.wall + Params.wall - 3 mm)"
+    ],
+    [
+     "Constraints[11]",
+     "Params.wall + Params.fit + Params.lip_t"
+    ],
+    [
+     "Constraints[16]",
+     "-(Params.shell_w / 2 - Params.chamfer - sqrt(2) * Params.wall + Params.wall - 3 mm)"
+    ],
+    [
+     "Constraints[17]",
+     "Params.shell_h - Params.wall - Params.fit - Params.lip_t"
+    ],
+    [
+     "Constraints[18]",
+     "Params.shell_w / 2 - Params.chamfer - sqrt(2) * Params.wall + Params.wall - 3 mm"
+    ],
+    [
+     "Constraints[19]",
+     "Params.shell_h - Params.wall - Params.fit - Params.lip_t"
+    ],
+    [
+     "Constraints[20]",
+     "Params.shell_w / 2 - Params.chamfer - sqrt(2) * Params.wall + Params.wall - 3 mm"
+    ],
+    [
+     "Constraints[21]",
+     "Params.shell_h - Params.wall - Params.fit"
+    ],
+    [
+     "Constraints[22]",
+     "-(Params.shell_w / 2 - Params.chamfer - sqrt(2) * Params.wall + Params.wall - 3 mm)"
+    ],
+    [
+     "Constraints[23]",
+     "Params.shell_h - Params.wall - Params.fit"
+    ],
+    [
+     "Constraints[4]",
+     "-(Params.shell_w / 2 - Params.chamfer - sqrt(2) * Params.wall + Params.wall - 3 mm)"
+    ],
+    [
+     "Constraints[5]",
+     "Params.wall + Params.fit"
+    ],
+    [
+     "Constraints[6]",
+     "Params.shell_w / 2 - Params.chamfer - sqrt(2) * Params.wall + Params.wall - 3 mm"
+    ],
+    [
+     "Constraints[7]",
+     "Params.wall + Params.fit"
+    ],
+    [
+     "Constraints[8]",
+     "Params.shell_w / 2 - Params.chamfer - sqrt(2) * Params.wall + Params.wall - 3 mm"
+    ],
+    [
+     "Constraints[9]",
+     "Params.wall + Params.fit + Params.lip_t"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -33.006,
+     33.006,
+     0.0,
+     0.0,
+     2.7,
+     63.3
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 24,
+   "n_geometry": 8
+  },
+  {
+   "name": "LipStrips",
+   "label": "LipStrips",
+   "type": "PartDesign::Pad",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.lip_depth"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     -3.0,
+     6.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 19020.283
+   }
+  },
+  {
+   "name": "TabSketch",
+   "label": "TabSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Constraints[10]",
+     "-Params.tab_x - Params.tab_w / 2"
+    ],
+    [
+     "Constraints[11]",
+     "Params.wall + Params.fit + Params.tab_h"
+    ],
+    [
+     "Constraints[16]",
+     "Params.tab_x - Params.tab_w / 2"
+    ],
+    [
+     "Constraints[17]",
+     "Params.wall + Params.fit"
+    ],
+    [
+     "Constraints[18]",
+     "Params.tab_x + Params.tab_w / 2"
+    ],
+    [
+     "Constraints[19]",
+     "Params.wall + Params.fit"
+    ],
+    [
+     "Constraints[20]",
+     "Params.tab_x + Params.tab_w / 2"
+    ],
+    [
+     "Constraints[21]",
+     "Params.wall + Params.fit + Params.tab_h"
+    ],
+    [
+     "Constraints[22]",
+     "Params.tab_x - Params.tab_w / 2"
+    ],
+    [
+     "Constraints[23]",
+     "Params.wall + Params.fit + Params.tab_h"
+    ],
+    [
+     "Constraints[4]",
+     "-Params.tab_x - Params.tab_w / 2"
+    ],
+    [
+     "Constraints[5]",
+     "Params.wall + Params.fit"
+    ],
+    [
+     "Constraints[6]",
+     "-Params.tab_x + Params.tab_w / 2"
+    ],
+    [
+     "Constraints[7]",
+     "Params.wall + Params.fit"
+    ],
+    [
+     "Constraints[8]",
+     "-Params.tab_x + Params.tab_w / 2"
+    ],
+    [
+     "Constraints[9]",
+     "Params.wall + Params.fit + Params.tab_h"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -35.0,
+     35.0,
+     0.0,
+     0.0,
+     2.7,
+     8.7
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 24,
+   "n_geometry": 8
+  },
+  {
+   "name": "ScrewTabs",
+   "label": "ScrewTabs",
+   "type": "PartDesign::Pad",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.lip_depth"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     -3.0,
+     6.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 19452.141
+   }
+  },
+  {
+   "name": "TabPilotSketch",
+   "label": "TabPilotSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".AttachmentOffset.Base.z",
+     "Params.wall + Params.fit"
+    ],
+    [
+     "Constraints[0]",
+     "-Params.tab_x"
+    ],
+    [
+     "Constraints[1]",
+     "Params.lip_depth / 2"
+    ],
+    [
+     "Constraints[2]",
+     "Params.tab_pilot"
+    ],
+    [
+     "Constraints[3]",
+     "Params.tab_x"
+    ],
+    [
+     "Constraints[4]",
+     "Params.lip_depth / 2"
+    ],
+    [
+     "Constraints[5]",
+     "Params.tab_pilot"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -32.0,
+     32.0,
+     2.0,
+     4.0,
+     2.7,
+     2.7
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 6,
+   "n_geometry": 2
+  },
+  {
+   "name": "TabPilots",
+   "label": "TabPilots",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.tab_h - 1 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     -3.0,
+     6.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 19420.725
+   }
+  },
+  {
+   "name": "Placeholders",
+   "label": "Placeholders (APPROXIMATE parts - replace with datasheet sizes)",
+   "type": "App::DocumentObjectGroup",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 13,
+    "bbox": [
+     -41.6,
+     40.0,
+     0.2,
+     59.0,
+     2.9,
+     69.5
+    ],
+    "volume_mm3": 54980.199
+   },
+   "children": [
+    "P_Display",
+    "P_Speaker",
+    "P_FajrLED",
+    "P_Battery",
+    "P_MainPCB",
+    "P_MainParts",
+    "P_UsbC",
+    "P_TopPCB",
+    "P_Wheel",
+    "P_StopKey",
+    "P_Encoder",
+    "P_StopSwitch",
+    "P_VibMotor"
+   ]
+  },
+  {
+   "name": "KeepOuts",
+   "label": "KeepOuts (provisional openings - NOT cut)",
+   "type": "App::DocumentObjectGroup",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 20,
+    "bbox": [
+     -35.51,
+     37.0,
+     -3.2,
+     62.5,
+     -0.2,
+     66.5
+    ],
+    "volume_mm3": 7919.181
+   },
+   "children": [
+    "KO_DisplayWindow",
+    "KO_SpeakerGrille",
+    "KO_FajrDiffuser",
+    "KO_WheelSlot",
+    "KO_StopHole",
+    "KO_UsbC",
+    "Array",
+    "KO_VentFloorSlot",
+    "Array001",
+    "KO_VentRearSlot"
+   ]
+  },
+  {
+   "name": "P_Display",
+   "label": "P_Display",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.disp_x - Params.disp_w / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "0.2 mm"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.disp_z - Params.disp_h / 2"
+    ],
+    [
+     "Height",
+     "Params.disp_h"
+    ],
+    [
+     "Length",
+     "Params.disp_w"
+    ],
+    [
+     "Width",
+     "Params.disp_t"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -38.6,
+     -3.0,
+     0.2,
+     6.4,
+     25.5,
+     58.5
+    ],
+    "volume_mm3": 7283.76
+   }
+  },
+  {
+   "name": "P_Speaker",
+   "label": "P_Speaker",
+   "type": "Part::Cylinder",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.spk_x"
+    ],
+    [
+     ".Placement.Base.y",
+     "1 mm"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.spk_z"
+    ],
+    [
+     "Height",
+     "Params.spk_depth"
+    ],
+    [
+     "Radius",
+     "Params.spk_d / 2"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     0.0,
+     40.0,
+     1.0,
+     5.3,
+     14.0,
+     54.0
+    ],
+    "volume_mm3": 5403.539
+   }
+  },
+  {
+   "name": "P_FajrLED",
+   "label": "P_FajrLED",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "-Params.led_w / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "0.5 mm"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.led_z"
+    ],
+    [
+     "Height",
+     "Params.led_h"
+    ],
+    [
+     "Length",
+     "Params.led_w"
+    ],
+    [
+     "Width",
+     "2 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -25.0,
+     25.0,
+     0.5,
+     2.5,
+     5.0,
+     9.0
+    ],
+    "volume_mm3": 400.0
+   }
+  },
+  {
+   "name": "P_Battery",
+   "label": "P_Battery (layout_B=1: LP803450 flat under main board | 0: previous side bay)",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.layout_B == 1 ? Params.main_x - Params.bat2_l / 2 : -(Params.shell_w / 2 - Params.wall) + Params.fit / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.layout_B == 1 ? Params.bat2_y : Params.bat_y"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.layout_B == 1 ? Params.wall + Params.bat2_foam : Params.bat_z"
+    ],
+    [
+     "Height",
+     "Params.layout_B == 1 ? Params.bat2_t : Params.bat_w"
+    ],
+    [
+     "Length",
+     "Params.layout_B == 1 ? Params.bat2_l : Params.bat_t"
+    ],
+    [
+     "Width",
+     "Params.layout_B == 1 ? Params.bat2_w : Params.bat_l"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -24.5,
+     30.5,
+     7.0,
+     42.0,
+     2.9,
+     11.4
+    ],
+    "volume_mm3": 16362.5
+   }
+  },
+  {
+   "name": "P_MainPCB",
+   "label": "P_MainPCB",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.main_x - Params.main_w / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.main_y"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.wall + Params.main_boss_h"
+    ],
+    [
+     "Height",
+     "1.6 mm"
+    ],
+    [
+     "Length",
+     "Params.main_w"
+    ],
+    [
+     "Width",
+     "Params.main_d"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -32.0,
+     38.0,
+     24.0,
+     59.0,
+     12.9,
+     14.5
+    ],
+    "volume_mm3": 3920.0
+   }
+  },
+  {
+   "name": "P_MainParts",
+   "label": "P_MainParts",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.main_x - Params.main_w / 2 + 4 mm"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.main_y + 4 mm"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.wall + Params.main_boss_h + 1.6 mm"
+    ],
+    [
+     "Height",
+     "8 mm"
+    ],
+    [
+     "Length",
+     "Params.main_w - 8 mm"
+    ],
+    [
+     "Width",
+     "Params.main_d - 8 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -28.0,
+     34.0,
+     28.0,
+     55.0,
+     14.5,
+     22.5
+    ],
+    "volume_mm3": 13392.0
+   }
+  },
+  {
+   "name": "P_UsbC",
+   "label": "P_UsbC",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.usb_x - 4.5 mm"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.main_y + Params.main_d + Params.usb_face_offset - 7.5 mm"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.wall + Params.main_boss_h + 1.6 mm"
+    ],
+    [
+     "Height",
+     "3.2 mm"
+    ],
+    [
+     "Length",
+     "9 mm"
+    ],
+    [
+     "Width",
+     "7.5 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     5.5,
+     14.5,
+     51.5,
+     59.0,
+     14.5,
+     17.7
+    ],
+    "volume_mm3": 216.0
+   }
+  },
+  {
+   "name": "P_TopPCB",
+   "label": "P_TopPCB",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.top_x - Params.top_w / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.top_y"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.top_z"
+    ],
+    [
+     "Height",
+     "1.6 mm"
+    ],
+    [
+     "Length",
+     "Params.top_w"
+    ],
+    [
+     "Width",
+     "Params.top_d_brd"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -29.0,
+     33.0,
+     22.0,
+     36.0,
+     47.9,
+     49.5
+    ],
+    "volume_mm3": 1388.8
+   }
+  },
+  {
+   "name": "P_Wheel",
+   "label": "P_Wheel",
+   "type": "Part::Cylinder",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.wheel_x"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.wheel_y"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.shell_h + Params.wheel_protrude - Params.wheel_d / 2"
+    ],
+    [
+     "Height",
+     "Params.wheel_t"
+    ],
+    [
+     "Radius",
+     "Params.wheel_d / 2"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -22.0,
+     -2.0,
+     14.5,
+     20.5,
+     49.5,
+     69.5
+    ],
+    "volume_mm3": 1884.956
+   }
+  },
+  {
+   "name": "P_StopKey",
+   "label": "P_StopKey",
+   "type": "Part::Cylinder",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.stop_x"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.stop_y"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.top_z + 1.6 mm + Params.sw_h"
+    ],
+    [
+     "Height",
+     "Params.shell_h + 1.5 mm - (Params.top_z + 1.6 mm + Params.sw_h)"
+    ],
+    [
+     "Radius",
+     "Params.stop_d / 2"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     13.0,
+     23.0,
+     24.0,
+     34.0,
+     56.8,
+     67.5
+    ],
+    "volume_mm3": 840.376
+   }
+  },
+  {
+   "name": "KO_DisplayWindow",
+   "label": "KO_DisplayWindow",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.disp_x - Params.disp_view_w / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "-Params.bezel_t - 0.2 mm"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.disp_z - Params.disp_view_h / 2"
+    ],
+    [
+     "Height",
+     "Params.disp_view_h"
+    ],
+    [
+     "Length",
+     "Params.disp_view_w"
+    ],
+    [
+     "Width",
+     "Params.bezel_t + 0.4 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -35.51,
+     -6.09,
+     -3.2,
+     0.2,
+     34.65,
+     49.35
+    ],
+    "volume_mm3": 1470.412
+   }
+  },
+  {
+   "name": "KO_SpeakerGrille",
+   "label": "KO_SpeakerGrille",
+   "type": "Part::Cylinder",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.spk_x"
+    ],
+    [
+     ".Placement.Base.y",
+     "-Params.bezel_t - 0.2 mm"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.spk_z"
+    ],
+    [
+     "Height",
+     "Params.bezel_t + 0.4 mm"
+    ],
+    [
+     "Radius",
+     "Params.spk_d / 2 - 3 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     3.0,
+     37.0,
+     -3.2,
+     0.2,
+     17.0,
+     51.0
+    ],
+    "volume_mm3": 3086.929
+   }
+  },
+  {
+   "name": "KO_FajrDiffuser",
+   "label": "KO_FajrDiffuser",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "-Params.led_w / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "-Params.bezel_t - 0.2 mm"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.led_z - 1 mm"
+    ],
+    [
+     "Height",
+     "Params.led_h + 2 mm"
+    ],
+    [
+     "Length",
+     "Params.led_w"
+    ],
+    [
+     "Width",
+     "Params.bezel_t + 0.4 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -25.0,
+     25.0,
+     -3.2,
+     0.2,
+     4.0,
+     10.0
+    ],
+    "volume_mm3": 1020.0
+   }
+  },
+  {
+   "name": "KO_WheelSlot",
+   "label": "KO_WheelSlot",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.wheel_x - Params.wheel_d / 2 - 1 mm"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.wheel_y - 1 mm"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.shell_h - Params.wall - 0.5 mm"
+    ],
+    [
+     "Height",
+     "Params.wall + 1 mm"
+    ],
+    [
+     "Length",
+     "Params.wheel_d + 2 mm"
+    ],
+    [
+     "Width",
+     "Params.wheel_t + 2 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -23.0,
+     -1.0,
+     13.5,
+     21.5,
+     63.1,
+     66.5
+    ],
+    "volume_mm3": 598.4
+   }
+  },
+  {
+   "name": "KO_StopHole",
+   "label": "KO_StopHole",
+   "type": "Part::Cylinder",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.stop_x"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.stop_y"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.shell_h - Params.wall - 0.5 mm"
+    ],
+    [
+     "Height",
+     "Params.wall + 1 mm"
+    ],
+    [
+     "Radius",
+     "Params.stop_d / 2 + 0.3 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     12.7,
+     23.3,
+     23.7,
+     34.3,
+     63.1,
+     66.5
+    ],
+    "volume_mm3": 300.041
+   }
+  },
+  {
+   "name": "KO_UsbC",
+   "label": "KO_UsbC",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.usb_x - Params.usb_w / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.shell_d - Params.wall - 0.5 mm"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.usb_zc - Params.usb_h / 2"
+    ],
+    [
+     "Height",
+     "Params.usb_h"
+    ],
+    [
+     "Length",
+     "Params.usb_w"
+    ],
+    [
+     "Width",
+     "Params.wall + 1 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     3.5,
+     16.5,
+     59.1,
+     62.5,
+     12.6,
+     19.6
+    ],
+    "volume_mm3": 309.4
+   }
+  },
+  {
+   "name": "P_Encoder",
+   "label": "P_Encoder",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.wheel_x - Params.enc_w / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.wheel_y + Params.wheel_t"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.top_z + 1.6 mm"
+    ],
+    [
+     "Height",
+     "Params.enc_h"
+    ],
+    [
+     "Length",
+     "Params.enc_w"
+    ],
+    [
+     "Width",
+     "Params.enc_d"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -18.25,
+     -5.75,
+     20.5,
+     33.5,
+     49.5,
+     61.5
+    ],
+    "volume_mm3": 1950.0
+   }
+  },
+  {
+   "name": "P_StopSwitch",
+   "label": "P_StopSwitch",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.stop_x - Params.sw_w / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.stop_y - Params.sw_w / 2"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.top_z + 1.6 mm"
+    ],
+    [
+     "Height",
+     "Params.sw_h"
+    ],
+    [
+     "Length",
+     "Params.sw_w"
+    ],
+    [
+     "Width",
+     "Params.sw_w"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     12.0,
+     24.0,
+     23.0,
+     35.0,
+     49.5,
+     56.8
+    ],
+    "volume_mm3": 1051.2
+   }
+  },
+  {
+   "name": "SpeakerChamber",
+   "label": "SpeakerChamber (STUDY - sealed back volume, not final)",
+   "type": "PartDesign::Body",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -2.0,
+     42.0,
+     0.0,
+     21.5,
+     12.0,
+     56.0
+    ],
+    "volume_mm3": 8497.664
+   },
+   "tip": "ChamberCavity",
+   "features": [
+    "ChamberOuterSketch",
+    "ChamberBlock",
+    "ChamberInnerSketch",
+    "ChamberCavity"
+   ]
+  },
+  {
+   "name": "Origin004",
+   "label": "Origin002",
+   "type": "App::Origin",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true
+  },
+  {
+   "name": "X_Axis002",
+   "label": "X-axis002",
+   "type": "App::Line",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "Y_Axis002",
+   "label": "Y-axis002",
+   "type": "App::Line",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "Z_Axis002",
+   "label": "Z-axis002",
+   "type": "App::Line",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100
+    ]
+   }
+  },
+  {
+   "name": "XY_Plane002",
+   "label": "XY-plane002",
+   "type": "App::Plane",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -1e+100,
+     1e+100,
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "XZ_Plane002",
+   "label": "XZ-plane002",
+   "type": "App::Plane",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -1e+100,
+     1e+100,
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100
+    ]
+   }
+  },
+  {
+   "name": "YZ_Plane002",
+   "label": "YZ-plane002",
+   "type": "App::Plane",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     -1e+100,
+     1e+100,
+     -1e+100,
+     1e+100
+    ]
+   }
+  },
+  {
+   "name": "Origin005",
+   "label": "Origin-Point002",
+   "type": "App::Point",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "ChamberOuterSketch",
+   "label": "ChamberOuterSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Constraints.CentreX",
+     "Params.spk_x"
+    ],
+    [
+     ".Constraints.CentreZ",
+     "Params.spk_z"
+    ],
+    [
+     ".Constraints.Height",
+     "2 * (Params.spk_d / 2 + Params.chamber_gap + Params.chamber_wall)"
+    ],
+    [
+     ".Constraints.Width",
+     "2 * (Params.spk_d / 2 + Params.chamber_gap + Params.chamber_wall)"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -2.0,
+     42.0,
+     0.0,
+     0.0,
+     12.0,
+     56.0
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 13,
+   "n_geometry": 5
+  },
+  {
+   "name": "ChamberBlock",
+   "label": "ChamberBlock",
+   "type": "PartDesign::Pad",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.chamber_depth"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -2.0,
+     42.0,
+     0.0,
+     21.5,
+     12.0,
+     56.0
+    ],
+    "volume_mm3": 41624.0
+   }
+  },
+  {
+   "name": "ChamberInnerSketch",
+   "label": "ChamberInnerSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Constraints.CentreX",
+     "Params.spk_x"
+    ],
+    [
+     ".Constraints.CentreZ",
+     "Params.spk_z"
+    ],
+    [
+     ".Constraints.Height",
+     "2 * (Params.spk_d / 2 + Params.chamber_gap)"
+    ],
+    [
+     ".Constraints.Width",
+     "2 * (Params.spk_d / 2 + Params.chamber_gap)"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     -0.4,
+     40.4,
+     0.0,
+     0.0,
+     13.6,
+     54.4
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 13,
+   "n_geometry": 5
+  },
+  {
+   "name": "ChamberCavity",
+   "label": "ChamberCavity",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.chamber_depth - Params.chamber_wall"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -2.0,
+     42.0,
+     0.0,
+     21.5,
+     12.0,
+     56.0
+    ],
+    "volume_mm3": 8497.664
+   }
+  },
+  {
+   "name": "P_VibMotor",
+   "label": "P_VibMotor (candidate VZ7AV2K0760001L 5V / alt VJP08-74D160A 4.5V - sample to measure)",
+   "type": "Part::Cylinder",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "-(Params.shell_w / 2 - Params.wall) + 1 mm + Params.mot_d / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.mot_y"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.mot_z"
+    ],
+    [
+     "Height",
+     "Params.mot_l"
+    ],
+    [
+     "Radius",
+     "Params.mot_d / 2"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -41.6,
+     -34.6,
+     16.0,
+     39.05,
+     20.5,
+     27.5
+    ],
+    "volume_mm3": 887.068
+   }
+  },
+  {
+   "name": "KO_VentFloorSlot",
+   "label": "KO_VentFloorSlot",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "Params.main_x - ((Params.vf_n - 1) * Params.vf_pitch + Params.vent_w) / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.vf_y0"
+    ],
+    [
+     ".Placement.Base.z",
+     "-0.2 mm"
+    ],
+    [
+     "Height",
+     "Params.wall + 0.4 mm"
+    ],
+    [
+     "Length",
+     "Params.vent_w"
+    ],
+    [
+     "Width",
+     "Params.vf_len"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -11.75,
+     -10.25,
+     46.0,
+     56.0,
+     -0.2,
+     2.6
+    ],
+    "volume_mm3": 42.0
+   }
+  },
+  {
+   "name": "KO_VentRearSlot",
+   "label": "KO_VentRearSlot",
+   "type": "Part::Box",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".Placement.Base.x",
+     "-Params.vr_len / 2"
+    ],
+    [
+     ".Placement.Base.y",
+     "Params.shell_d - Params.wall - 0.2 mm"
+    ],
+    [
+     ".Placement.Base.z",
+     "Params.vr_z0"
+    ],
+    [
+     "Height",
+     "Params.vent_w"
+    ],
+    [
+     "Length",
+     "Params.vr_len"
+    ],
+    [
+     "Width",
+     "Params.wall + 0.4 mm"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -18.0,
+     18.0,
+     59.4,
+     62.2,
+     22.5,
+     24.0
+    ],
+    "volume_mm3": 151.2
+   }
+  },
+  {
+   "name": "Array",
+   "label": "KO_VentFloor",
+   "type": "Part::FeaturePython",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".IntervalX.x",
+     "Params.vf_pitch"
+    ],
+    [
+     "NumberX",
+     "Params.vf_n"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 8,
+    "bbox": [
+     -11.75,
+     17.75,
+     46.0,
+     56.0,
+     -0.2,
+     2.6
+    ],
+    "volume_mm3": 336.0
+   }
+  },
+  {
+   "name": "Array001",
+   "label": "KO_VentRear",
+   "type": "Part::FeaturePython",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".IntervalZ.z",
+     "Params.vr_pitch"
+    ],
+    [
+     "NumberZ",
+     "Params.vr_n"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 4,
+    "bbox": [
+     -18.0,
+     18.0,
+     59.4,
+     62.2,
+     22.5,
+     34.5
+    ],
+    "volume_mm3": 604.8
+   }
+  },
+  {
+   "name": "UsbPocketSketch",
+   "label": "UsbPocketSketch",
+   "type": "Sketcher::SketchObject",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     ".AttachmentOffset.Base.z",
+     "-(Params.shell_d - Params.wall)"
+    ],
+    [
+     ".Constraints.PocketBottom",
+     "Params.usb_zc - Params.usb_h / 2 - Params.usb_pocket_margin"
+    ],
+    [
+     ".Constraints.PocketHeight",
+     "Params.usb_h + 2 * Params.usb_pocket_margin"
+    ],
+    [
+     ".Constraints.PocketLeft",
+     "Params.usb_x - Params.usb_w / 2 - Params.usb_pocket_margin"
+    ],
+    [
+     ".Constraints.PocketWidth",
+     "Params.usb_w + 2 * Params.usb_pocket_margin"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 0,
+    "bbox": [
+     1.5,
+     18.5,
+     59.6,
+     59.6,
+     10.6,
+     21.6
+    ]
+   },
+   "sketch_solve": 0,
+   "fully_constrained": true,
+   "n_constraints": 12,
+   "n_geometry": 4
+  },
+  {
+   "name": "UsbWallPocket",
+   "label": "UsbWallPocket",
+   "type": "PartDesign::Pocket",
+   "state": [
+    "Up-to-date"
+   ],
+   "valid": true,
+   "expressions": [
+    [
+     "Length",
+     "Params.wall - Params.usb_wall_local"
+    ]
+   ],
+   "shape": {
+    "valid": true,
+    "solids": 1,
+    "bbox": [
+     -45.0,
+     45.0,
+     0.0,
+     62.0,
+     -0.0,
+     66.0
+    ],
+    "volume_mm3": 51359.365
+   }
+  }
+ ],
+ "invalid_objects": [],
+ "still_touched": [],
+ "params": {
+  "shell_w": {
+   "value": 90.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=90 mm"
+  },
+  "lip_t": {
+   "value": 2.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=2 mm"
+  },
+  "usb_wall_local": {
+   "value": 1.2,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=1.2 mm"
+  },
+  "usb_pocket_margin": {
+   "value": 2.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=2 mm"
+  },
+  "usb_chamfer": {
+   "value": 0.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=0.5 mm"
+  },
+  "lip_depth": {
+   "value": 6.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=6 mm"
+  },
+  "tab_w": {
+   "value": 8.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=8 mm"
+  },
+  "tab_h": {
+   "value": 6.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=6 mm"
+  },
+  "tab_x": {
+   "value": 31.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=31 mm"
+  },
+  "tab_pilot": {
+   "value": 2.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=2 mm"
+  },
+  "screw_clear": {
+   "value": 2.9,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=2.9 mm"
+  },
+  "disp_w": {
+   "value": 35.6,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=35.6 mm"
+  },
+  "disp_h": {
+   "value": 33.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=33 mm"
+  },
+  "disp_t": {
+   "value": 6.2,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=6.2 mm"
+  },
+  "shell_h": {
+   "value": 66.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=66 mm"
+  },
+  "disp_x": {
+   "value": -20.8,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=spk_x - (spk_d / 2 + chamber_gap + chamber_wall) - chamber_disp_clear - disp_w / 2"
+  },
+  "disp_z": {
+   "value": 42.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=42 mm"
+  },
+  "disp_view_w": {
+   "value": 29.42,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=29.42 mm"
+  },
+  "disp_view_h": {
+   "value": 14.7,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=14.7 mm"
+  },
+  "spk_d": {
+   "value": 40.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=40 mm"
+  },
+  "spk_depth": {
+   "value": 4.3,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=4.3 mm"
+  },
+  "spk_x": {
+   "value": 20.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=20 mm"
+  },
+  "spk_z": {
+   "value": 34.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=34 mm"
+  },
+  "led_w": {
+   "value": 50.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=50 mm"
+  },
+  "led_h": {
+   "value": 4.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=4 mm"
+  },
+  "shell_d": {
+   "value": 62.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=62 mm"
+  },
+  "led_z": {
+   "value": 5.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=5 mm"
+  },
+  "bat_t": {
+   "value": 6.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=6.5 mm"
+  },
+  "bat_w": {
+   "value": 31.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=31 mm"
+  },
+  "bat_l": {
+   "value": 42.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=42 mm"
+  },
+  "bat_y": {
+   "value": 13.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=13 mm"
+  },
+  "bat_z": {
+   "value": 9.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=9 mm"
+  },
+  "main_w": {
+   "value": 70.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=70 mm"
+  },
+  "main_d": {
+   "value": 35.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=35 mm"
+  },
+  "main_x": {
+   "value": 3.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=3 mm"
+  },
+  "main_y": {
+   "value": 24.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=24 mm"
+  },
+  "top_d": {
+   "value": 34.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=34 mm"
+  },
+  "main_boss_h": {
+   "value": 10.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=layout_B == 1 ? bat2_foam + bat2_t + main2_gap : main_boss_h_A"
+  },
+  "top_w": {
+   "value": 62.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=62 mm"
+  },
+  "top_d_brd": {
+   "value": 14.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=14 mm"
+  },
+  "top_x": {
+   "value": 2.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=2 mm"
+  },
+  "top_y": {
+   "value": 22.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=22 mm"
+  },
+  "top_z": {
+   "value": 47.9,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=47.9 mm"
+  },
+  "wheel_d": {
+   "value": 20.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=20 mm"
+  },
+  "wheel_t": {
+   "value": 6.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=6 mm"
+  },
+  "wheel_x": {
+   "value": -12.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=-12 mm"
+  },
+  "wheel_y": {
+   "value": 14.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=14.5 mm"
+  },
+  "back_h": {
+   "value": 38.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=38 mm"
+  },
+  "wheel_protrude": {
+   "value": 3.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=3.5 mm"
+  },
+  "stop_d": {
+   "value": 10.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=10 mm"
+  },
+  "stop_x": {
+   "value": 18.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=18 mm"
+  },
+  "stop_y": {
+   "value": 29.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=29 mm"
+  },
+  "usb_x": {
+   "value": 10.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=10 mm"
+  },
+  "usb_w": {
+   "value": 13.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=13 mm"
+  },
+  "usb_h": {
+   "value": 7.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=7 mm"
+  },
+  "boss_d": {
+   "value": 6.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=6 mm"
+  },
+  "pilot_d": {
+   "value": 2.2,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=2.2 mm"
+  },
+  "foot_d": {
+   "value": 10.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=10 mm"
+  },
+  "wall": {
+   "value": 2.4,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=2.4 mm"
+  },
+  "foot_depth": {
+   "value": 1.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=1 mm"
+  },
+  "foot_x": {
+   "value": 32.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=32 mm"
+  },
+  "foot_y0": {
+   "value": 8.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=8 mm"
+  },
+  "foot_y1": {
+   "value": 54.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=54 mm"
+  },
+  "topboss_x0": {
+   "value": -26.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=-26 mm"
+  },
+  "topboss_x1": {
+   "value": 29.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=29 mm"
+  },
+  "enc_w": {
+   "value": 12.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=12.5 mm"
+  },
+  "enc_d": {
+   "value": 13.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=13 mm"
+  },
+  "enc_h": {
+   "value": 12.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=12 mm"
+  },
+  "sw_w": {
+   "value": 12.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=12 mm"
+  },
+  "chamfer": {
+   "value": 8.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=8 mm"
+  },
+  "sw_h": {
+   "value": 7.3,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=7.3 mm"
+  },
+  "chamber_wall": {
+   "value": 1.6,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=1.6 mm"
+  },
+  "chamber_depth": {
+   "value": 21.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=21.5 mm"
+  },
+  "chamber_gap": {
+   "value": 0.4,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=0.4 mm"
+  },
+  "chamber_disp_clear": {
+   "value": 1.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=1 mm"
+  },
+  "bat2_l": {
+   "value": 55.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=55 mm"
+  },
+  "bat2_w": {
+   "value": 35.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=35 mm"
+  },
+  "bat2_t": {
+   "value": 8.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=8.5 mm"
+  },
+  "bat2_foam": {
+   "value": 0.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=0.5 mm"
+  },
+  "bat2_y": {
+   "value": 7.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=7 mm"
+  },
+  "fit": {
+   "value": 0.3,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=0.3 mm"
+  },
+  "main2_gap": {
+   "value": 1.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=1.5 mm"
+  },
+  "layout_B": {
+   "value": 1,
+   "content": "1"
+  },
+  "main_boss_h_A": {
+   "value": 4.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=4 mm"
+  },
+  "mh_inset_x": {
+   "value": 2.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=2.5 mm"
+  },
+  "mh_inset_y": {
+   "value": 4.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=4 mm"
+  },
+  "mot_d": {
+   "value": 7.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=7 mm"
+  },
+  "mot_l": {
+   "value": 23.05,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=23.05 mm"
+  },
+  "mot_y": {
+   "value": 16.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=16 mm"
+  },
+  "mot_z": {
+   "value": 24.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=24 mm"
+  },
+  "vent_w": {
+   "value": 1.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=1.5 mm"
+  },
+  "bezel_t": {
+   "value": 3.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=3 mm"
+  },
+  "vf_len": {
+   "value": 10.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=10 mm"
+  },
+  "vf_pitch": {
+   "value": 4.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=4 mm"
+  },
+  "vf_n": {
+   "value": 8,
+   "content": "8"
+  },
+  "vf_y0": {
+   "value": 46.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=46 mm"
+  },
+  "vr_len": {
+   "value": 36.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=36 mm"
+  },
+  "vr_pitch": {
+   "value": 3.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=3.5 mm"
+  },
+  "vr_n": {
+   "value": 4,
+   "content": "4"
+  },
+  "vr_z0": {
+   "value": 22.5,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=22.5 mm"
+  },
+  "usb_face_offset": {
+   "value": 0.0,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=0 mm"
+  },
+  "usb_zc": {
+   "value": 16.1,
+   "unit": "Unit: mm (1,0,0,0,0,0,0,0) [Length]",
+   "content": "=wall + main_boss_h + 1.6 mm + 1.6 mm"
+  }
+ },
+ "clashes": [
+  [
+   "P_Wheel",
+   "Shell",
+   243.08
+  ],
+  [
+   "P_StopKey",
+   "Shell",
+   190.121
+  ],
+  [
+   "P_MainParts",
+   "P_UsbC",
+   100.8
+  ]
+ ],
+ "distances": [
+  [
+   "P_Encoder",
+   "Shell",
+   1.136
+  ],
+  [
+   "P_MainPCB",
+   "P_Battery",
+   1.5
+  ],
+  [
+   "P_UsbC",
+   "Shell",
+   1.8
+  ],
+  [
+   "P_TopPCB",
+   "Shell",
+   0.0
+  ],
+  [
+   "P_Wheel",
+   "Shell",
+   0.0
+  ],
+  [
+   "P_VibMotor",
+   "P_MainPCB",
+   7.79
+  ],
+  [
+   "P_Battery",
+   "Shell",
+   0.5
+  ],
+  [
+   "P_Speaker",
+   "SpeakerChamber",
+   0.4
+  ]
+ ]
+}

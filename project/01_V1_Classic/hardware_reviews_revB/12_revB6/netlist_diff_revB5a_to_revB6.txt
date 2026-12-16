@@ -1,0 +1,41 @@
+Protel netlist diff: revB5a (revB5a_before_B6.net) -> revB6 (revB6_project.net = EasyEDA project export, Sheet_1 + Sheet_2)
+
++3.3V:
+  - removed: ['5V_TO_3.1V-2', '5V_TO_3.1V-4', 'C17-1', 'R12-2', 'R13-2', 'R14-2', 'R15-2', 'R17-2', 'R19-1', 'R6-2']
+  + added:   ['C19-1', 'C20-1', 'R26-1', 'RN1-5', 'RN1-6', 'RN1-7', 'RN1-8', 'RN2-5', 'RN2-6', 'RN2-7', 'U3-4', 'U3-5']
++5V:
+  - removed: ['5V_TO_3.1V-3']
+  + added:   ['C18-1', 'U3-1', 'U3-2']
+EN:
+  - removed: ['R19-2']
+  + added:   ['R28-1', 'RN1-2', 'U3-7']
+FLASH:
+  - removed: ['R15-1']
+  + added:   ['RN2-1']
+GND:
+  - removed: ['5V_TO_3.1V-1', 'C17-2', 'R18-2']
+  + added:   ['C18-2', 'C19-2', 'C20-2', 'C21-2', 'C22-2', 'R27-2', 'RN2-8', 'U3-3']
+GPIO13:
+  - removed: ['R12-1']
+  + added:   ['RN1-4']
+GPIO15:
+  - removed: ['R18-1']
+  + added:   ['RN2-4']
+GPIO16:
+  - removed: ['R13-1']
+  + added:   ['RN1-3']
+GPIO2:
+  - removed: ['R14-1', 'R17-1']
+  + added:   ['RN2-2', 'RN2-3']
+R28_2:
+  - removed: []
+  + added:   ['C22-1', 'R28-2']
+RESET:
+  - removed: ['R6-1']
+  + added:   ['RN1-1']
+U3_6:
+  - removed: []
+  + added:   ['R26-2', 'R27-1', 'U3-6']
+U3_8:
+  - removed: []
+  + added:   ['C21-1', 'U3-8']

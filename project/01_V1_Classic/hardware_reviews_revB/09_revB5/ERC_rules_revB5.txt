@@ -1,0 +1,13 @@
+Rule-based connectivity check revB5: 11/11 PASS (schematic review only, not physical validation)
+
+PASS  No connectivity change vs rev B4
+PASS  U2 bound to VSSOP-8_TI_DCU0008A; pins 1..8 = GND,+3.3V,GPIO5,GPIO4,SDA_5V,SCL_5V,PCA_VREF2,PCA_VREF2
+PASS  R21 200k +5V->PCA_VREF2; C14 100pF PCA_VREF2->GND
+PASS  Pull-ups: R22/R23 4.7k to +3.3V on GPIO4/5; R24/R25 10k to +5V on SDA_5V/SCL_5V
+PASS  C17 (pad1 anode) +3.3V, pad2 GND; footprint AVX case B
+PASS  C4/C13 (+) on +3.3V, C10 (+) on +5V; Nichicon footprint
+PASS  AMS1117 3=+5V, 2/4=+3.3V, 1=GND
+PASS  DC12 PJ-002AH 1=VIN_5V_RAW, 2/3=GND; F1 Style-2 footprint VIN_5V_RAW->+5V; D1 1=+5V 2=GND
+PASS  ESP-12F 8=+3.3V 9=GND 3=EN 1=RESET 2=ADC; GPIO0/2/15 nets unchanged vs original
+PASS  DFPlayer UART GPIO14-R16-RX / TX-R1-GPIO12; LCD on 5 V side; OLED on 3.3 V side
+PASS  No mains nets

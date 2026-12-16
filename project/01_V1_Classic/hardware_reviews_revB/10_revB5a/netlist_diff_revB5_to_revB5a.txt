@@ -1,0 +1,9 @@
+Netlist diff revB5 -> revB5a
+
+== Components (package/value) ==
+  none
+
+== Nets ==
+  identical: True
+
+MPN-only change (not visible in Protel netlist): C4, C10, C13 Nichicon UWX1C101MCL1GB (C111600) -> Nichicon UWT1C101MCL1GB (C340722); footprint unchanged (CAP-SMD_D6.3_NICHICON_CHIP_STD).

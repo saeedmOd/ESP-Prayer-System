@@ -1,0 +1,19 @@
+# Working-tree SHA-256 (Windows checkout, 2026-12-05)
+e48d711895dd16a5e3e246f02157ec88d0d5d41a88b38dfc58e0469710a62dae  common/lib/athan_core/library.json
+c41fd041331427432f06b442dc602274b1495b18052968bd9ff49239ccf4115e  common/lib/athan_core/src/AthanTime.cpp
+0cef8843a2692df64874a4fd22b3ed72da3bad32cc40d16471f12d7123b35d4f  common/lib/athan_core/src/AthanTime.h
+e8e134fec227f8c67e94fe07180f754d1953cea06d6375c439552678e05309b1  common/lib/athan_core/src/EventLedger.cpp
+a36668117ecdf5ae7b4a89d8bc18b5d9d02235ee9954f6114c679953ec494fcc  common/lib/athan_core/src/EventLedger.h
+a8beb86c29fdb89f1fa5b96dc20b9f1247f37c78efb161f4a4e55500c99d5eb5  common/lib/prayer_engine/library.json
+78bb55dd3ea8b59fe6c061d0e16fbae7c64f301a7dc6412d8682ed1f5f2d1b3c  common/lib/prayer_engine/src/PrayerTimes.cpp
+5aed6a28f24a10268ab9fc4ee5f3887e0a4fe5091c5d5eb1aa9a15c157a45f69  common/lib/prayer_engine/src/PrayerTimes.h
+
+# git ls-tree -r a83ec41 common/lib (authoritative object IDs)
+100644 blob c5b2f4becaf7ed63e2a9073ef64ac6ff68e86fd0	common/lib/athan_core/library.json
+100644 blob 7303b5f5e20da6682dc822015a68b2b6399d176c	common/lib/athan_core/src/AthanTime.cpp
+100644 blob f92a03bfae4f2a5e0a4a118442a6fec395b73fc1	common/lib/athan_core/src/AthanTime.h
+100644 blob 7611345424e4b47bb534e7377d1f66f250237617	common/lib/athan_core/src/EventLedger.cpp
+100644 blob 409fddc89683713d7b6f41c22bb3dcdd2b2dbf3b	common/lib/athan_core/src/EventLedger.h
+100644 blob 659bb005b009803d47133507a59d3593ed6ae452	common/lib/prayer_engine/library.json
+100644 blob a777c7485ecae9bda66a5a05bb7a5418d912aa07	common/lib/prayer_engine/src/PrayerTimes.cpp
+100644 blob f645d386710f88cf493c3e73498fd411e2930e59	common/lib/prayer_engine/src/PrayerTimes.h

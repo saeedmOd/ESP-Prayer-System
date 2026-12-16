@@ -1,0 +1,63 @@
+# Rule-based ERC on EasyEDA netlist of Dfplayer_Athan_V1_revB/Sheet_1
+
+[PASS] firmware ROTARY_CLK_PIN=GPIO13 (ESP-12F pin 7)
+      net GPIO13: ['ESP-12F-7', 'R12-1', 'SW1-A']
+[PASS] firmware ROTARY_DT_PIN=GPIO16 (ESP-12F pin 4)
+      net GPIO16: ['ESP-12F-4', 'R13-1', 'SW1-B']
+[PASS] firmware ROTARY_SW_PIN=GPIO2 (ESP-12F pin 11)
+      net GPIO2: ['ESP-12F-11', 'R14-1', 'R17-1', 'SW1-1']
+[PASS] firmware STOP_BTN_PIN=GPIO0 (ESP-12F pin 12)
+      net FLASH: ['ESP-12F-12', 'FLASH1-1', 'R15-1']
+[PASS] firmware BUZZER_PIN=GPIO15 (ESP-12F pin 10)
+      net GPIO15: ['ESP-12F-10', 'R18-1', 'R7-2']
+[PASS] firmware I2C_SDA_PIN=GPIO4 (ESP-12F pin 13)
+      net GPIO4: ['ESP-12F-13', 'LCD1-3', 'OLED_I2C-2']
+[PASS] firmware I2C_SCL_PIN=GPIO5 (ESP-12F pin 14)
+      net GPIO5: ['ESP-12F-14', 'LCD1-4']
+[PASS] firmware DFPLAYER_RX_PIN=GPIO12: ESP RX <- R <- DFPlayer TX
+      [('R1', 'U1_TX', ['R1-2', 'U1-TX'])]
+[PASS] firmware DFPLAYER_TX_PIN=GPIO14: ESP TX -> R -> DFPlayer RX
+      [('R16', 'R16_2', ['R16-2', 'U1-RX'])]
+[PASS] boot strap EN (pin 3) must be high
+      net GPIO3; pull-ups ['R19(10K)->+3.3V', 'R3(10K)->+3.3V']; pull-downs []; other ['BUTTON2-2', '27-1', 'ESP-12F-3', '27-2']
+[PASS] boot strap RST (pin 1) must be high
+      net RESET; pull-ups ['R2(10K)->+3.3V', 'R6(10K)->+3.3V']; pull-downs []; other ['RESET1-1', 'BUTTON2-1', '2-1', 'ESP-12F-1', '2-2']
+[PASS] boot strap GPIO15 (pin 10) must be low
+      net GPIO15; pull-ups []; pull-downs ['R18(10K)->GND']; other ['R7(1K)->Q1_2', 'ESP-12F-10']
+[PASS] boot strap GPIO0 (pin 12) must be high
+      net FLASH; pull-ups ['R15(10K)->+3.3V']; pull-downs []; other ['ESP-12F-12', 'FLASH1-1']
+[PASS] boot strap GPIO2 (pin 11) must be high
+      net GPIO2; pull-ups ['R17(10K)->+3.3V', 'R14(10K)->+3.3V']; pull-downs []; other ['SW1-1', 'ESP-12F-11']
+[PASS] boot strap TXD0 (pin 16) must be high
+      net TX; pull-ups []; pull-downs []; other ['OLED_I2C-3', 'ICSP1-1', 'ESP-12F-16']
+[PASS] D8: no mains / 12 V nets remain
+      []
+[PASS] D8: mains components removed
+      AC1 F3 R20 U18
+[PASS] 5 V input DC12: pin1 +5V, pins 2/3 GND
+      ['1V-1', '5V_TO_3.1V-3', 'BUZ1-2', 'C10-1', 'C2-1', 'C7-1', 'C8-1', 'CN1-1', 'DC12-1', 'ICSP1-4', 'LCD1-2', 'OLED_I2C-1', 'POWER1-1', 'U1-VCC']
+[PASS] ESP-12F VCC=+3.3V (pin 8), GND (pin 9)
+      +3.3V, GND
+[PASS] AMS1117: In=+5V, Out=+3.3V, GND
+      
+[PASS] DFPlayer VCC on +5V
+      
+[PASS] no power-to-ground merge
+      
+[PASS] single-pin nets (review)
+      {'GPI10': ['ESP-12F-20']}
+
+Unconnected component pins:
+  5V_TO_3.1V: ['4(TAB)']
+  AUX1: ['4(4)']
+  BUTTON2: ['3(3)', '4(4)']
+  ESP-12F: ['17(CS0)', '18(MISO)', '19(IO9)', '21(MOSI)', '22(SCLK)']
+  FLASH1: ['2(2)', '4(4)']
+  RESET1: ['2(2)', '4(4)']
+  SW1: ['MT1(MT1)', 'MT2(MT2)']
+  U1: ['BUSY(BUSY)', 'USB-(USB-)', 'USB+(USB+)', 'ADKEY2(ADKEY_2)', 'ADKEY1(ADKEY_1)', 'IO2(IO_2)', 'IO1(IO_1)']
+
+EasyEDA structural check (wires/flags) vs original sheet:
+  original findings 62, revB 59
+  new: ['The wire gge226557 runs through A.']
+  resolved: ['The wire gge226446 runs through A.', 'The wire gge226461 ends at 685, -375 and joins nothing.', 'The wire gge226530 ends at 665, -380 and joins nothing.', 'The wire gge300136 ends at 135, -255 and joins nothing.']

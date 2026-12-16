@@ -1,0 +1,300 @@
+{
+ "step": "D1",
+ "saved": true,
+ "gates": {
+  "no_invalid_objects": true,
+  "sketches_fully_constrained": true,
+  "shell_single_closed_solid": true,
+  "pocket_volume_matches": true,
+  "pocket_location_matches": true,
+  "wall_local_1p2": true,
+  "pcb_edge_clear_of_walls": true,
+  "overmold_fits_opening": true,
+  "overmold_clear_of_parts": true,
+  "no_new_unexpected_clashes": true,
+  "rear_boss_clear_of_wall": true
+ },
+ "errors": [],
+ "pre": {
+  "health": {
+   "invalid": [],
+   "touched": [],
+   "sketch_issues": [],
+   "bodies": {
+    "Shell": {
+     "valid": true,
+     "solids": 1,
+     "closed": true,
+     "volume": 51583.765,
+     "bbox": [
+      -45.0,
+      45.0,
+      -0.0,
+      62.0,
+      -0.0,
+      66.0
+     ],
+     "tip": "BezelScrewHoles"
+    },
+    "Bezel": {
+     "valid": true,
+     "solids": 1,
+     "closed": true,
+     "volume": 19420.725,
+     "bbox": [
+      -45.0,
+      45.0,
+      -3.0,
+      6.0,
+      -0.0,
+      66.0
+     ],
+     "tip": "TabPilots"
+    },
+    "SpeakerChamber": {
+     "valid": true,
+     "solids": 1,
+     "closed": true,
+     "volume": 8497.664,
+     "bbox": [
+      -2.0,
+      42.0,
+      -0.0,
+      21.5,
+      12.0,
+      56.0
+     ],
+     "tip": "ChamberCavity"
+    }
+   }
+  },
+  "clashes": [
+   [
+    [
+     "P_Wheel",
+     "Shell",
+     243.08
+    ],
+    [
+     "P_StopKey",
+     "Shell",
+     190.121
+    ],
+    [
+     "P_MainParts",
+     "P_UsbC",
+     72.0
+    ]
+   ],
+   []
+  ],
+  "distances": {
+   "P_MainPCB|Shell": 0.0,
+   "P_MainPCB|P_Battery": 1.5,
+   "P_UsbC|Shell": 2.6,
+   "P_Encoder|Shell": 1.136,
+   "P_TopPCB|Shell": 0.0,
+   "P_VibMotor|P_MainPCB": 7.79,
+   "P_Battery|Shell": 0.5,
+   "P_Speaker|SpeakerChamber": 0.4,
+   "P_MainParts|Shell": 1.6,
+   "P_FajrLED|P_Battery": 4.5,
+   "P_UsbC|P_Battery": 8.115
+  },
+  "usb": {
+   "usb_x": 10.0,
+   "usb_zc": 16.1,
+   "receptacle_face_y": 57.0,
+   "pcb_back_edge_y": 56.0,
+   "outer_back_y": 62.0,
+   "recess_face_to_outer": 5.0,
+   "opening_cutter_bbox": [
+    4.0,
+    16.0,
+    59.1,
+    62.5,
+    12.85,
+    19.35
+   ],
+   "wall_at_opening_edge": 2.4,
+   "wall_away_from_opening": 2.4,
+   "overmold_vs_shell_cut_volume": 5.46,
+   "overmold_to_shell_cut_clearance": 0.0,
+   "overmold_vs_placeholders": {},
+   "overmold_to_main_pcb": 1.0,
+   "rear_boss_centre_y": 52.0,
+   "rear_boss_to_inner_wall": 4.6,
+   "pcb_wall_clearance": {
+    "clearance": 3.6,
+    "at_shell": [
+     -32.0,
+     59.6,
+     14.55
+    ],
+    "at_pcb": [
+     -32.0,
+     56.0,
+     14.55
+    ],
+    "overlap_volume": 0.0
+   }
+  }
+ },
+ "params_only_shell_volume": 51583.765,
+ "sketch_placement_y": 59.6,
+ "pocket_removed_bbox": [
+  1.5,
+  18.5,
+  59.6,
+  60.8,
+  10.6,
+  21.6
+ ],
+ "pocket_expected_bbox": [
+  1.5,
+  18.5,
+  59.6,
+  60.8,
+  10.6,
+  21.6
+ ],
+ "post": {
+  "health": {
+   "invalid": [],
+   "touched": [],
+   "sketch_issues": [],
+   "bodies": {
+    "Shell": {
+     "valid": true,
+     "solids": 1,
+     "closed": true,
+     "volume": 51359.365,
+     "bbox": [
+      -45.0,
+      45.0,
+      0.0,
+      62.0,
+      -0.0,
+      66.0
+     ],
+     "tip": "UsbWallPocket"
+    },
+    "Bezel": {
+     "valid": true,
+     "solids": 1,
+     "closed": true,
+     "volume": 19420.725,
+     "bbox": [
+      -45.0,
+      45.0,
+      -3.0,
+      6.0,
+      -0.0,
+      66.0
+     ],
+     "tip": "TabPilots"
+    },
+    "SpeakerChamber": {
+     "valid": true,
+     "solids": 1,
+     "closed": true,
+     "volume": 8497.664,
+     "bbox": [
+      -2.0,
+      42.0,
+      0.0,
+      21.5,
+      12.0,
+      56.0
+     ],
+     "tip": "ChamberCavity"
+    }
+   }
+  },
+  "clashes": [
+   [
+    [
+     "P_Wheel",
+     "Shell",
+     243.08
+    ],
+    [
+     "P_StopKey",
+     "Shell",
+     190.121
+    ],
+    [
+     "P_MainParts",
+     "P_UsbC",
+     100.8
+    ]
+   ],
+   []
+  ],
+  "distances": {
+   "P_MainPCB|Shell": 0.0,
+   "P_MainPCB|P_Battery": 1.5,
+   "P_UsbC|Shell": 1.8,
+   "P_Encoder|Shell": 1.136,
+   "P_TopPCB|Shell": 0.0,
+   "P_VibMotor|P_MainPCB": 7.79,
+   "P_Battery|Shell": 0.5,
+   "P_Speaker|SpeakerChamber": 0.4,
+   "P_MainParts|Shell": 1.6,
+   "P_FajrLED|P_Battery": 4.5,
+   "P_UsbC|P_Battery": 9.993
+  },
+  "usb": {
+   "usb_x": 10.0,
+   "usb_zc": 16.1,
+   "receptacle_face_y": 59.0,
+   "pcb_back_edge_y": 59.0,
+   "outer_back_y": 62.0,
+   "recess_face_to_outer": 3.0,
+   "opening_cutter_bbox": [
+    3.5,
+    16.5,
+    59.1,
+    62.5,
+    12.6,
+    19.6
+   ],
+   "wall_at_opening_edge": 1.2,
+   "wall_away_from_opening": 2.4,
+   "overmold_vs_shell_cut_volume": 0.0,
+   "overmold_to_shell_cut_clearance": 0.25,
+   "overmold_vs_placeholders": {},
+   "overmold_to_main_pcb": 0.0,
+   "rear_boss_centre_y": 55.0,
+   "rear_boss_to_inner_wall": 1.6,
+   "pcb_wall_clearance": {
+    "clearance": 0.6,
+    "at_shell": [
+     -32.0,
+     59.6,
+     14.55
+    ],
+    "at_pcb": [
+     -32.0,
+     59.0,
+     14.55
+    ],
+    "overlap_volume": 0.0
+   }
+  },
+  "pocket_removed_volume": 224.4,
+  "pocket_expected_volume": 224.4,
+  "params": {
+   "main_d": 35.0,
+   "usb_w": 13.0,
+   "usb_h": 7.0,
+   "usb_x": 10.0,
+   "usb_zc": 16.1,
+   "usb_face_offset": 0.0,
+   "usb_wall_local": 1.2,
+   "usb_pocket_margin": 2.0,
+   "usb_chamfer": 0.5
+  }
+ },
+ "new_unexpected_clashes": []
+}

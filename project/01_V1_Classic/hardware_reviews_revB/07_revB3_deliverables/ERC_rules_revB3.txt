@@ -1,0 +1,38 @@
+Rule-based connectivity check revB3: 36/36 PASS (schematic review only; not physical validation)
+
+PASS  DC12-1 centre pin -> VIN_5V_RAW
+PASS  DC12-2 and DC12-3 -> GND
+PASS  F1 in series VIN_5V_RAW -> +5V
+PASS  D1 pad1 (cathode, band) on +5V
+PASS  D1 pad2 (anode) on GND
+PASS  No mains nets (L, N, 12V, U18_2) remain
+PASS  AMS1117 pin3 VIN = +5V
+PASS  AMS1117 pin2 VOUT = +3.3V
+PASS  AMS1117 TAB(4) = +3.3V (VOUT)
+PASS  AMS1117 pin1 GND/ADJ = GND
+PASS  C17 (+) pad1 on +3.3V, pad2 GND
+PASS  C4 (+) pad1 on +3.3V, pad2 GND
+PASS  C16 100nF across +3.3V/GND
+PASS  ESP-12F pin8 VCC = +3.3V
+PASS  ESP-12F pin9 GND = GND
+PASS  ESP-12F pin3 EN on net EN
+PASS  ESP-12F pin1 RST on net RESET
+PASS  U2 pin1 GND
+PASS  U2 pin2 VREF1 = +3.3V
+PASS  U2 pin7 VREF2 and pin8 EN tied (PCA_VREF2)
+PASS  R21 200k from +5V (VDPU) to VREF2/EN
+PASS  C14 100pF VREF2 to GND
+PASS  U2 SCL1(3)=GPIO5, SDA1(4)=GPIO4
+PASS  U2 SCL2(6)=SCL_5V, SDA2(5)=SDA_5V
+PASS  Low side pull-ups R22/R23 to +3.3V on GPIO4/GPIO5
+PASS  High side pull-ups R24/R25 to +5V on SDA_5V/SCL_5V
+PASS  LCD1 SDA/SCL only on 5 V side
+PASS  No direct 5 V pull-up on GPIO4/GPIO5 nets
+PASS  OLED VCC = +3.3V, SCL = GPIO5
+PASS  DFPlayer RX <- R16 1k <- GPIO14
+PASS  DFPlayer TX -> R1 1k -> GPIO12
+PASS  ADC divider R11 100k ADC_EX->ADC, R9 22k ADC->GND
+PASS  ESP-12F pin2 ADC on ADC
+PASS  Values: R1/R16 1K 1%, R9 22K 1%
+PASS  GPIO0 (pin12), GPIO2 (pin11), GPIO15 (pin10) nets unchanged vs original
+PASS  1V LED and R4 removed; POWER1 on +5V

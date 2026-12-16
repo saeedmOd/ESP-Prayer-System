@@ -1,0 +1,44 @@
+{
+ "Sheet_1": {
+  "parts": 45,
+  "wires": 135,
+  "labels": 46,
+  "unconnected": [
+   "CN1.4",
+   "AUX1.1",
+   "AUX1.2",
+   "AUX1.3",
+   "SPIKER1.1",
+   "SPIKER1.2",
+   "OLED_I2C.2",
+   "3.1V.1(A)",
+   "R5.1",
+   "R11.1",
+   "R8.1",
+   "R2.2"
+  ],
+  "total": 311,
+  "nonFrame": 106,
+  "sample": [
+   "The wire gge226557 ends at 980, -360 and joins nothing.",
+   "The wire gge283180 ends at 1090, -360 and joins nothing.",
+   "The wire gge283180 ends at 1070, -360 and joins nothing.",
+   "The wire gge283319 ends at 975, -285 and joins nothing.",
+   "The wire gge283323 ends at 925, -290 and joins nothing.",
+   "The wire gge285469 ends at 430, -335 and joins nothing.",
+   "The wire gge285472 ends at 355, -335 and joins nothing.",
+   "The wire gge285475 ends at 420, -355 and joins nothing.",
+   "The wire gge285478 ends at 430, -315 and joins nothing.",
+   "The wire gge285481 ends at 350, -320 and joins nothing."
+  ]
+ },
+ "Sheet_2": {
+  "parts": 15,
+  "wires": 49,
+  "labels": 30,
+  "unconnected": [],
+  "total": 85,
+  "nonFrame": 0,
+  "sample": []
+ }
+}
