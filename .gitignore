@@ -8,3 +8,17 @@
 *.map
 # generated gzip web assets
 *.gz
+
+# Third-party reference material (kept locally, not published)
+/project/01_V1_Classic/hardware_reviews_revB/06_revB3_review/datasheet_renders/
+/project/01_V1_Classic/hardware_reviews_revB/06_revB3_review/dc005_datasheet_images/
+/project/01_V1_Classic/hardware_reviews_revB/13_revB6_1/datasheet_renders/
+/project/01_V1_Classic/hardware_reviews_revB/datasheets/
+/project/02_V2_Smart_Basic/datasheets/
+/project/03_Living_Room/datasheets/
+/project/03_Living_Room/references/
+/project/04_Room_Mini/datasheets/
+/project/05_DIN_Rail/datasheets/
+/project/05_DIN_Rail/references/
+/project/06_Platform_Architecture/P1_specs/datasheets/
+/project/08_DevKit_Evaluation/P3_purchase_planning/datasheets/
