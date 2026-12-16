@@ -1,0 +1,67 @@
+{
+ "errors": [],
+ "body_pairs": [
+  [
+   "Shell",
+   "Bezel",
+   0.0,
+   0.0
+  ],
+  [
+   "Shell",
+   "SpeakerChamber",
+   0.0,
+   0.6
+  ],
+  [
+   "Bezel",
+   "SpeakerChamber",
+   0.0,
+   0.0
+  ]
+ ],
+ "keepout_overlap_shell_bezel": [
+  [
+   "KO_DisplayWindow",
+   0.0,
+   1297.422
+  ],
+  [
+   "KO_SpeakerGrille",
+   0.0,
+   2723.761
+  ],
+  [
+   "KO_FajrDiffuser",
+   0.0,
+   907.0
+  ],
+  [
+   "KO_WheelSlot",
+   422.4,
+   0.0
+  ],
+  [
+   "KO_StopHole",
+   213.969,
+   0.0
+  ],
+  [
+   "KO_UsbC",
+   187.2,
+   0.0
+  ],
+  [
+   "Array",
+   288.0,
+   0.0
+  ],
+  [
+   "Array001",
+   518.4,
+   0.0
+  ]
+ ],
+ "shell_faces": 55,
+ "shell_closed": true
+}

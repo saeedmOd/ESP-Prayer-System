@@ -1,0 +1,7 @@
+Netlist diff revB3 -> revB4
+
+== Components ==
+  DC12: ['DC-IN-TH_DC005', 'DC005-2.0MM'] -> ['DC-IN-TH_PJ-002AH', 'PJ-002AH']
+  F1: ['F1812', 'MF-MSMF200/16X'] -> ['F1812_BOURNS_MF-MSMF_STYLE2', 'MF-MSMF200/16X']
+
+== Pin-to-net changes ==

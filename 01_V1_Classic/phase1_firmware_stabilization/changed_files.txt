@@ -1,0 +1,100 @@
+M	README.md
+A	common/README.md
+A	common/lib/athan_core/library.json
+A	common/lib/athan_core/src/AthanTime.cpp
+A	common/lib/athan_core/src/AthanTime.h
+A	common/lib/athan_core/src/EventLedger.cpp
+A	common/lib/athan_core/src/EventLedger.h
+A	common/lib/prayer_engine/library.json
+R095	src/PrayerTimes.cpp	common/lib/prayer_engine/src/PrayerTimes.cpp
+R094	include/PrayerTimes.h	common/lib/prayer_engine/src/PrayerTimes.h
+D	include/mqtt_manager.h
+D	platformio.ini
+D	src/mqtt_manager.cpp
+D	test/README
+R100	Image_1.jpg	v1/Image_1.jpg
+R100	Image_2.jpg	v1/Image_2.jpg
+R100	Image_3.png	v1/Image_3.png
+R100	Image_4.png	v1/Image_4.png
+A	v1/README.md
+R100	README_AR.md	v1/README_AR.md
+R100	Screenshot 2026-07-28 173544.png	v1/Screenshot 2026-07-28 173544.png
+A	v1/docs/BUILD_AND_TEST.md
+A	v1/docs/GPIO_MAP.md
+A	v1/docs/HARDWARE_VALIDATION_PLAN.md
+A	v1/docs/PHASE1_STABILIZATION.md
+R100	.vscode/extensions.json	v1/firmware/.vscode/extensions.json
+R100	data/audio.json	v1/firmware/data/audio.json
+R100	data/config.json	v1/firmware/data/config.json
+R100	data/prayer.json	v1/firmware/data/prayer.json
+R100	data/web/index.html	v1/firmware/data/web/index.html
+R100	data/web/script.js	v1/firmware/data/web/script.js
+R100	data/web/settings.html	v1/firmware/data/web/settings.html
+R100	data/web/style.css	v1/firmware/data/web/style.css
+R100	data/web/wifi.html	v1/firmware/data/web/wifi.html
+R100	extra_script.py	v1/firmware/extra_script.py
+R100	include/api_client.h	v1/firmware/include/api_client.h
+A	v1/firmware/include/board_profile.h
+A	v1/firmware/include/boot_guard.h
+R100	include/command_handler.h	v1/firmware/include/command_handler.h
+R094	include/dfplayer.h	v1/firmware/include/dfplayer.h
+R100	include/display.h	v1/firmware/include/display.h
+R100	include/event_log.h	v1/firmware/include/event_log.h
+R089	include/hardware.h	v1/firmware/include/hardware.h
+A	v1/firmware/include/i2c_bus.h
+A	v1/firmware/include/mqtt_manager.h
+R060	include/ota_manager.h	v1/firmware/include/ota_manager.h
+A	v1/firmware/include/played_ledger.h
+R100	include/prayer.h	v1/firmware/include/prayer.h
+R100	include/rotary_menu.h	v1/firmware/include/rotary_menu.h
+A	v1/firmware/include/rtc_manager.h
+R100	include/sensor_manager.h	v1/firmware/include/sensor_manager.h
+R099	include/settings.h	v1/firmware/include/settings.h
+R100	include/storage.h	v1/firmware/include/storage.h
+R073	include/time_manager.h	v1/firmware/include/time_manager.h
+R073	include/version.h	v1/firmware/include/version.h
+R100	include/web_server.h	v1/firmware/include/web_server.h
+R100	include/wifi_manager.h	v1/firmware/include/wifi_manager.h
+R100	lib/README	v1/firmware/lib/README
+A	v1/firmware/platformio.ini
+R099	src/api_client.cpp	v1/firmware/src/api_client.cpp
+A	v1/firmware/src/boot_guard.cpp
+R086	src/command_handler.cpp	v1/firmware/src/command_handler.cpp
+R069	src/dfplayer.cpp	v1/firmware/src/dfplayer.cpp
+R098	src/display.cpp	v1/firmware/src/display.cpp
+R096	src/event_log.cpp	v1/firmware/src/event_log.cpp
+R098	src/hardware.cpp	v1/firmware/src/hardware.cpp
+A	v1/firmware/src/i2c_bus.cpp
+R077	src/main.cpp	v1/firmware/src/main.cpp
+A	v1/firmware/src/mqtt_manager.cpp
+R080	src/ota_manager.cpp	v1/firmware/src/ota_manager.cpp
+A	v1/firmware/src/played_ledger.cpp
+R093	src/prayer.cpp	v1/firmware/src/prayer.cpp
+R100	src/rotary_menu.cpp	v1/firmware/src/rotary_menu.cpp
+A	v1/firmware/src/rtc_manager.cpp
+R100	src/settings.cpp	v1/firmware/src/settings.cpp
+R100	src/storage.cpp	v1/firmware/src/storage.cpp
+R051	src/time_manager.cpp	v1/firmware/src/time_manager.cpp
+R100	src/version.cpp	v1/firmware/src/version.cpp
+R099	src/web_server.cpp	v1/firmware/src/web_server.cpp
+R100	src/wifi_manager.cpp	v1/firmware/src/wifi_manager.cpp
+A	v1/firmware/test/README
+A	v1/firmware/test/test_prayer_engine/reference_times.h
+A	v1/firmware/test/test_prayer_engine/test_main.cpp
+A	v1/firmware/test/test_scheduler/test_main.cpp
+A	v1/firmware/test/test_time_recovery/test_main.cpp
+R088	diagrams/README.md	v1/hardware/diagrams/README.md
+R091	diagrams/block-diagram.md	v1/hardware/diagrams/block-diagram.md
+R095	diagrams/connection-map.md	v1/hardware/diagrams/connection-map.md
+R100	diagrams/system-flow.md	v1/hardware/diagrams/system-flow.md
+R100	diagrams/wiring-diagram.svg	v1/hardware/diagrams/wiring-diagram.svg
+R093	pcb/BOM.md	v1/hardware/pcb/BOM.md
+R092	pcb/EASYEDA_IMPORT_GUIDE.md	v1/hardware/pcb/EASYEDA_IMPORT_GUIDE.md
+R100	pcb/ESP-Prayer-System.fzz	v1/hardware/pcb/ESP-Prayer-System.fzz
+R100	pcb/ESP-Prayer-System_bb.png	v1/hardware/pcb/ESP-Prayer-System_bb.png
+R090	pcb/FRITZING_PINOUT.md	v1/hardware/pcb/FRITZING_PINOUT.md
+R096	pcb/FRITZING_WIRING_GUIDE.md	v1/hardware/pcb/FRITZING_WIRING_GUIDE.md
+R087	pcb/netlist.csv	v1/hardware/pcb/netlist.csv
+A	v1/tools/check_gpio_docs.py
+A	v1/tools/gen_prayer_reference.py
+A	v2/README.md

@@ -1,0 +1,75 @@
+menu "P3 evaluation"
+
+config P3_WIFI_SSID
+    string "Wi-Fi SSID"
+    default ""
+
+config P3_WIFI_PASSWORD
+    string "Wi-Fi password"
+    default ""
+
+config P3_DOWNLOAD_URL
+    string "HTTPS URL of the >=10 MB test file (e.g. a GitHub release asset)"
+    default ""
+
+config P3_DOWNLOAD_LIMIT_MB
+    int "Stop each download cycle after this many MB"
+    default 10
+
+config P3_DOWNLOAD_PAUSE_S
+    int "Pause between download cycles (s)"
+    default 20
+
+config P3_WEB_USER
+    string "Web server user (basic auth)"
+    default "eval"
+
+config P3_WEB_PASSWORD
+    string "Web server password (basic auth)"
+    default "change-me"
+
+config P3_MP3_PATH
+    string "MP3 file played in a loop"
+    default "/sdcard/test.mp3"
+
+choice P3_DECODER
+    prompt "MP3 decoder"
+    default P3_DECODER_ESP_AUDIO_CODEC
+config P3_DECODER_ESP_AUDIO_CODEC
+    bool "Espressif esp_audio_codec 2.6.2 (Espressif-only licence)"
+config P3_DECODER_MINIMP3
+    bool "minimp3 (CC0, floating point)"
+endchoice
+
+choice P3_AUDIO_OUT
+    prompt "Audio output board"
+    default P3_AUDIO_OUT_MAX98357A
+config P3_AUDIO_OUT_MAX98357A
+    bool "MAX98357A (I2S only)"
+config P3_AUDIO_OUT_TLV320DAC3100
+    bool "TLV320DAC3100 (I2S + I2C control, PLL from BCLK)"
+endchoice
+
+config P3_SD_SDMMC
+    bool "Use SDMMC 4-bit for the card (ESP32-S3 only; otherwise SPI)"
+    depends on IDF_TARGET_ESP32S3
+    default y
+
+config P3_VOLUME_PERCENT
+    int "Software volume (percent)"
+    range 0 100
+    default 40
+
+config P3_I2S_DMA_DESC
+    int "I2S DMA descriptor count"
+    default 6
+
+config P3_I2S_DMA_FRAMES
+    int "I2S frames per DMA descriptor"
+    default 240
+
+config P3_UNDERRUN_GUARD_MS
+    int "Lead below this (ms) counts as near-underrun"
+    default 5
+
+endmenu

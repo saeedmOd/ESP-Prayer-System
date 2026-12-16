@@ -1,0 +1,26 @@
+asset,location,type,creator_or_source,evidence_of_rights,licence_or_permission,redistribution_allowed,commercial_use_allowed,attribution_required,reviewer,review_date,notes
+v1/Image_1.jpg,repository,image,unknown,,,unknown,unknown,unknown,,,added 2026-08-06 (2a1032d/2defccf/211c0e5)
+v1/Image_2.jpg,repository,image,unknown,,,unknown,unknown,unknown,,,
+v1/Image_3.png,repository,image,unknown,,,unknown,unknown,unknown,,,
+v1/Image_4.png,repository,image,unknown,,,unknown,unknown,unknown,,,
+v1/Screenshot 2026-07-28 173544.png,repository,image,unknown,,,unknown,unknown,unknown,,,
+v1/hardware/pcb/ESP-Prayer-System.fzz,repository,Fritzing design (may embed third-party part graphics),unknown,,,unknown,unknown,unknown,,,
+v1/hardware/pcb/ESP-Prayer-System_bb.png,repository,image (Fritzing export),unknown,,,unknown,unknown,unknown,,,
+v1/hardware/easyeda/* exports,repository,schematic exports (EasyEDA library symbols/footprints),unknown,,,unknown,unknown,unknown,,,EasyEDA/LCSC library terms to check
+common/lib/prayer_engine,repository,source code,UNKNOWN (Q1 - pending confirmation),,,no (do not publish),no (owner 2026-12-05: not for new commercial firmware),unknown,,,see 10_LICENSING_AND_PROVENANCE.md section 1; V1 keeps it frozen
+SD folder 1 (Athan / Iqama recordings),field unit SD card,audio,unknown,,,unknown,unknown,unknown,,,reciter names in web UI lists
+SD folder 2 (Quran recitations: Kahf / surahs),field unit SD card,audio,unknown,,,unknown,unknown,unknown,,,
+SD folder 4 (adhkar / dua / ruqyah),field unit SD card,audio,unknown,,,unknown,unknown,unknown,,,
+SD folder 4 file 5 (Eid Takbeerat),field unit SD card,audio,unknown,,,unknown,unknown,unknown,,,V1 manual-play feature
+Buzzer tones (generated in firmware),repository,generated audio,firmware,,,unknown,unknown,unknown,,,
+UAE Awqaf Friday sermons,not stored,audio/text,UAE Awqaf,none yet,awaiting written permission,no,no,unknown,,,downloads disabled
+SD folder 1 Athan recording (config.json reciter='maher'; performer not confirmed),field unit SD card,audio,unknown,,,unknown,unknown,unknown,,,referenced by v1/firmware/data/config.json audio.reciter and azan_folder=1
+SD Iqama recording (folder 1),field unit SD card,audio,unknown,,,unknown,unknown,unknown,,,iqama_folder=1
+Surat Al-Kahf - reciter option 1 (Raad Al-Kurdi),field unit SD card,audio recitation,unknown,,,unknown,unknown,unknown,,,name as shown in settings.html kahfReciter
+Surat Al-Kahf - reciter option 2 (Abdulbadi Ghailan),field unit SD card,audio recitation,unknown,,,unknown,unknown,unknown,,,settings.html kahfReciter
+Surat Al-Kahf - reciter option 3 (Abdulrahman Al-Sudais),field unit SD card,audio recitation,unknown,,,unknown,unknown,unknown,,,settings.html kahfReciter
+Surat Al-Kahf - reciter option 4 (Hazza Al-Balushi),field unit SD card,audio recitation,unknown,,,unknown,unknown,unknown,,,settings.html kahfReciter
+Adhkar player files 1-4 (incl. one attributed to Mishary Alafasy),field unit SD card,audio,unknown,,,unknown,unknown,unknown,,,settings.html adhkarPlayerFile
+Ruqyah files 1-4 (full / 10 min / 20 min / 1 h),field unit SD card,audio recitation,unknown,,,unknown,unknown,unknown,,,settings.html ruqyahFile; folder 6
+Quran folder categories (selected verses x5; short surahs x15; selected recitations x10),field unit SD card,audio recitation,unknown,,,unknown,unknown,unknown,,,settings.html folderCategory
+Morning / evening adhkar files (folder 4),field unit SD card,audio,unknown,,,unknown,unknown,unknown,,,config.json morning/evening_adhkar_folder=4

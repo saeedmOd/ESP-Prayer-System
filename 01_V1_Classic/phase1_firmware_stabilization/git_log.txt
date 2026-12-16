@@ -1,0 +1,13 @@
+63d33f35b38747f60dc40a76f3b8166d1a7b9488 2026-12-04 02:37:18 +0400 Phase 1 documentation, firmware identity 1.12.0-rc1, warning cleanup
+165880a0095b654228854fd189909f798730d48c 2026-12-04 02:33:53 +0400 Fix getHourMinute() for negative engine output (found by item-9 tests)
+14c854b44667c9a73d0ef81bf1268c4e1b26b8fb 2026-12-04 02:32:40 +0400 Item 9: automated tests for scheduling, time recovery and duplicate prevention
+f5c80cf04e41f65c35d0db034d631352f7db3afb 2026-12-04 02:28:21 +0400 Item 8: pin platform, framework, toolchain and library versions
+82635a61dffd24f7514530d038cd25b2aee20f84 2026-12-04 02:26:42 +0400 Item 7: single-source GPIO profiles and unified GPIO documentation
+cd54bade64ac659c397b48b0d41c2379c7f97795 2026-12-04 02:24:08 +0400 Item 6: remove blocking delays from audio/scheduling paths
+a80dd34b7852b89575a663313190f3ac198037ee 2026-12-04 02:22:41 +0400 Item 5: OTA security, image validation and recovery strategy
+5a93f2201ec6fce4c120fb99e6656c2bafbad639 2026-12-04 02:20:49 +0400 Item 4: working MQTT client with configurable broker and HA discovery
+14d288eebd772e96eb5ab82e0a49acacab6e72bf 2026-12-04 02:18:39 +0400 Item 3: prevent duplicate Athan playback across reboots and power failures
+765ea54559065c27ae8abc866174806fcde992c1 2026-12-04 02:17:09 +0400 Item 2: RTC-based timekeeping and offline operation
+dc052cf2d5844db4d4d829cfde4261d1d1d04bdc 2026-12-04 02:15:39 +0400 Item 1: prayer scheduling independent of Wi-Fi and NTP
+b58148ac5a5d47c6f673bcde9b5b71fd007678b2 2026-12-04 02:13:14 +0400 Restructure into monorepo (v1/, v2/, common/) - pure move, no code change
+bff807e029b686a8784aa6e6f442b016e14edbd0 2026-08-28 13:13:27 +0400 Fix azan/iqama test buttons to respect buzzer device setting (v1.11.5)

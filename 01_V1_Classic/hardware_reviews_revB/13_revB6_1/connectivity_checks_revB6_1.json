@@ -1,0 +1,152 @@
+[
+ {
+  "check": "revB6 -> B6.1: every pin of unchanged parts keeps the same connected pins (membership compare; auto-generated net names may change)",
+  "result": "PASS",
+  "detail": "mismatches=[]; auto-name changes only: [('Q1_1', 'BUZ1_1'), ('Q1_2', 'R7_1')]"
+ },
+ {
+  "check": "Added parts = U4, C23, C24 only",
+  "result": "PASS",
+  "detail": "{'U4', 'C23', 'C24'}"
+ },
+ {
+  "check": "No parts removed vs revB6",
+  "result": "PASS",
+  "detail": "set()"
+ },
+ {
+  "check": "revB5a -> B6.1: every retained B5a pin keeps the same connected pins (excluding removed/added parts)",
+  "result": "PASS",
+  "detail": "mismatches=[]"
+ },
+ {
+  "check": "R6 ['+3.3V', 'RESET'] reproduced by RN1 element 1 (pins 1/5)",
+  "result": "PASS",
+  "detail": "['+3.3V', 'RESET']"
+ },
+ {
+  "check": "R19 ['+3.3V', 'EN'] reproduced by RN1 element 2 (pins 2/6)",
+  "result": "PASS",
+  "detail": "['+3.3V', 'EN']"
+ },
+ {
+  "check": "R13 ['+3.3V', 'GPIO16'] reproduced by RN1 element 3 (pins 3/7)",
+  "result": "PASS",
+  "detail": "['+3.3V', 'GPIO16']"
+ },
+ {
+  "check": "R12 ['+3.3V', 'GPIO13'] reproduced by RN1 element 4 (pins 4/8)",
+  "result": "PASS",
+  "detail": "['+3.3V', 'GPIO13']"
+ },
+ {
+  "check": "R15 ['+3.3V', 'FLASH'] reproduced by RN2 element 1 (pins 1/5)",
+  "result": "PASS",
+  "detail": "['+3.3V', 'FLASH']"
+ },
+ {
+  "check": "R17 ['+3.3V', 'GPIO2'] reproduced by RN2 element 2 (pins 2/6)",
+  "result": "PASS",
+  "detail": "['+3.3V', 'GPIO2']"
+ },
+ {
+  "check": "R14 ['+3.3V', 'GPIO2'] reproduced by RN2 element 3 (pins 3/7)",
+  "result": "PASS",
+  "detail": "['+3.3V', 'GPIO2']"
+ },
+ {
+  "check": "R18 ['GND', 'GPIO15'] reproduced by RN2 element 4 (pins 4/8)",
+  "result": "PASS",
+  "detail": "['GND', 'GPIO15']"
+ },
+ {
+  "check": "U3: VIN(2), EN(1) on +5V; VOUT(4,5) on +3.3V; GND/EP(3) on GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "U3 FB net = {R26.2, R27.1, U3.6}; R26.1 +3.3V; R27.2 GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "U3 SS/TR net = {C21.1, U3.8}; C21.2 GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "C18 +5V/GND; C19, C20 +3.3V/GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "U3 PG(7) connects ONLY to U4 MR(4)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "PG not on U3 EN and not on ESP EN",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "U4 VDD(2) on +3.3V, GND(3) on GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "U4 CT(5) net = {C23.1, U4.5}; C23.2 GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "C24 across U4 VDD/GND (+3.3V/GND)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "U4 RESET(1) on EN = ESP-12F pin 3",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "EN filter: EN -> R28 -> C22 -> GND (R28_2 net = {R28.2, C22.1})",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "EN net members exactly: ESP-12F.3, R3.2, RN1.2, U4.1, R28.1, button 27 (1,2), BUTTON2.2",
+  "result": "PASS",
+  "detail": "['27-1', '27-2', 'BUTTON2-2', 'ESP-12F-3', 'R28-1', 'R3-2', 'RN1-2', 'U4-1']"
+ },
+ {
+  "check": "EN pull-ups go to +3.3V only (R3.1, RN1.6)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "C4, C13, C16 on +3.3V/GND (unchanged)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "C10 unchanged",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "Duplicate pull-ups kept (R2||RN1e1 RESET, R3||RN1e2 EN, RN2e2||RN2e3 GPIO2)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "No new single-pin nets (pre-existing: ESP8266MOD, GPI10, I2C)",
+  "result": "PASS",
+  "detail": "['ESP8266MOD', 'GPI10', 'I2C']"
+ },
+ {
+  "check": "Capacitors on TPS82130 output (+3.3V): C4, C13, C16, C19, C20, C24",
+  "result": "PASS",
+  "detail": "['C13', 'C16', 'C19', 'C20', 'C24', 'C4']"
+ }
+]

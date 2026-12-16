@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "RM_PROTECTION_v03-parts")(type "KiCad")(uri "${KIPRJMOD}/RM_PROTECTION_v03-parts.kicad_sym")(options "")(descr "Drawn for this project from manufacturer datasheets"))
+)

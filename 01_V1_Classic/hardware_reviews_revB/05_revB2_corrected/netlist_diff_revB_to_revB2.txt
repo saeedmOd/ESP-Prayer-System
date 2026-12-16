@@ -1,0 +1,46 @@
+# Netlist diff: rev B (accepted, schematic level)  ->  rev B2
+
+Components removed: 1V, R4
+Components added:   C14, C16, D1, F1, R21, R22, R23, R24, R25, U2
+Component value/footprint changes: R1: 10K -> 1K, R16: 10K -> 1K, R9: 47K -> 22K 1%
+
+Nets that differ (pin membership):
+  +3.3V
+    - removed pins: -
+    + added pins:   ['5V_TO_3.1V-4', 'C16-1', 'OLED_I2C-1', 'R22-1', 'R23-1', 'U2-2']
+  +5V
+    - removed pins: ['1V-1', 'DC12-1', 'OLED_I2C-1']
+    + added pins:   ['D1-2', 'F1-2', 'R21-1', 'R24-1', 'R25-1']
+  1V_2
+    - removed pins: ['1V-2', 'R4-2']
+    + added pins:   -
+  EN
+    - removed pins: -
+    + added pins:   ['27-1', '27-2', 'BUTTON2-2', 'ESP-12F-3', 'R19-2', 'R3-2']
+  GND
+    - removed pins: ['R4-1']
+    + added pins:   ['C14-2', 'C16-2', 'D1-1', 'U2-1']
+  GPIO3
+    - removed pins: ['27-1', '27-2', 'BUTTON2-2', 'ESP-12F-3', 'R19-2', 'R3-2']
+    + added pins:   -
+  GPIO4
+    - removed pins: ['LCD1-3']
+    + added pins:   ['R22-2', 'U2-4']
+  GPIO5
+    - removed pins: ['LCD1-4']
+    + added pins:   ['OLED_I2C-3', 'R23-2', 'U2-3']
+  PCA_VREF2
+    - removed pins: -
+    + added pins:   ['C14-1', 'R21-2', 'U2-7', 'U2-8']
+  SCL_5V
+    - removed pins: -
+    + added pins:   ['LCD1-4', 'R25-2', 'U2-6']
+  SDA_5V
+    - removed pins: -
+    + added pins:   ['LCD1-3', 'R24-2', 'U2-5']
+  TX
+    - removed pins: ['OLED_I2C-3']
+    + added pins:   -
+  VIN_5V_RAW
+    - removed pins: -
+    + added pins:   ['DC12-1', 'F1-1']

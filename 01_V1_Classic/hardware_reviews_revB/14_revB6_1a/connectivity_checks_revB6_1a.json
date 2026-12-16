@@ -1,0 +1,97 @@
+[
+ {
+  "check": "B6.1 -> B6.1a: every pin except R28/C22 keeps the same connected pins",
+  "result": "PASS",
+  "detail": "[]"
+ },
+ {
+  "check": "Removed parts = R28, C22 only; no parts added",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "revB5a -> B6.1a: every retained B5a pin keeps the same connected pins",
+  "result": "PASS",
+  "detail": "[]"
+ },
+ {
+  "check": "R6 reproduced by RN1 element 1",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "R19 reproduced by RN1 element 2",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "R13 reproduced by RN1 element 3",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "R12 reproduced by RN1 element 4",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "R15 reproduced by RN2 element 1",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "R17 reproduced by RN2 element 2",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "R14 reproduced by RN2 element 3",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "R18 reproduced by RN2 element 4",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "EN net members exactly ESP-12F.3, R3.2, RN1.2, U4.1, button 27 (1,2), BUTTON2.2 (no capacitor)",
+  "result": "PASS",
+  "detail": "['27-1', '27-2', 'BUTTON2-2', 'ESP-12F-3', 'R3-2', 'RN1-2', 'U4-1']"
+ },
+ {
+  "check": "U3 PG(7) only to U4 MR(4)",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "U4: VDD +3.3V, GND, CT->C23->GND, RESET->EN",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "C24 +3.3V/GND",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "U3 power/FB/SS/Cin/Cout unchanged",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "Pull-ups to +3.3V only; duplicates kept",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "C4, C10, C13, C16 unchanged",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "check": "No new single-pin nets",
+  "result": "PASS",
+  "detail": "['ESP8266MOD', 'GPI10', 'I2C']"
+ }
+]

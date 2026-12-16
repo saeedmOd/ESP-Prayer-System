@@ -1,0 +1,71 @@
+{
+ "Sheet_1": {
+  "parts": 45,
+  "wires": 135,
+  "labels": 46,
+  "unconnected": [
+   "CN1.4",
+   "AUX1.1",
+   "AUX1.2",
+   "AUX1.3",
+   "SPIKER1.1",
+   "SPIKER1.2",
+   "OLED_I2C.2",
+   "3.1V.1(A)",
+   "R5.1",
+   "R11.1",
+   "R8.1",
+   "R2.2"
+  ],
+  "total": 311,
+  "nonFrame": 106,
+  "kinds": {
+   "other": 62,
+   "overlap": 36,
+   "wire-through": 8
+  },
+  "other": [
+   "The wire gge226557 ends at 980, -360 and joins nothing.",
+   "The wire gge283180 ends at 1090, -360 and joins nothing.",
+   "The wire gge283180 ends at 1070, -360 and joins nothing.",
+   "The wire gge283319 ends at 975, -285 and joins nothing.",
+   "The wire gge283323 ends at 925, -290 and joins nothing.",
+   "The wire gge285469 ends at 430, -335 and joins nothing.",
+   "The wire gge285472 ends at 355, -335 and joins nothing.",
+   "The wire gge285475 ends at 420, -355 and joins nothing.",
+   "The wire gge285478 ends at 430, -315 and joins nothing.",
+   "The wire gge285481 ends at 350, -320 and joins nothing.",
+   "The wire gge285484 ends at 350, -350 and joins nothing.",
+   "The wire gge296974 ends at 235, -265 and joins nothing.",
+   "The wire gge298021 ends at 490, -220 and joins nothing.",
+   "The wire gge298432 ends at 260, -475 and joins nothing.",
+   "The wire gge298720 ends at 595, -325 and joins nothing.",
+   "The wire gge299896 ends at 640, -625 and joins nothing.",
+   "The wire gge300133 ends at 135, -230 and joins nothing.",
+   "The wire gge301726 ends at 970, -665 and joins nothing.",
+   "The wire gge301729 ends at 965, -705 and joins nothing.",
+   "The wire gge302587 ends at 1085, -570 and joins nothing."
+  ],
+  "wireThrough": [
+   "The wire gge297184 runs through the value \"PEC11R-4015F-S0024\" of SW1 at 220, -111.",
+   "The wire gge317163 runs through the value \"100uF 16V\" of C10 at 652, -595.",
+   "The wire gge317088 runs through the value \"TRANSISTOR BC547\" of Q1 at 529, -90.",
+   "The wire gge317088 runs through the designator \"Q1\" of Q1 at 529, -99.",
+   "The wire gge317313 runs through the designator \"D1\" of D1 at 813, -352.",
+   "The wire gge317313 runs through the value \"SMBJ5.0A\" of D1 at 813, -342.",
+   "The wire gge317595 runs through the designator \"R21\" of R21 at 671, -782.",
+   "The wire gge317595 runs through the value \"200K 1%\" of R21 at 671, -772."
+  ]
+ },
+ "Sheet_2": {
+  "parts": 12,
+  "wires": 41,
+  "labels": 26,
+  "unconnected": [],
+  "total": 72,
+  "nonFrame": 0,
+  "kinds": {},
+  "other": [],
+  "wireThrough": []
+ }
+}

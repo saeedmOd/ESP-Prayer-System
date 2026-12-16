@@ -1,0 +1,32 @@
+Netlist diff revB2 -> revB3
+
+== Components ==
+  C14: ['C0603', '100pF C0G'] -> ['C0603', '100pF C0G 50V']
+  C16: ['C0603', '100nF X7R 16V'] -> ['C0603', '100nF X7R 50V']
+  C17: None -> ['CASE-B_3528', '22uF Ta']
+  D1: ['SMB(DO-214AA)', 'SMBJ5.0A'] -> ['SMB_L4.6-W3.6-LS5.3-RD', 'SMBJ5.0A']
+  R1: ['R1206', '1K'] -> ['R1206', '1K 1%']
+  R16: ['R1206', '1K'] -> ['R1206', '1K 1%']
+  R21: ['R0603', '200K'] -> ['R0603', '200K 1%']
+  R22: ['R0603', '4.7K'] -> ['R0603', '4.7K 1%']
+  R23: ['R0603', '4.7K'] -> ['R0603', '4.7K 1%']
+  R24: ['R0603', '10K'] -> ['R0603', '10K 1%']
+  R25: ['R0603', '10K'] -> ['R0603', '10K 1%']
+  U2: ['VSSOP-8', 'PCA9306DCUR'] -> ['SSOP-8_L2.0-W2.3-P0.50-LS3.1-BR', 'PCA9306DCUR']
+
+== Pin-to-net changes ==
+  C17-1: None -> +3.3V
+  C17-2: None -> GND
+  D1-1: GND -> +5V
+  D1-2: +5V -> GND
+  R16-2: R16_2 -> U1_RX
+  U1-RX: R16_2 -> U1_RX
+
+== Net membership changes (net names) ==
+  +3.3V: +['C17-1'] -[]
+  +5V: +['D1-1'] -['D1-2']
+  GND: +['C17-2', 'D1-2'] -['D1-1']
+  R16_2: +[] -['R16-2', 'U1-RX']
+  U1_RX: +['R16-2', 'U1-RX'] -[]
+
+Note: R16_2 -> U1_RX is an EasyEDA automatic net-name change only (same members R16-2, U1-RX); not a connectivity change.
