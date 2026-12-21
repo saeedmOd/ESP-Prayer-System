@@ -11,7 +11,7 @@ Set your preferences through a local web interface. Once the clock is synchroniz
 ## Versions
 
 - **[V1 · ESP8266](v1/README.md)** — Hardware, firmware and setup guide.
-- **V2** — In development.
+- **[V2 · Smart Basic](v2/README.md)** — Offline web preview and ESP32-C3 hardware roadmap.
 
 ---
 
