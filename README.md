@@ -1,17 +1,18 @@
-# ESP Prayer System — monorepo
+<p align="center">
+  <img src="assets/images/esp-prayer-system-hero.png" alt="ESP Prayer System — a prayer clock counting down to Maghrib beside a mosque at sunset. Local prayer times and automatic Athan and Iqama." width="100%">
+</p>
 
-| Directory | Content | Status |
-|---|---|---|
-| `v1/` | ESP8266 generation: field firmware (NodeMCU) and the unmanufactured ESP-12F EasyEDA board | maintained / being stabilised (branch `v1-stabilize`) |
-| `v1/firmware/` | PlatformIO project (`pio run -e nodemcu`) | |
-| `v1/hardware/` | V1 wiring docs, BOM, Fritzing files, netlists | |
-| `common/` | Hardware-independent code shared by V1 and V2 (prayer engine, scheduling core) | |
-| `v2/` | ESP32-S3 generation | not started (Phase 2) |
+# ESP Prayer System
 
-The original layout is preserved unchanged at tag `v1.11.5`.
-Build the V1 field firmware:
+An ESP-based clock that calculates prayer times for your location, counts down to the next prayer, and plays the Athan and Iqama automatically.
 
-```
-cd v1/firmware
-pio run -e nodemcu
-```
+Set your preferences through a local web interface. Once the clock is synchronized, it keeps following the daily schedule without an internet connection.
+
+## Versions
+
+- **[V1 · ESP8266](v1/README.md)** — Hardware, firmware and setup guide.
+- **V2** — In development.
+
+---
+
+**License:** No repository-wide license is granted. The [V1 prayer engine’s licensing](project/06_Platform_Architecture/P1_specs/10_LICENSING_AND_PROVENANCE.md) remains unresolved.
