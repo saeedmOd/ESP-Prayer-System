@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/images/esp-prayer-system-v2.png" width="100%" alt="ESP Prayer System V2 Smart Basic — a Fajr countdown against a night skyline in Abu Dhabi">
+  <img src="assets/images/esp-prayer-system-v2.png" width="100%" alt="ESP Prayer System V2 Smart Basic: ESP32-C3, audio waveform and mobile prayer schedule">
 </p>
 
 # ESP Prayer System · V2 Smart Basic
